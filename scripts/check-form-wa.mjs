@@ -11,9 +11,10 @@
  *  - invalido y espacios (nombre en blanco): ni POST, ni navegación, ni form_submitted.
  * Solo en es: D (Formspree colgado, redirige a los 5 s), L (lento 7,5 s: servidor HTTP local, el POST no se aborta),
  *    T (200 tardío con la pestaña viva: éxito), V (vuelta de visibilidad: botón con su contenido, sin segunda redirección,
- *    foco en el bloque), R (rechazo tardío: sin aviso), W (cambio de pestaña con el envío en curso: 1 POST), doble envío,
+ *    foco en el bloque), R / RV (rechazo tardío, también tras volver: sin aviso), VB (200 viejo de A con B ya enviado: sin éxito
+ *    sobre B), emoji (par de surrogates intacto), email / consent (contacto: sin form_submitted), W (cambio de pestaña con el envío en curso: 1 POST), doble envío,
  *    >64 KB, surrogate suelto, BU/BF (aviso sin Umami / sin sendBeacon) y las reservas de booking.js (200, 500, red, colgado,
- *    vis, volver, pageshow, tardeRechazo, sinWaLead500, sur; keepalive medido con un espía de fetch).
+ *    vis, volver, pageshow, tardeRechazo, rechazoVuelta, tardeOk, otroHueco, otroHuecoB500, sinWaLead500, sur; keepalive medido con un espía de fetch).
  *
  * No detecta: que wa.me abra de verdad la app, Safari iOS, el bfcache real, ni que Formspree acepte el envío (simulado con
  * page.route). Un host que no sea localhost activa tracking.js: se mapea anylopez.test -> 127.0.0.1 y window.umami es un espía.
@@ -145,9 +146,10 @@ async function caso(browser, base, lang, f, modo) {
       if (modo === "B" || modo === "BU" || modo === "BF") return route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"x"}' });
       if (modo === "C") return route.abort("failed");
       if (modo === "D" || modo === "W") return; // colgada: nunca responde
-      if (modo === "T" || modo === "V" || modo === "R") { // tardía: responde (200, o rechazo en R) pasada la redirección, con la pestaña viva (wa.me responde 204)
+      if (modo === "VB" && posts.length >= 2) return route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"x"}' }); // el segundo envío (B) falla
+      if (["T", "V", "R", "RV", "VB"].includes(modo)) { // tardía: responde (200, o rechazo en R/RV) pasada la redirección, con la pestaña viva (wa.me responde 204)
         await new Promise((r) => setTimeout(r, 7500));
-        if (modo === "R") return route.abort("failed").catch(() => {});
+        if (modo === "R" || modo === "RV") return route.abort("failed").catch(() => {});
         return route.fulfill({ status: 200, contentType: "application/json", body: "{}" }).catch(() => {});
       }
       if (modo === "S") return route.fulfill({ status: 200, contentType: "text/html", body: "<title>formspree</title>" });
@@ -160,7 +162,7 @@ async function caso(browser, base, lang, f, modo) {
     }
     if (u.hostname === "wa.me") {
       waReqs++;
-      if (modo === "T" || modo === "V" || modo === "R") return route.fulfill({ status: 204 });
+      if (["T", "V", "R", "RV", "VB"].includes(modo)) return route.fulfill({ status: 204 });
       return route.fulfill({ status: 200, contentType: "text/html", body: "<title>wa</title>" });
     }
     if (u.pathname === "/__umami") {
@@ -178,9 +180,11 @@ async function caso(browser, base, lang, f, modo) {
   try {
     await page.goto(base + (lang.prefix || "") + f.path, { waitUntil: "load" });
     if (modo === "L") await page.locator(f.sel).evaluate((el, url) => { el.action = url; }, lentoUrl);
-    const invalido = modo === "invalido" || modo === "espacios";
+    const invalido = ["invalido", "espacios", "email", "consent"].includes(modo);
     const vacio = modo === "vacio";
-    await rellenar(page, f, { telefono: modo === "invalido" ? "" : TEL, tratamiento: !vacio, mensaje: !vacio, generico: modo === "otro", nombre: modo === "espacios" ? "   " : NOMBRE });
+    await rellenar(page, f, { telefono: modo === "invalido" ? "" : TEL, tratamiento: !vacio, mensaje: !vacio, generico: modo === "otro", nombre: modo === "espacios" ? "   " : modo === "emoji" ? NOMBRE + "😀" : NOMBRE });
+    if (modo === "email") await page.locator(`${f.sel} [name="email"]`).fill("abc");
+    if (modo === "consent") await page.locator(`${f.sel} [name="_consent"]`).uncheck();
     if (modo === "grande") {
       // Cuerpo de >64 KB: con keepalive el fetch se rechazaría y el correo se perdería. Los textareas llevan maxlength.
       await page.locator(`${f.sel} [name="nombre"]`).evaluate((el, n) => { el.value = n + "x".repeat(70000); }, NOMBRE);
@@ -195,32 +199,45 @@ async function caso(browser, base, lang, f, modo) {
     if (modo === "doble") await page.locator(f.sel).evaluate((el) => { el.requestSubmit(); el.requestSubmit(); });
     else await page.locator(`${f.sel} button[type="submit"]`).click();
 
-    if (modo === "T" || modo === "V" || modo === "R") {
+    if (["T", "V", "R", "RV", "VB"].includes(modo)) {
       // wa.me responde 204: la pestaña sigue viva. T: el 200 de los 7,5 s (ya redirigido) muestra el bloque de éxito.
       // V: antes de ese 200 vuelve la visibilidad: el botón se rehabilita con su contenido original (SVG incluido) y la
-      // respuesta vieja NO redirige otra vez ni emite otro whatsapp_clicked.
+      // respuesta vieja NO redirige otra vez ni emite otro whatsapp_clicked. R: un rechazo tras redirigir no se cuenta.
+      // RV: lo mismo tras volver. VB: tras volver se envía B (500) y el 200 viejo de A no muestra éxito sobre B.
       while (waReqs === 0 && Date.now() - t0 < 9000) await page.waitForTimeout(100);
       if (waReqs !== 1) { fallos.push(`redirecciones a wa.me: ${waReqs} (se esperaba 1)`); return fallos; }
-      if (modo === "V") {
+      if (modo === "V" || modo === "RV" || modo === "VB") {
+        // pageshow sin persisted (carga normal) no es volver: el botón sigue bloqueado
+        await page.evaluate(() => window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: false })));
+        const bloq = await page.locator(`${f.sel} button[type="submit"]`).evaluate((b) => b.disabled);
+        if (!bloq) fallos.push("un pageshow sin persisted rehabilitó el botón");
         await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
         const est = await page.locator(`${f.sel} button[type="submit"]`).evaluate((b) => ({ dis: b.disabled, html: b.innerHTML }));
         if (est.dis) fallos.push("el botón sigue deshabilitado al volver la visibilidad");
         if (est.html !== botonOriginal) fallos.push(`el botón no recupera su contenido original: ${JSON.stringify(est.html)} != ${JSON.stringify(botonOriginal)}`);
       }
+      if (modo === "VB") await page.locator(f.sel).evaluate((el) => el.requestSubmit()); // B, con Formspree en 500
       await page.waitForTimeout(Math.max(0, 9500 - (Date.now() - t0)));
       const vis = await page.evaluate((id) => getComputedStyle(document.getElementById(id)).display !== "none", f.successId);
-      if (modo === "R" && vis) fallos.push("rechazo tardío: no debe mostrarse el bloque de éxito");
-      if (modo !== "R" && !vis) fallos.push("200 tardío: el bloque de éxito no se muestra");
-      if (waReqs !== 1) fallos.push(`la respuesta vieja provocó otra redirección (${waReqs} en total)`);
+      const sinExito = ["R", "RV", "VB"].includes(modo);
+      if (sinExito && vis) fallos.push(`${modo}: no debe mostrarse el bloque de éxito (respuesta vieja o rechazo tardío)`);
+      if (!sinExito && !vis) fallos.push("200 tardío: el bloque de éxito no se muestra");
+      if (modo === "VB") {
+        const formVis = await page.evaluate((sel) => getComputedStyle(document.querySelector(sel)).display !== "none", f.sel);
+        if (!formVis) fallos.push("VB: el 200 viejo ocultó el formulario del envío nuevo");
+      }
+      const esperaWa = modo === "VB" ? 2 : 1;
+      if (waReqs !== esperaWa) fallos.push(`redirecciones a wa.me: ${waReqs} (se esperaban ${esperaWa}; la respuesta vieja no debe redirigir otra vez)`);
       const was = umami.filter(([n]) => n === "whatsapp_clicked").length;
-      if (was !== 1) fallos.push(`whatsapp_clicked emitido ${was} veces (se esperaba 1)`);
+      if (was !== esperaWa) fallos.push(`whatsapp_clicked emitido ${was} veces (se esperaba ${esperaWa})`);
       if (modo === "V") {
         const foco = await page.evaluate((id) => document.activeElement && document.activeElement.id === id, f.successId);
         if (!foco) fallos.push("el foco no llegó al bloque de éxito");
       }
-      revisarAvisos(0);
+      const esperaFallo = modo === "VB" ? 1 : 0; // solo el fallo real de B
+      revisarAvisos(esperaFallo);
       const feT = umami.filter(([n]) => n === "form_email_failed").length;
-      if (feT !== 0) fallos.push(`form_email_failed emitido ${feT} veces con una respuesta tardía (se esperaba 0: tras redirigir un rechazo puede ser la descarga de la página)`);
+      if (feT !== esperaFallo) fallos.push(`form_email_failed emitido ${feT} veces (se esperaba ${esperaFallo}; un rechazo viejo no cuenta)`);
       if (errores.length) fallos.push(`errores de JS: ${errores.join(" | ")}`);
       return fallos;
     }
@@ -277,7 +294,7 @@ async function caso(browser, base, lang, f, modo) {
     if (eventos[0]?.t !== "post") fallos.push("la navegación a wa.me ocurrió sin POST previo");
 
     await page.waitForTimeout(300);
-    const exitoEsperado = ["A", "vacio", "otro", "doble", "grande", "sur"].includes(modo);
+    const exitoEsperado = ["A", "vacio", "otro", "doble", "grande", "sur", "emoji"].includes(modo);
     const snap = instantanea.snap;
     if (!snap) fallos.push("no llegó el estado de la página al redirigir");
     else if (exitoEsperado && !(snap.exito && snap.formOculto)) fallos.push(`Formspree OK: el bloque de éxito debía verse y el formulario ocultarse (${JSON.stringify(snap)})`);
@@ -301,6 +318,7 @@ async function caso(browser, base, lang, f, modo) {
     // En no-ES la línea española también lleva el nombre: el cuerpo en el idioma de la página se mide aparte.
     const cuerpo = text.split("\n\n")[0];
     if (!cuerpo.includes(NOMBRE)) fallos.push("el cuerpo del mensaje no lleva el nombre");
+    if (modo === "emoji" && !cuerpo.includes(NOMBRE + "😀")) fallos.push(`un emoji (par de surrogates válido) no llegó intacto a wa.me: ${JSON.stringify(cuerpo)}`);
     if (modo === "otro") {
       const frag = fraseTratamiento(lang.code);
       if (text.includes(f.genLabel)) fallos.push(`la opción genérica aparece como tratamiento: "${f.genLabel}"`);
@@ -364,6 +382,8 @@ async function casoReservas(browser, base, modo) {
   page.on("pageerror", (e) => errores.push(e.message));
   const d = new Date(); d.setDate(d.getDate() + 1); d.setUTCHours(9, 0, 0, 0);
   const slot = { start: d.toISOString(), end: new Date(d.getTime() + 3600e3).toISOString() };
+  const slotB = { start: new Date(d.getTime() + 3600e3).toISOString(), end: new Date(d.getTime() + 7200e3).toISOString() };
+  const tardiasModos = ["tardeOk", "otroHueco", "otroHuecoB500"]; // el primer POST (A) responde 200 a los 7,5 s
   await page.route("**/*", async (route) => {
     const u = new URL(route.request().url());
     if (modo === "sinWaLead500" && /\/wa-lead\.js/.test(u.pathname)) return route.abort("failed");
@@ -371,12 +391,14 @@ async function casoReservas(browser, base, modo) {
       avisos.push({ ct: route.request().headers()["content-type"] || "", body: route.request().postData() || "" });
       return route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*" } });
     }
-    if (u.hostname.includes("booking-worker")) return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ slots: [slot] }) });
+    if (u.hostname.includes("booking-worker")) return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ slots: [slot, slotB] }) });
     if (u.hostname === "formspree.io") {
-      if (route.request().method() === "POST") posts++;
+      const nPost = route.request().method() === "POST" ? ++posts : 0;
       if (modo === "colgado" || modo === "vis") return;
       if (modo === "red") return route.abort("failed");
-      if (modo === "tardeRechazo") { await new Promise((r) => setTimeout(r, 7500)); return route.abort("failed").catch(() => {}); }
+      if (modo === "otroHuecoB500" && nPost >= 2) return route.fulfill({ status: 500, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" });
+      if (tardiasModos.includes(modo)) { await new Promise((r) => setTimeout(r, 7500)); return route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" }).catch(() => {}); }
+      if (modo === "tardeRechazo" || modo === "rechazoVuelta") { await new Promise((r) => setTimeout(r, 7500)); return route.abort("failed").catch(() => {}); }
       const cors = { "access-control-allow-origin": "*" };
       return route.fulfill({ status: modo === "500" || modo === "sinWaLead500" ? 500 : 200, headers: cors, contentType: "application/json", body: "{}" });
     }
@@ -407,8 +429,33 @@ async function casoReservas(browser, base, modo) {
     if (!tWa) { fallos.push(`reservas ${modo}: no hubo navegación a wa.me (POSTs a Formspree: ${posts}, errores JS: ${errores.join(" / ") || "ninguno"})`); return fallos; }
     const dt = tWa - t0;
     if (["200", "500", "red", "sur", "volver", "pageshow", "sinWaLead500"].includes(modo) && dt > 3000) fallos.push(`reservas ${modo}: redirigió a los ${dt} ms (> 3 s)`);
-    if (["colgado", "vis", "tardeRechazo"].includes(modo) && (dt < 4500 || dt > 6500)) fallos.push(`reservas ${modo}: redirigió a los ${dt} ms (se esperaba ~5 s)`);
+    if (["colgado", "vis", "tardeRechazo", "rechazoVuelta", "tardeOk", "otroHueco", "otroHuecoB500"].includes(modo) && (dt < 4500 || dt > 6500)) fallos.push(`reservas ${modo}: redirigió a los ${dt} ms (se esperaba ~5 s)`);
     await page.waitForTimeout(400);
+
+    if (["tardeOk", "otroHueco", "otroHuecoB500", "rechazoVuelta"].includes(modo)) {
+      // Tras redirigir (wa.me 204, pestaña viva) A responde tarde: OK sin nada nuevo abierto sí muestra éxito; con otro hueco
+      // abierto (B), ni éxito ni ocultar el formulario de B; un rechazo de A tras volver no emite aviso ni evento.
+      const lee = () => page.evaluate(() => ({ exito: !document.querySelector('[data-bind="success"]').hidden, form: !document.querySelector('[data-bind="form"]').hidden }));
+      if (modo === "otroHueco" || modo === "otroHuecoB500" || modo === "rechazoVuelta") await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      if (modo === "otroHueco" || modo === "otroHuecoB500") {
+        await page.locator('[data-action="cancel"]').click();
+        await page.locator(".booking-slot").nth(1).click();
+        await f.locator('[name="name"]').fill(NOMBRE + "B");
+        await f.locator('[name="phone"]').fill(TEL);
+        await f.locator('select[name="treatment"]').selectOption({ index: 1 });
+        if (modo === "otroHuecoB500") await f.evaluate((el) => el.requestSubmit());
+      }
+      await page.waitForTimeout(Math.max(0, 9500 - (Date.now() - t0)));
+      const fin = await lee();
+      if (modo === "tardeOk" && !(fin.exito && !fin.form)) fallos.push(`reservas tardeOk: el OK tardío sin nada nuevo abierto debía mostrar el éxito (${JSON.stringify(fin)})`);
+      if (modo !== "tardeOk" && (fin.exito || !fin.form)) fallos.push(`reservas ${modo}: la respuesta vieja tocó el formulario nuevo o mostró éxito (${JSON.stringify(fin)})`);
+      const espAv = modo === "otroHuecoB500" ? 1 : 0; // solo el fallo real de B
+      if (avisos.length !== espAv) fallos.push(`reservas ${modo}: avisos al Worker ${avisos.length} (se esperaba ${espAv})`);
+      const feX = umami.filter(([n]) => n === "form_email_failed").length;
+      if (feX !== espAv) fallos.push(`reservas ${modo}: form_email_failed emitido ${feX} veces (se esperaba ${espAv})`);
+      if (errores.length) fallos.push(`errores de JS: ${errores.join(" | ")}`);
+      return fallos;
+    }
 
     const est = await page.evaluate(() => {
       const ok = document.querySelector('[data-bind="success"]'), fo = document.querySelector('[data-bind="form"]');
@@ -424,6 +471,11 @@ async function casoReservas(browser, base, modo) {
 
     if (modo === "volver" || modo === "pageshow") {
       // Con la pestaña viva, al volver (visibilidad o bfcache) el botón se rehabilita y se puede reservar de nuevo.
+      if (modo === "pageshow") {
+        // pageshow sin persisted (carga normal) no es volver: el botón sigue bloqueado
+        await page.evaluate(() => window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: false })));
+        if (!(await f.locator('button[type="submit"]').evaluate((b) => b.disabled))) fallos.push("reservas pageshow: un pageshow sin persisted rehabilitó el botón");
+      }
       await page.evaluate((m) => {
         if (m === "volver") document.dispatchEvent(new Event("visibilitychange"));
         else window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted: true }));
@@ -492,15 +544,18 @@ for (const lang of LANGS) {
   for (const f of formDefs(lang.code)) {
     for (const modo of ["A", "B", "C", "invalido", "vacio", "otro", "S"]) tareas.push({ nombre: `${lang.code}/${f.id}/${modo}`, run: () => caso(browser, base, lang, f, modo) });
     if (lang.code === "es") tareas.push({ nombre: `es/${f.id}/D-timeout`, run: () => caso(browser, base, lang, f, "D") });
+    if (lang.code === "es" && f.id === "contact") {
+      for (const modo of ["email", "consent"]) tareas.push({ nombre: `es/contact/${modo}`, run: () => caso(browser, base, lang, f, modo) });
+    }
     if (lang.code === "es") {
-      for (const [modo, nombre] of [["BU", "BU-sin-umami"], ["BF", "BF-sin-sendbeacon"], ["W", "W-cambio-de-pestana"], ["R", "R-rechazo-tardio"], ["sur", "surrogate"], ["L", "L-lento"], ["T", "T-tardio"], ["V", "V-vuelta"], ["doble", "doble"], ["grande", "grande"], ["espacios", "espacios"]]) {
+      for (const [modo, nombre] of [["BU", "BU-sin-umami"], ["BF", "BF-sin-sendbeacon"], ["W", "W-cambio-de-pestana"], ["R", "R-rechazo-tardio"], ["RV", "RV-rechazo-tras-volver"], ["VB", "VB-ok-viejo-con-B"], ["emoji", "emoji"],  ["sur", "surrogate"], ["L", "L-lento"], ["T", "T-tardio"], ["V", "V-vuelta"], ["doble", "doble"], ["grande", "grande"], ["espacios", "espacios"]]) {
         tareas.push({ nombre: `es/${f.id}/${nombre}`, run: () => caso(browser, base, lang, f, modo) });
       }
     }
   }
 }
 
-for (const m of ["200", "500", "red", "colgado", "vis", "volver", "pageshow", "tardeRechazo", "sinWaLead500", "sur"]) tareas.push({ nombre: `es/reservas/${m}`, run: () => casoReservas(browser, base, m) });
+for (const m of ["200", "500", "red", "colgado", "vis", "volver", "pageshow", "tardeRechazo", "rechazoVuelta", "tardeOk", "otroHueco", "otroHuecoB500", "sinWaLead500", "sur"]) tareas.push({ nombre: `es/reservas/${m}`, run: () => casoReservas(browser, base, m) });
 if (FILTRO) tareas.splice(0, tareas.length, ...tareas.filter((t) => FILTRO.test(t.nombre)));
 if (tareas.length === 0) {
   console.error(`ROJO: FORM_WA_FILTER=${process.env.FORM_WA_FILTER} no casa con ningún caso: un filtro vacío daría verde sin comprobar nada`);

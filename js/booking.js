@@ -29,6 +29,8 @@
     success:   root.querySelector('[data-bind="success"]'),
   };
 
+  // Cada envio nuevo y cada hueco abierto invalidan las respuestas del envio anterior (un OK tardio de A no debe tocar el formulario de B).
+  let envioId = 0;
   let state = {
     cursor: startOfMonth(new Date()),
     selectedDay: null,
@@ -187,6 +189,7 @@
   }
 
   function openModal(slot) {
+    envioId++;
     els.formSlot.value = slot.start;
     const t = new Date(slot.start);
     els.modalTtl.textContent = capFirst(t.toLocaleString(LOCALE, {
@@ -220,6 +223,8 @@
       if (enviando) return;
       enviando = true;
       yaRedirigido = false;
+      const miId = ++envioId;
+      let redirigidoEste = false;
       if (submitBtn) submitBtn.disabled = true;
       const fd = new FormData(els.form);
       const payload = {
@@ -269,8 +274,8 @@
 
       // Lead a Formspree. keepalive: el envio sobrevive a la navegacion a WhatsApp, asi que la
       // redireccion espera como mucho 5 s y un Formspree lento no cuelga la reserva ni pierde el correo.
-      // Analitica y aviso al Worker: solo error real de respuesta o de red (no el retraso de >5 s); tras la
-      // redireccion un rechazo puede ser la propia descarga de la pagina y no se cuenta. El fetch resuelve una vez.
+      // Analitica y aviso al Worker: solo error real de respuesta o de red (no el retraso de >5 s); tras redirigir (aunque
+      // se haya vuelto) un rechazo puede ser la propia descarga de la pagina y no se cuenta, ni el de un envio ya sustituido.
       const avisarFallo = () => {
         const url = root.getAttribute("data-fail");
         if (window.waLead) window.waLead.reportEmailFailed("booking", url);
@@ -279,8 +284,10 @@
           if (url && navigator.sendBeacon) navigator.sendBeacon(url, JSON.stringify({ formulario: "booking" }));
         }
       };
-      // El bloque de exito solo si Formspree responde OK (aunque llegue tarde); si no, se redirige igual sin el.
+      // El bloque de exito solo si Formspree responde OK (aunque llegue tarde) y no hay un envio u hueco nuevo; si no, se
+      // redirige igual sin el.
       const mostrarExito = () => {
+        if (miId !== envioId) return;
         els.form.hidden = true;
         els.success.hidden = false;
         els.success.focus();
@@ -292,12 +299,13 @@
         keepalive: true,
       }).then((r) => { if (r.ok) mostrarExito(); else avisarFallo(); }).catch((err) => {
         console.warn("[booking] formspree failed", err);
-        if (!yaRedirigido) avisarFallo();
+        if (!redirigidoEste && miId === envioId) avisarFallo();
       });
       await Promise.race([envio, new Promise((resolve) => setTimeout(resolve, 5000))]);
 
       // Misma pestana: window.open tras un await lo bloquea Safari iOS (ya no es un gesto del usuario).
       yaRedirigido = true;
+      redirigidoEste = true;
       window.location.href = waUrl;
     });
   }

@@ -118,7 +118,8 @@ genérica (`data-generic`); exactamente un `form_submitted` y un `whatsapp_click
 Umami y sin `sendBeacon`; bloque de éxito solo si Formspree responde OK; nombre en blanco o validación inválida sin POST, sin
 navegación y sin `form_submitted`; sin `wa-lead.js` el envío cae a nativo. Solo en **es**: Formspree colgado (redirige a los
 5 s), lento de 7,5 s (servidor HTTP local, `action` reescrito y `bypassCSP`: el POST no se aborta), 200 y rechazo tardíos con la
-pestaña viva, vuelta de visibilidad, cambio de pestaña con el envío en curso, doble envío, cuerpo >64 KB, surrogate suelto y
+pestaña viva (también tras volver y con otro envío u hueco ya abierto: la respuesta vieja no toca el nuevo), vuelta de visibilidad,
+cambio de pestaña con el envío en curso, doble envío, cuerpo >64 KB, surrogate suelto, emoji intacto y
 las reservas de `booking.js` (API de huecos simulada; `keepalive` medido con un espía de `fetch`, la opción y no el
 comportamiento). La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta el bfcache
 real, que WhatsApp abra de verdad, ni Safari iOS, ni que Formspree acepte el envío (todo simulado).

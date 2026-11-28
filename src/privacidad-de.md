@@ -50,7 +50,7 @@ Ihre Daten können an folgende Dienstleister übermittelt werden, die als **Auft
 
 **WhatsApp Ireland Limited** (Meta-Gruppe): Wenn Sie ein Formular absenden, öffnet sich WhatsApp mit einer vorformulierten Nachricht, die Ihren Namen, die gewünschte Behandlung, Ihre Nachricht und, bei Terminbuchungen, das gewählte Datum und die gewählte Uhrzeit enthält. Der Link übermittelt diesen Text beim Öffnen an WhatsApp; die Klinik erhält ihn nur, wenn Sie auf Senden tippen. WhatsApp verarbeitet diese Daten als eigenständig Verantwortlicher nach seiner eigenen Datenschutzerklärung.
 
-Wir verkaufen Ihre Daten nicht und geben sie nicht an Dritte weiter, mit Ausnahme der Angaben zu WhatsApp.
+Wir verkaufen Ihre Daten nicht und geben sie nicht an Dritte weiter, außer wie oben zu WhatsApp angegeben.
 
 ## 5. Speicherfristen
 

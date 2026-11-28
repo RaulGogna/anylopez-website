@@ -91,7 +91,7 @@
   function state(form, btn) {
     var st = states.get(form);
     if (st) return st;
-    st = { original: btn ? btn.innerHTML : '', id: 0, busy: false, done: false, shown: false };
+    st = { original: btn ? btn.innerHTML : '', id: 0, gen: 0, busy: false, done: false, shown: false };
     states.set(form, st);
     // Volver a la página (bfcache o, con wa.me abriendo la app, la pestaña que nunca se descargó) deja el botón en
     // «Enviando…»: si el envío no salió bien, el formulario vuelve a ser usable; si salió bien, queda el bloque de éxito.
@@ -121,6 +121,8 @@
     st.shown = false;
     st.done = false;
     var id = ++st.id;
+    var gen = ++st.gen; // gen solo cambia con un envío nuevo; id también al volver (invalida timers y redirecciones viejas)
+    var redirected = false;
     if (btn) {
       btn.disabled = true;
       if (form.dataset.waSending) btn.textContent = form.dataset.waSending;
@@ -134,6 +136,7 @@
     function go() {
       if (st.id !== id || st.done) return; // un envío viejo no redirige dos veces
       st.done = true;
+      redirected = true;
       if (typeof window.anylopezTrack === 'function') window.anylopezTrack('whatsapp_clicked', { location: 'form-' + name });
       window.location.href = url;
     }
@@ -147,11 +150,13 @@
       headers: { 'Accept': 'application/json' },
       keepalive: bodyBytes(body) < KEEPALIVE_MAX
     }).then(function (r) {
-      if (r.ok) st.shown = showSuccess(form);
+      // Un OK tardío sin envío nuevo sí muestra el éxito; con un envío nuevo en curso no debe tocar su formulario.
+      if (r.ok) { if (st.gen === gen) st.shown = showSuccess(form); }
       else emailFailed();
     }, function () {
-      // Tras la redirección un rechazo puede ser la propia descarga de la página, no un fallo de red: no se cuenta.
-      if (!st.done) emailFailed();
+      // Tras redirigir (aunque se haya vuelto) un rechazo puede ser la propia descarga de la página, no un fallo de red:
+      // no se cuenta, ni el de un envío ya sustituido por otro.
+      if (!redirected && st.gen === gen) emailFailed();
     }).then(function () { clearTimeout(timer); go(); });
   }
 
