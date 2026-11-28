@@ -1333,7 +1333,7 @@
       ],
       "idealPara": "Personas que quieren cuidar la firmeza y la luminosidad de su piel con un enfoque natural.",
       "duracion": "Según valoración",
-      "precios": [{ "concepto": "Sesión", "precio": "150 €" }],
+      "precios": [{ "concepto": "Desde, por sesión", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1362,7 +1362,7 @@
       ],
       "idealPara": "Personas con molestias musculares o articulares que buscan un apoyo complementario de bienestar.",
       "duracion": "Según valoración",
-      "precios": [{ "concepto": "Sesión por zona", "precio": "150 €" }],
+      "precios": [{ "concepto": "Desde, por sesión y por zona", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1390,7 +1390,7 @@
       ],
       "idealPara": "Personas con migrañas o cefaleas frecuentes que buscan un apoyo complementario.",
       "duracion": "Según valoración",
-      "precios": [{ "concepto": "Sesión", "precio": "150 €" }],
+      "precios": [{ "concepto": "Sesión por zona", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]

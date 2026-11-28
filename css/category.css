@@ -505,6 +505,8 @@
 }
 
 /* ─── OVERRIDES POR CATEGORÍA ─────────────────────── */
+/* El rótulo de estas tarjetas va en el 79–93 % inferior de la foto: sin esto, object-fit centrado lo recorta a 768 y 1440 px */
+.category-page[data-category="acupuntura"] .trat-card-img { object-position: 50% 90%; }
 .category-page[data-category="depilacion"] .cat-page-grid { grid-template-columns: 1fr; max-width: 560px; }
 .category-page[data-category="depilacion"] .trat-card-img { height: 260px; }
 .category-page[data-category="depilacion"] .trat-card-body { padding: 32px; gap: 14px; }

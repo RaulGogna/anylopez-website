@@ -1,6 +1,6 @@
 {
   "title": "Akupunktur in Benidorm — Gesichts-Lifting, Schmerzen und Migräne · AnyLopez",
-  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne. Sitzung 150 €. Individuelle Beratung unverbindlich.",
+  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne. Sitzung ab 150 €. Individuelle Beratung unverbindlich.",
   "jsonld": {
     "name": "AnyLopez Akupunktur",
     "alternateName": "Akupunktur für Gesicht und Körper",
@@ -29,7 +29,7 @@
       },
       {
         "q": "Was kostet es?",
-        "a": "150 € pro Sitzung. Bei Schmerzen und Regeneration gilt der Preis pro behandelter Zone."
+        "a": "Ab 150 € pro Sitzung. Bei Schmerzen und Regeneration sowie bei Migräne gilt der Preis pro behandelter Zone."
       }
     ]
   },
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Klarer Preis",
-        "p_html": "150 € pro Sitzung, bei Schmerzen und Regeneration pro Zone. Sie wissen es, bevor Sie beginnen."
+        "p_html": "Ab 150 € pro Sitzung (bei Schmerzen und Migräne pro Zone). Sie wissen es, bevor Sie beginnen."
       },
       {
         "h3": "Kombinierbar mit anderer Pflege",
@@ -156,7 +156,7 @@
       },
       {
         "q": "Was kostet es?",
-        "a": "150 € pro Sitzung. Bei Schmerzen und Regeneration gilt der Preis pro behandelter Zone."
+        "a": "Ab 150 € pro Sitzung. Bei Schmerzen und Regeneration sowie bei Migräne gilt der Preis pro behandelter Zone."
       }
     ]
   },

@@ -1,6 +1,6 @@
 {
   "title": "Acupuntura en Benidorm — lifting facial, dolores y migrañas · AnyLopez",
-  "description": "Acupuntura en AnyLopez Benidorm: lifting facial, dolores y recuperación por zonas y migrañas. Sesión a 150 €. Valoración personalizada sin compromiso.",
+  "description": "Acupuntura en AnyLopez Benidorm: lifting facial, dolores y recuperación por zonas y migrañas. Sesión desde 150 €. Valoración personalizada sin compromiso.",
   "jsonld": {
     "name": "Acupuntura AnyLopez",
     "alternateName": "Acupuntura facial y corporal",
@@ -29,7 +29,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "150 € por sesión. En dolores y recuperación el precio es por zona tratada."
+        "a": "Desde 150 € por sesión. En dolores y recuperación y en migrañas el precio es por zona tratada."
       }
     ]
   },
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Precio claro",
-        "p_html": "150 € por sesión, y por zona en dolores y recuperación. Lo sabes antes de empezar."
+        "p_html": "Desde 150 € por sesión (en dolores y migrañas, por zona). Lo sabes antes de empezar."
       },
       {
         "h3": "Combinable con otros cuidados",
@@ -156,7 +156,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "150 € por sesión. En dolores y recuperación el precio es por zona tratada."
+        "a": "Desde 150 € por sesión. En dolores y recuperación y en migrañas el precio es por zona tratada."
       }
     ]
   },

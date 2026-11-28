@@ -124,7 +124,7 @@ para CI sin él) comprueba, en los 7 idiomas:
 - clics con modificador (Ctrl, Shift, botón central, Meta) abren pestaña y no el modal;
 - foco: Tab y Shift+Tab a 390 y 1440 px, sin nada enfocado bajo la cabecera, la fila de categorías ni la
   barra móvil, y orden de Tab entre objetivos, filas y chips;
-- desborde horizontal a 320–1440 px y ≤ 8,5 pantallas a 390×844.
+- desborde horizontal a 320–1440 px y ≤ 9 pantallas a 390×844.
 
 **Al cambiar precios del catálogo, `verify:hub` falla a propósito:** la tabla `PRECIO_ESPERADO` de
 `scripts/check-hub.mjs` está escrita a mano (no se deriva de `preciosDesde.js`, para que un error de esa

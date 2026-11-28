@@ -1365,7 +1365,7 @@
       ],
       "idealPara": "Personnes souhaitant prendre soin de la fermeté et de l'éclat de leur peau avec une approche naturelle.",
       "duracion": "Selon l'évaluation",
-      "precios": [{ "concepto": "Séance", "precio": "150 €" }],
+      "precios": [{ "concepto": "À partir de, par séance", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1394,7 +1394,7 @@
       ],
       "idealPara": "Personnes ayant des gênes musculaires ou articulaires et cherchant un soutien complémentaire de bien-être.",
       "duracion": "Selon l'évaluation",
-      "precios": [{ "concepto": "Séance par zone", "precio": "150 €" }],
+      "precios": [{ "concepto": "À partir de, par séance et par zone", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1422,7 +1422,7 @@
       ],
       "idealPara": "Personnes sujettes aux migraines ou aux céphalées fréquentes et cherchant un soutien complémentaire.",
       "duracion": "Selon l'évaluation",
-      "precios": [{ "concepto": "Séance", "precio": "150 €" }],
+      "precios": [{ "concepto": "Séance par zone", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]

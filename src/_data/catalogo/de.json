@@ -1644,7 +1644,7 @@
       ],
       "idealPara": "Menschen, die Festigkeit und Ausstrahlung ihrer Haut auf natürliche Weise pflegen möchten.",
       "duracion": "Nach Beratung",
-      "precios": [{ "concepto": "Sitzung", "precio": "150 €" }],
+      "precios": [{ "concepto": "Ab, pro Sitzung", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1673,7 +1673,7 @@
       ],
       "idealPara": "Menschen mit Muskel- oder Gelenkbeschwerden, die eine ergänzende Unterstützung für ihr Wohlbefinden suchen.",
       "duracion": "Nach Beratung",
-      "precios": [{ "concepto": "Sitzung pro Zone", "precio": "150 €" }],
+      "precios": [{ "concepto": "Ab, pro Sitzung und Zone", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1701,7 +1701,7 @@
       ],
       "idealPara": "Menschen mit häufiger Migräne oder Kopfschmerzen, die eine ergänzende Unterstützung suchen.",
       "duracion": "Nach Beratung",
-      "precios": [{ "concepto": "Sitzung", "precio": "150 €" }],
+      "precios": [{ "concepto": "Sitzung pro Zone", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]

@@ -1297,7 +1297,7 @@
       ],
       "idealPara": "People who want to care for their skin's firmness and radiance with a natural approach.",
       "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "Session", "precio": "150 €" }],
+      "precios": [{ "concepto": "From, per session", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1326,7 +1326,7 @@
       ],
       "idealPara": "People with muscle or joint discomfort looking for a complementary wellbeing support.",
       "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "Session per area", "precio": "150 €" }],
+      "precios": [{ "concepto": "From, per session and per area", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1354,7 +1354,7 @@
       ],
       "idealPara": "People with frequent migraines or headaches looking for complementary support.",
       "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "Session", "precio": "150 €" }],
+      "precios": [{ "concepto": "Session per area", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]

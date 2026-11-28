@@ -1,6 +1,6 @@
 {
   "title": "Acupuncture à Benidorm — lifting du visage, douleurs et migraines · AnyLopez",
-  "description": "Acupuncture chez AnyLopez à Benidorm : lifting du visage, douleurs et récupération par zone, migraines. Séance à 150 €. Évaluation personnalisée sans engagement.",
+  "description": "Acupuncture chez AnyLopez à Benidorm : lifting du visage, douleurs et récupération par zone, migraines. Séance dès 150 €. Évaluation personnalisée sans engagement.",
   "jsonld": {
     "name": "Acupuncture AnyLopez",
     "alternateName": "Acupuncture du visage et du corps",
@@ -29,7 +29,7 @@
       },
       {
         "q": "Combien ça coûte ?",
-        "a": "150 € la séance. Pour les douleurs et la récupération, le prix est par zone traitée."
+        "a": "Dès 150 € la séance. Pour les douleurs et la récupération et pour les migraines, le prix est par zone traitée."
       }
     ]
   },
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Un prix clair",
-        "p_html": "150 € la séance, et par zone pour les douleurs et la récupération. Vous le savez avant de commencer."
+        "p_html": "Dès 150 € la séance (par zone pour les douleurs et les migraines). Vous le savez avant de commencer."
       },
       {
         "h3": "Compatible avec d'autres soins",
@@ -156,7 +156,7 @@
       },
       {
         "q": "Combien ça coûte ?",
-        "a": "150 € la séance. Pour les douleurs et la récupération, le prix est par zone traitée."
+        "a": "Dès 150 € la séance. Pour les douleurs et la récupération et pour les migraines, le prix est par zone traitée."
       }
     ]
   },
