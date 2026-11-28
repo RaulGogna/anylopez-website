@@ -108,6 +108,14 @@ no es apto para CI sin esas dos cosas. Ejecutar manualmente tras tocar `booking.
 `npm run verify:booking` (que hace `eleventy && node scripts/check-booking-locale.mjs` — el build
 delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobre fuente rota).
 
+**Gate de formularios → WhatsApp: `npm run verify:forms`** (`eleventy && node scripts/check-form-wa.mjs`, Chromium real,
+no apto para CI sin él). Los 3 formularios (`#contactForm`, `#leadForm`, `#dondeForm`) × 7 idiomas, con Formspree
+interceptado en 200 / 500 / abortado / colgado (timeout 5 s): debe haber POST y después navegación de la misma pestaña
+a `wa.me/<phoneE164>` con nombre, etiqueta del tratamiento, mensaje y, en no-ES, la línea en español (`data-es` en las
+`<option>`); validación inválida sin POST ni navegación; sin tratamiento/mensaje sin frases huecas; un `whatsapp_clicked`.
+La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta que WhatsApp abra de
+verdad, ni Safari iOS, ni que Formspree acepte el envío (todo simulado con `page.route`).
+
 **Hub `/services/` = carta filtrable (`css/services.css`, `js/services-filter.js`).** Los objetivos del
 filtro viven en `src/_data/catalogo/objetivos.json` (`id` + `slugs`; etiquetas en `i18n/<lang>/services.json`
 → `goals`; **nunca** meter objetivos en `catalogo/es.json`, su sha256 lo vigilan otros sistemas) y el
