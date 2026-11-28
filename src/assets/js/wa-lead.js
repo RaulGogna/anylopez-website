@@ -155,8 +155,8 @@
       else emailFailed();
     }, function () {
       // Tras redirigir (aunque se haya vuelto) un rechazo puede ser la propia descarga de la página, no un fallo de red:
-      // no se cuenta, ni el de un envío ya sustituido por otro.
-      if (!redirected && st.gen === gen) emailFailed();
+      // no se cuenta. Sin redirigir el envío sigue siendo el actual: un envío nuevo exige antes haber redirigido.
+      if (!redirected) emailFailed();
     }).then(function () { clearTimeout(timer); go(); });
   }
 
