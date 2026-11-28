@@ -7,7 +7,7 @@ lang: en
 locale: en_GB
 ---
 
-<p class="legal-meta">Last updated: 29 April 2026</p>
+<p class="legal-meta">Last updated: 28 November 2026</p>
 
 ## 1. Data controller
 
@@ -24,9 +24,9 @@ The controller is not required to appoint a Data Protection Officer under art. 3
 
 ## 2. What data we process and how we obtain it
 
-We process the data you voluntarily provide through the contact form on this website: your name, email address and the content of your message.
+We process the data you voluntarily provide through the forms on this website: first name, surname, phone number, email address, treatment of interest and the content of your message, depending on the form.
 
-We do not collect special-category data (health data, etc.) through the form. If you include information about your health or treatments in the body of your message, you do so voluntarily and explicitly under art. 9.2.a GDPR.
+The forms do not ask for health data. If the treatment you choose or your message reveals such data, you provide it voluntarily and explicitly under art. 9.2.a GDPR.
 
 ## 3. Purposes and legal bases
 
@@ -40,11 +40,15 @@ We do not collect special-category data (health data, etc.) through the form. If
 Your data may be shared with the following service providers acting as **data processors**:
 
 - **Formspree, Inc.** (USA) — web form management service. The international transfer is covered by the Standard Contractual Clauses approved by the European Commission.
-- **GitHub, Inc.** (USA) — website hosting service (GitHub Pages). It processes only technical access metadata (logs). The international transfer is covered by the Standard Contractual Clauses.
+- **Hostalia** — hosting of the website, to which it is published over FTPS. It processes technical access data (logs).
+- **Cloudflare** — content delivery network (CDN) placed in front of the website. It processes technical access data.
+- **GitHub, Inc.** (USA) — only serves redirects from the website's former address (GitHub Pages). It processes only technical access metadata (logs). The international transfer is covered by the Standard Contractual Clauses.
 
 - **Anthropic, PBC** (USA) — provider of the artificial-intelligence virtual assistant integrated into this website. Messages you send through the chat are processed by Anthropic's servers to generate a response and are **not stored** once the conversation ends. Anthropic does not use API data to train its models. The international transfer is covered by the Standard Contractual Clauses. Use of the virtual assistant requires your prior consent, which is requested the first time you open the chat.
 
 - **Umami Software, Inc.** (EU) — cookieless web analytics provider. It collects anonymous, aggregated visit metrics (page views, referrer, device type, country) without storing personal identifiers, without cookies and without IP addresses. This processing is carried out under the controller's legitimate interest (art. 6.1.f GDPR) to improve the quality of the site and does not require user consent. Servers located in the EU.
+
+**WhatsApp Ireland Limited** (Meta group): when you submit a form, WhatsApp opens with a pre-written message containing your name, the treatment you are interested in and your message. The link transmits that text to WhatsApp when it is opened; the clinic only receives it if you press Send. WhatsApp processes that data as an independent controller, under its own privacy policy.
 
 We do not transfer or sell your data to third parties.
 

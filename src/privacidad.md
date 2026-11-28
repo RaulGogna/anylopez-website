@@ -5,7 +5,7 @@ description: Política de privacidad de AnyLopez Clínica Estética — informac
 permalink: /privacidad/
 ---
 
-<p class="legal-meta">Última actualización: 29 de abril de 2026</p>
+<p class="legal-meta">Última actualización: 28 de noviembre de 2026</p>
 
 ## 1. Responsable del tratamiento
 
@@ -22,9 +22,9 @@ El responsable no está obligado a designar Delegado de Protección de Datos con
 
 ## 2. Datos que tratamos y cómo los obtenemos
 
-Tratamos los datos que usted nos facilita voluntariamente a través del formulario de contacto de esta web: nombre, dirección de correo electrónico y el contenido del mensaje.
+Tratamos los datos que usted nos facilita voluntariamente a través de los formularios de esta web: nombre, apellidos, teléfono, correo electrónico, tratamiento de interés y contenido del mensaje, según el formulario.
 
-No recabamos datos de categoría especial (datos de salud, etc.) a través del formulario. Si en el cuerpo del mensaje usted nos facilita información sobre su estado de salud o tratamientos, lo hace de forma voluntaria y explícita al amparo del art. 9.2.a RGPD.
+Los formularios no piden datos de salud. Si el tratamiento que elige o su mensaje los revelan, los facilita usted de forma voluntaria y explícita al amparo del art. 9.2.a RGPD.
 
 ## 3. Finalidades y bases de legitimación
 
@@ -38,11 +38,15 @@ No recabamos datos de categoría especial (datos de salud, etc.) a través del f
 Sus datos podrán ser comunicados a los siguientes proveedores de servicios que actúan como **encargados del tratamiento**:
 
 - **Formspree, Inc.** (EE.UU.) — servicio de gestión de formularios web. La transferencia internacional se ampara en las Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.
-- **GitHub, Inc.** (EE.UU.) — servicio de alojamiento del sitio web (GitHub Pages). Procesa únicamente metadatos técnicos de acceso (logs). La transferencia internacional se ampara en las Cláusulas Contractuales Tipo.
+- **Hostalia** — alojamiento del sitio web, al que se publica por FTPS. Procesa datos técnicos de acceso (logs).
+- **Cloudflare** — red de distribución de contenidos (CDN) situada delante de la web. Procesa datos técnicos de acceso.
+- **GitHub, Inc.** (EE.UU.) — solo sirve redirecciones desde la antigua dirección de la web (GitHub Pages). Procesa únicamente metadatos técnicos de acceso (logs). La transferencia internacional se ampara en las Cláusulas Contractuales Tipo.
 
 - **Anthropic, PBC** (EE.UU.) — proveedor del asistente virtual de inteligencia artificial integrado en esta web. Los mensajes que envíe a través del chat son procesados por los servidores de Anthropic para generar una respuesta y **no se almacenan** una vez finalizada la conversación. Anthropic no utiliza los datos de la API para entrenar sus modelos. La transferencia internacional se ampara en las Cláusulas Contractuales Tipo. El uso del asistente virtual requiere su consentimiento previo, que se solicita al abrir el chat por primera vez.
 
 - **Umami Software, Inc.** (UE) — proveedor de analítica web sin cookies. Recoge métricas anónimas y agregadas de visitas (página vista, referrer, tipo de dispositivo, país) sin almacenar identificadores personales, sin cookies y sin dirección IP. Este tratamiento se realiza en interés legítimo del responsable (art. 6.1.f RGPD) para mejorar la calidad del sitio y no requiere consentimiento del usuario. Servidores ubicados en la UE.
+
+**WhatsApp Ireland Limited** (grupo Meta): al enviar un formulario, se abre WhatsApp con un mensaje ya escrito con su nombre, el tratamiento de interés y su mensaje. El enlace transmite ese texto a WhatsApp al abrirse; la clínica solo lo recibe si usted pulsa Enviar. WhatsApp trata esos datos como responsable independiente, según su propia política de privacidad.
 
 No cedemos ni vendemos sus datos a terceros.
 

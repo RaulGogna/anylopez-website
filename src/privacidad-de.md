@@ -7,7 +7,7 @@ lang: de
 locale: de_DE
 ---
 
-<p class="legal-meta">Letzte Aktualisierung: 29. April 2026</p>
+<p class="legal-meta">Letzte Aktualisierung: 28. November 2026</p>
 
 ## 1. Verantwortlicher für die Verarbeitung
 
@@ -24,9 +24,9 @@ Der Verantwortliche ist nicht verpflichtet, einen Datenschutzbeauftragten gemä�
 
 ## 2. Welche Daten wir verarbeiten und wie wir sie erhalten
 
-Wir verarbeiten die Daten, die Sie uns freiwillig über das Kontaktformular dieser Website mitteilen: Name, E-Mail-Adresse und der Inhalt der Nachricht.
+Wir verarbeiten die Daten, die Sie uns freiwillig über die Formulare dieser Website mitteilen: Vorname, Nachname, Telefonnummer, E-Mail-Adresse, gewünschte Behandlung und Inhalt der Nachricht, je nach Formular.
 
-Über das Formular erheben wir keine Daten besonderer Kategorien (Gesundheitsdaten usw.). Wenn Sie uns im Text der Nachricht Informationen über Ihren Gesundheitszustand oder Behandlungen mitteilen, tun Sie dies freiwillig und ausdrücklich auf Grundlage von Art. 9 Abs. 2 lit. a DSGVO.
+Die Formulare fragen keine Gesundheitsdaten ab. Wenn die von Ihnen gewählte Behandlung oder Ihre Nachricht solche Daten offenbaren, teilen Sie sie freiwillig und ausdrücklich auf Grundlage von Art. 9 Abs. 2 lit. a DSGVO mit.
 
 ## 3. Zwecke und Rechtsgrundlagen
 
@@ -40,11 +40,15 @@ Wir verarbeiten die Daten, die Sie uns freiwillig über das Kontaktformular dies
 Ihre Daten können an folgende Dienstleister übermittelt werden, die als **Auftragsverarbeiter** handeln:
 
 - **Formspree, Inc.** (USA) — Dienst zur Verwaltung von Webformularen. Die internationale Datenübermittlung stützt sich auf die von der Europäischen Kommission genehmigten Standardvertragsklauseln.
-- **GitHub, Inc.** (USA) — Hosting-Dienst der Website (GitHub Pages). Verarbeitet ausschließlich technische Zugriffsmetadaten (Logs). Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln.
+- **Hostalia** — Hosting der Website, auf die sie per FTPS veröffentlicht wird. Verarbeitet technische Zugriffsdaten (Logs).
+- **Cloudflare** — Content Delivery Network (CDN), das der Website vorgeschaltet ist. Verarbeitet technische Zugriffsdaten.
+- **GitHub, Inc.** (USA) — liefert ausschließlich Weiterleitungen von der früheren Adresse der Website (GitHub Pages) aus. Verarbeitet nur technische Zugriffsmetadaten (Logs). Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln.
 
 - **Anthropic, PBC** (USA) — Anbieter des in diese Website integrierten virtuellen KI-Assistenten. Die Nachrichten, die Sie über den Chat senden, werden von den Servern von Anthropic verarbeitet, um eine Antwort zu erzeugen, und **werden nach Ende der Konversation nicht gespeichert**. Anthropic verwendet die API-Daten nicht zum Trainieren seiner Modelle. Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln. Die Nutzung des virtuellen Assistenten setzt Ihre vorherige Einwilligung voraus, die beim ersten Öffnen des Chats eingeholt wird.
 
 - **Umami Software, Inc.** (EU) — Anbieter einer cookielosen Webanalyse. Erhebt anonyme, aggregierte Besuchsmetriken (Seitenaufruf, Referrer, Gerätetyp, Land) ohne Speicherung persönlicher Kennungen, ohne Cookies und ohne IP-Adresse. Diese Verarbeitung erfolgt auf Grundlage des berechtigten Interesses des Verantwortlichen (Art. 6 Abs. 1 lit. f DSGVO) zur Verbesserung der Qualität der Website und bedarf keiner Einwilligung des Nutzers. Server in der EU.
+
+**WhatsApp Ireland Limited** (Meta-Gruppe): Wenn Sie ein Formular absenden, öffnet sich WhatsApp mit einer vorformulierten Nachricht, die Ihren Namen, die gewünschte Behandlung und Ihre Nachricht enthält. Der Link übermittelt diesen Text beim Öffnen an WhatsApp; die Klinik erhält ihn nur, wenn Sie auf Senden tippen. WhatsApp verarbeitet diese Daten als eigenständig Verantwortlicher nach seiner eigenen Datenschutzerklärung.
 
 Wir geben Ihre Daten nicht an Dritte weiter und verkaufen sie nicht.
 

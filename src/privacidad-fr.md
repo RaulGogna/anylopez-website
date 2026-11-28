@@ -7,7 +7,7 @@ lang: fr
 locale: fr_FR
 ---
 
-<p class="legal-meta">Dernière mise à jour : 29 avril 2026</p>
+<p class="legal-meta">Dernière mise à jour : 28 novembre 2026</p>
 
 ## 1. Responsable du traitement
 
@@ -24,9 +24,9 @@ Le responsable n'est pas tenu de désigner un Délégué à la Protection des Do
 
 ## 2. Données que nous traitons et comment nous les obtenons
 
-Nous traitons les données que vous nous fournissez volontairement via le formulaire de contact de ce site : nom, adresse électronique et contenu du message.
+Nous traitons les données que vous nous fournissez volontairement via les formulaires de ce site : nom, prénom, numéro de téléphone, adresse électronique, soin d'intérêt et contenu du message, selon le formulaire.
 
-Nous ne collectons pas de données de catégorie particulière (données de santé, etc.) via le formulaire. Si, dans le corps du message, vous nous communiquez des informations sur votre état de santé ou vos traitements, vous le faites de manière volontaire et explicite au titre de l'art. 9.2.a du RGPD.
+Les formulaires ne demandent pas de données de santé. Si le soin que vous choisissez ou votre message en révèlent, vous les fournissez de manière volontaire et explicite au titre de l'art. 9.2.a du RGPD.
 
 ## 3. Finalités et bases juridiques
 
@@ -40,11 +40,15 @@ Nous ne collectons pas de données de catégorie particulière (données de sant
 Vos données pourront être communiquées aux prestataires de services suivants, qui agissent en qualité de **sous-traitants** :
 
 - **Formspree, Inc.** (États-Unis) — service de gestion de formulaires web. Le transfert international est encadré par les Clauses Contractuelles Types approuvées par la Commission européenne.
-- **GitHub, Inc.** (États-Unis) — service d'hébergement du site web (GitHub Pages). Il ne traite que des métadonnées techniques d'accès (logs). Le transfert international est encadré par les Clauses Contractuelles Types.
+- **Hostalia** — hébergement du site web, sur lequel celui-ci est publié par FTPS. Il traite des données techniques d'accès (logs).
+- **Cloudflare** — réseau de diffusion de contenu (CDN) placé devant le site web. Il traite des données techniques d'accès.
+- **GitHub, Inc.** (États-Unis) — ne sert que des redirections depuis l'ancienne adresse du site (GitHub Pages). Il ne traite que des métadonnées techniques d'accès (logs). Le transfert international est encadré par les Clauses Contractuelles Types.
 
 - **Anthropic, PBC** (États-Unis) — fournisseur de l'assistant virtuel d'intelligence artificielle intégré à ce site. Les messages que vous envoyez via le chat sont traités par les serveurs d'Anthropic pour générer une réponse et **ne sont pas conservés** une fois la conversation terminée. Anthropic n'utilise pas les données de l'API pour entraîner ses modèles. Le transfert international est encadré par les Clauses Contractuelles Types. L'utilisation de l'assistant virtuel requiert votre consentement préalable, qui vous est demandé à la première ouverture du chat.
 
 - **Umami Software, Inc.** (UE) — fournisseur d'analyse d'audience sans cookies. Il recueille des statistiques de visites anonymes et agrégées (page vue, référent, type d'appareil, pays) sans stocker d'identifiants personnels, sans cookies et sans adresse IP. Ce traitement est fondé sur l'intérêt légitime du responsable (art. 6.1.f RGPD) afin d'améliorer la qualité du site et ne requiert pas le consentement de l'utilisateur. Serveurs situés dans l'UE.
+
+**WhatsApp Ireland Limited** (groupe Meta) : lorsque vous envoyez un formulaire, WhatsApp s'ouvre avec un message déjà rédigé contenant votre nom, le soin qui vous intéresse et votre message. Le lien transmet ce texte à WhatsApp à son ouverture ; la clinique ne le reçoit que si vous appuyez sur Envoyer. WhatsApp traite ces données en tant que responsable de traitement indépendant, conformément à sa propre politique de confidentialité.
 
 Nous ne cédons ni ne vendons vos données à des tiers.
 
