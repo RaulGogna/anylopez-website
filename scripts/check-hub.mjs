@@ -337,7 +337,9 @@ async function comprobarMedidas(browser, lang, base) {
 
 const server = await serveStatic(SITE);
 const base = `http://${HOST}:${server.address().port}`;
-const browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+// Sin desplazamiento suave: `html { scroll-behavior: smooth }` anima el scroll al enfocar y la comprobación de
+// foco mediría a mitad de animación (en Linux Chromium la anima siempre; en Windows depende del sistema).
+const browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ${HOST} 127.0.0.1`, "--disable-smooth-scrolling"] });
 try {
   for (const lang of LANGS) {
     const page = await nuevaPagina(browser, { width: 390, height: 844 });
