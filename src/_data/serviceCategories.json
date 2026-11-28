@@ -6,6 +6,7 @@
     "card": { "width": 540, "height": 220 },
     "incluyeLimit": 3,
     "linkedTreatments": {},
+    "schemaType": "MedicalSpecialty",
     "xsellHref": "/radiofrecuencia/"
   },
   "categories": [
@@ -49,6 +50,7 @@
     {
       "id": "acupuntura",
       "heroImage": "/images/tratamientos/acupuntura-hero",
+      "schemaType": "Service",
       "sections": ["hero", "pain", "why", "grid", "xsell", "process", "faq", "final"],
       "xsellHref": "/services/masajes/"
     },
