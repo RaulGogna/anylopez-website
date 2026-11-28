@@ -1252,7 +1252,7 @@ button[type="submit"] {
 
   .lead-strip-inner { grid-template-columns: 1fr; }
   .lead-strip-label { white-space: normal; border-inline-end: 0; padding-inline-end: 0; }
-  .lead-form { flex-direction: column; }
+  .lead-form { flex-direction: column; flex-wrap: nowrap; }
   .lead-strip { padding: 24px 0; }
   .lead-form .btn { width: 100%; justify-content: center; order: 1; }
 

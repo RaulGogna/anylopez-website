@@ -52,6 +52,9 @@
       { "value": "acido-hialuronico", "label": "Филлер на основе гиалуроновой кислоты" },
       { "value": "vitaminas-exosomas", "label": "Витамины + экзосомы" },
       { "value": "micropigmentacion", "label": "Микропигментация" },
+      { "value": "lifting-facial-acupuntura", "label": "Лифтинг лица с акупунктурой" },
+      { "value": "acupuntura-dolores-recuperacion", "label": "Акупунктура при болях и для восстановления" },
+      { "value": "acupuntura-migranas", "label": "Акупунктура при мигренях и головной боли" },
       { "value": "otro", "label": "Другое / общая консультация" }
     ],
     "mensaje": "Сообщение или комментарий",

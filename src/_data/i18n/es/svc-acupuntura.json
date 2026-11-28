@@ -1,0 +1,169 @@
+{
+  "title": "Acupuntura en Benidorm — lifting facial, dolores y migrañas · AnyLopez",
+  "description": "Acupuntura en AnyLopez Benidorm: lifting facial, dolores y recuperación por zonas y migrañas. Sesión desde 150 €. Valoración personalizada sin compromiso.",
+  "jsonld": {
+    "name": "Acupuntura AnyLopez",
+    "alternateName": "Acupuntura facial y corporal",
+    "description": "Tres tratamientos de acupuntura en AnyLopez Clínica Estética Benidorm: lifting facial, dolores y recuperación por zonas, y migrañas y cefaleas.",
+    "specialties": [
+      "Lifting Facial con Acupuntura",
+      "Acupuntura para Dolores y Recuperación",
+      "Acupuntura para Migrañas y Cefaleas"
+    ],
+    "faq": [
+      {
+        "q": "¿Qué es la acupuntura?",
+        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación por zonas, y migrañas."
+      },
+      {
+        "q": "¿Duele?",
+        "a": "Las agujas son muy finas. Al colocarlas puede notarse un leve pinchazo u hormigueo, que suele ser llevadero. Si algo te incomoda, nos lo dices y lo ajustamos."
+      },
+      {
+        "q": "¿Cuántas sesiones necesito?",
+        "a": "Depende de cada persona y de lo que busques. Tras la primera sesión te proponemos un ritmo y lo vamos ajustando contigo."
+      },
+      {
+        "q": "¿Puedo combinarla con mi tratamiento habitual?",
+        "a": "Consúltalo antes con tu profesional de la salud. La acupuntura es un apoyo complementario y no sustituye su seguimiento. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
+      }
+    ]
+  },
+  "breadcrumb": {
+    "services": "Servicios",
+    "current": "Acupuntura"
+  },
+  "callCta": "Llamar 656 306 167",
+  "hero": {
+    "imgAlt": "Sesión de acupuntura en AnyLopez Clínica Estética Benidorm",
+    "eyebrow": "Acupuntura · Lifting facial, dolores y migrañas",
+    "h1_html": "Bienestar y luminosidad, <em>punto a punto.</em>",
+    "lead": "Para el rostro que quieres ver descansado y para el cuerpo que arrastra tensión. Acupuntura con agujas muy finas, personalizada y en un ambiente tranquilo.",
+    "ctaPrimary": "Reservar valoración →",
+    "reviews": "reseñas Google",
+    "free": "Valoración personalizada sin compromiso"
+  },
+  "pain": {
+    "eyebrow": "¿Te suena alguna de estas?",
+    "h2": "Quizá te reconozcas en alguna de estas.",
+    "p": "Una molestia que se repite, un dolor de cabeza que condiciona el día o un rostro cansado: hay otras formas de cuidarse.",
+    "items": [
+      {
+        "h3_html": "Tu espalda, tu zona lumbar o tus hombros llevan tiempo pasándote factura.",
+        "p": "Estiramientos, calor y paciencia, y la tensión vuelve. A veces merece la pena probar un enfoque localizado y suave."
+      },
+      {
+        "h3_html": "El dolor de cabeza se cuela en tu semana.",
+        "p": "Organizarte alrededor de una migraña cansa. La acupuntura puede ayudar a reducir la frecuencia e intensidad de los episodios."
+      },
+      {
+        "h3_html": "Quieres un rostro más firme y descansado sin pasar por quirófano.",
+        "p": "Acupuntura facial que busca un efecto lifting natural, sin añadir volumen y respetando tu expresión."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Por qué acupuntura en AnyLopez",
+    "h2": "Seis razones para probarla aquí.",
+    "p": "Una técnica delicada, un trato cercano y un precio claro.",
+    "items": [
+      {
+        "h3": "Tres enfoques, una misma técnica",
+        "p_html": "Lifting facial, dolores por zona o migrañas: eliges el que encaja con lo que necesitas."
+      },
+      {
+        "h3": "Agujas muy finas",
+        "p_html": "Una técnica delicada, aplicada con calma y a tu ritmo."
+      },
+      {
+        "h3": "Valoración antes de empezar",
+        "p_html": "Te escuchamos y elegimos contigo el enfoque y las zonas de la primera sesión."
+      },
+      {
+        "h3": "Se adapta a ti",
+        "p_html": "En dolores y recuperación se trabaja por zona: empiezas por la que más te preocupa."
+      },
+      {
+        "h3": "Precio claro",
+        "p_html": "Lifting facial: desde 150 € por sesión. Dolores: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona. Lo sabes antes de empezar."
+      },
+      {
+        "h3": "Combinable con otros cuidados",
+        "p_html": "Puedes sumarle un masaje o un tratamiento facial de la clínica."
+      }
+    ]
+  },
+  "xsell": {
+    "eyebrow": "Si además quieres soltar tensión",
+    "h2_html": "Acupuntura y masaje <em>se complementan.</em>",
+    "p": "Puedes combinar las sesiones con un masaje relajante o terapéutico para sumar descanso y bienestar.",
+    "cta": "Ver masajes →"
+  },
+  "grid": {
+    "eyebrow": "Tres tratamientos · una técnica",
+    "h2": "Acupuntura en AnyLopez.",
+    "p": "Pulsa cualquier tarjeta para ver beneficios y precios.",
+    "altSuffix": "en AnyLopez Benidorm",
+    "detailsAria": "Ver detalles de",
+    "detailsCta": "Ver detalles →"
+  },
+  "process": {
+    "eyebrow": "¿Cómo lo empezamos?",
+    "h2": "Cuatro pasos, todo claro.",
+    "p": "Desde tu primer mensaje hasta el final de la sesión.",
+    "steps": [
+      {
+        "h3": "Reservas hueco",
+        "p": "Por llamada o WhatsApp eliges día y hora. Sin compromiso."
+      },
+      {
+        "h3": "Valoración personalizada",
+        "p": "Te preguntamos qué te molesta o qué quieres mejorar y elegimos el enfoque que encaja contigo."
+      },
+      {
+        "h3": "Sesión de acupuntura",
+        "p": "Colocamos agujas muy finas en los puntos elegidos y te relajas durante la sesión."
+      },
+      {
+        "h3": "Ritmo de sesiones",
+        "p": "Te proponemos una cadencia y la ajustamos según cómo te encuentres."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Dudas frecuentes",
+    "h2": "Dudas habituales sobre la acupuntura.",
+    "items": [
+      {
+        "q": "¿Qué es la acupuntura?",
+        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación por zonas, y migrañas."
+      },
+      {
+        "q": "¿Duele?",
+        "a": "Las agujas son muy finas. Al colocarlas puede notarse un leve pinchazo u hormigueo, que suele ser llevadero. Si algo te incomoda, nos lo dices y lo ajustamos."
+      },
+      {
+        "q": "¿Cuántas sesiones necesito?",
+        "a": "Depende de cada persona y de lo que busques. Tras la primera sesión te proponemos un ritmo y lo vamos ajustando contigo."
+      },
+      {
+        "q": "¿Puedo combinarla con mi tratamiento habitual?",
+        "a": "Consúltalo antes con tu profesional de la salud. La acupuntura es un apoyo complementario y no sustituye su seguimiento. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
+      },
+      {
+        "q": "¿Cuánto cuesta?",
+        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "Sin compromiso",
+    "h2_html": "Reserva tu primera sesión. <em>Empieza por la valoración.</em>",
+    "p": "Te escuchamos, elegimos el enfoque que mejor encaja contigo y te explicamos cómo sería el ritmo de sesiones.",
+    "cta": "Reservar valoración →"
+  }
+}

@@ -25,6 +25,7 @@
       "/services/tratamientos-faciales/": "Dermapen",
       "/services/depilacion/": "IPL Hair Removal",
       "/services/masajes/": "Massages",
+      "/services/acupuntura/": "Acupuncture",
       "/services/corporal/": "Body Treatments",
       "/services/estetica-decorativa/": "Micropigmentation"
     },
@@ -55,6 +56,7 @@
     "inyectables": "Botox & Fillers",
     "corporal": "Body Treatments",
     "masajes": "Massages",
+    "acupuntura": "Acupuncture",
     "estetica-decorativa": "Lash Extensions & Semi-Permanent Make-up",
     "depilacion": "IPL Hair Removal",
     "contact": "Contact"

@@ -1,16 +1,18 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MedicalSpecialty",
+  "@type": {{ cat.schemaType | dump | safe }},
   "name": {{ tx.jsonld.name | dump | safe }},
   "alternateName": {{ tx.jsonld.alternateName | dump | safe }},
   "description": {{ tx.jsonld.description | dump | safe }},
   "url": "{{ site.url }}{{ catPage.url }}",
+{%- if cat.schemaType == "MedicalSpecialty" %}
   "relevantSpecialty": [
 {%- for s in (cat.specialties or tx.jsonld.specialties) %}
     {{ s | dump | safe }}{% if not loop.last %},{% endif %}
 {%- endfor %}
   ],
+{%- endif %}
   "provider": { "@id": "{{ site.url }}/#clinic" }
 }
 </script>

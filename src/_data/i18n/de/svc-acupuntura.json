@@ -1,0 +1,169 @@
+{
+  "title": "Akupunktur in Benidorm — Gesichts-Lifting, Schmerzen und Migräne · AnyLopez",
+  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne. Sitzung ab 150 €. Persönliche, unverbindliche Beurteilung.",
+  "jsonld": {
+    "name": "AnyLopez Akupunktur",
+    "alternateName": "Akupunktur für Gesicht und Körper",
+    "description": "Drei Akupunktur-Behandlungen in der AnyLopez Ästhetikklinik Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne und Kopfschmerzen.",
+    "specialties": [
+      "Akupunktur-Lifting fürs Gesicht",
+      "Akupunktur bei Schmerzen und zur Regeneration",
+      "Akupunktur bei Migräne und Kopfschmerzen"
+    ],
+    "faq": [
+      {
+        "q": "Was ist Akupunktur?",
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
+      },
+      {
+        "q": "Tut das weh?",
+        "a": "Die Nadeln sind sehr fein. Beim Setzen kann man einen leichten Stich oder ein Kribbeln spüren, das meist gut auszuhalten ist. Wenn etwas unangenehm ist, sagen Sie es uns, wir passen es an."
+      },
+      {
+        "q": "Wie viele Sitzungen brauche ich?",
+        "a": "Das ist individuell und hängt von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
+      },
+      {
+        "q": "Kann ich sie mit meiner gewohnten Behandlung kombinieren?",
+        "a": "Besprechen Sie das vorher mit Ihrer Gesundheitsfachkraft. Akupunktur ist eine ergänzende Unterstützung und ersetzt deren Betreuung nicht. Bei anhaltenden Schmerzen oder Migräne setzen Sie diese Betreuung bitte fort."
+      },
+      {
+        "q": "Was kostet es?",
+        "a": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen und Regeneration: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone."
+      }
+    ]
+  },
+  "breadcrumb": {
+    "services": "Behandlungen",
+    "current": "Akupunktur"
+  },
+  "callCta": "Anrufen: 656 306 167",
+  "hero": {
+    "imgAlt": "Akupunktur-Sitzung in der AnyLopez Ästhetikklinik Benidorm",
+    "eyebrow": "Akupunktur · Gesichts-Lifting, Schmerzen und Migräne",
+    "h1_html": "Wohlbefinden und Ausstrahlung, <em>Punkt für Punkt.</em>",
+    "lead": "Für das Gesicht, das Sie erholt sehen möchten, und den Körper, der Verspannungen spürt. Akupunktur mit sehr feinen Nadeln, individuell und in ruhiger Atmosphäre.",
+    "ctaPrimary": "Beurteilung buchen →",
+    "reviews": "Google-Bewertungen",
+    "free": "Persönliche, unverbindliche Beurteilung"
+  },
+  "pain": {
+    "eyebrow": "Kommt Ihnen das bekannt vor?",
+    "h2": "Vielleicht erkennen Sie sich in einer dieser Situationen wieder.",
+    "p": "Eine Beschwerde, die immer wiederkommt, Kopfschmerzen, die den Tag bestimmen, oder ein müdes Gesicht: Es gibt andere Wege, auf sich zu achten.",
+    "items": [
+      {
+        "h3_html": "Rücken, unterer Rücken oder Schultern machen Ihnen schon länger zu schaffen.",
+        "p": "Dehnen, Wärme und Geduld, und die Verspannung kommt zurück. Manchmal lohnt sich ein gezielter, sanfter Ansatz."
+      },
+      {
+        "h3_html": "Kopfschmerzen schleichen sich in Ihre Woche.",
+        "p": "Den Alltag um eine Migräne herum zu planen, ist anstrengend. Akupunktur kann helfen, Häufigkeit und Intensität der Anfälle zu verringern."
+      },
+      {
+        "h3_html": "Sie wünschen sich ein festeres, erholteres Gesicht, ohne unters Messer zu gehen.",
+        "p": "Gesichtsakupunktur, die einen natürlichen Lifting-Effekt anstrebt, ohne zusätzliches Volumen und mit Respekt vor Ihrem Ausdruck."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Warum Akupunktur bei AnyLopez",
+    "h2": "Sechs Gründe, sie hier auszuprobieren.",
+    "p": "Eine feine Technik, persönliche Betreuung und ein klarer Preis.",
+    "items": [
+      {
+        "h3": "Drei Ansätze, eine Technik",
+        "p_html": "Gesichts-Lifting, Schmerzen nach Körperzone oder Migräne: Sie wählen, was zu Ihrem Bedarf passt."
+      },
+      {
+        "h3": "Sehr feine Nadeln",
+        "p_html": "Eine feine Technik, ruhig und in Ihrem Tempo angewendet."
+      },
+      {
+        "h3": "Beurteilung vor dem Start",
+        "p_html": "Wir hören zu und wählen gemeinsam Ansatz und Zonen für die erste Sitzung."
+      },
+      {
+        "h3": "Passt sich Ihnen an",
+        "p_html": "Bei Schmerzen und Regeneration arbeiten wir Zone für Zone: Sie beginnen mit der, die Sie am meisten beschäftigt."
+      },
+      {
+        "h3": "Klarer Preis",
+        "p_html": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone. Sie wissen es, bevor Sie beginnen."
+      },
+      {
+        "h3": "Kombinierbar mit anderer Pflege",
+        "p_html": "Sie können eine Massage oder eine Gesichtsbehandlung der Klinik hinzufügen."
+      }
+    ]
+  },
+  "xsell": {
+    "eyebrow": "Wenn Sie zusätzlich Verspannungen lösen möchten",
+    "h2_html": "Akupunktur und Massage <em>ergänzen sich.</em>",
+    "p": "Sie können die Sitzungen mit einer entspannenden oder therapeutischen Massage kombinieren, um zusätzliche Ruhe und Wohlbefinden zu gewinnen.",
+    "cta": "Massagen ansehen →"
+  },
+  "grid": {
+    "eyebrow": "Drei Behandlungen · eine Technik",
+    "h2": "Akupunktur bei AnyLopez.",
+    "p": "Tippen Sie auf eine Karte, um Vorteile und Preise zu sehen.",
+    "altSuffix": "bei AnyLopez Benidorm",
+    "detailsAria": "Details ansehen zu",
+    "detailsCta": "Details ansehen →"
+  },
+  "process": {
+    "eyebrow": "Wie fangen wir an?",
+    "h2": "Vier Schritte, alles klar.",
+    "p": "Von Ihrer ersten Nachricht bis zum Ende der Sitzung.",
+    "steps": [
+      {
+        "h3": "Termin reservieren",
+        "p": "Per Anruf oder WhatsApp wählen Sie Tag und Uhrzeit. Unverbindlich."
+      },
+      {
+        "h3": "Persönliche Beurteilung",
+        "p": "Wir fragen, was Sie belastet oder was Sie verbessern möchten, und wählen den passenden Ansatz."
+      },
+      {
+        "h3": "Akupunktur-Sitzung",
+        "p": "Wir setzen sehr feine Nadeln an den ausgewählten Punkten und Sie entspannen sich während der Sitzung."
+      },
+      {
+        "h3": "Rhythmus der Sitzungen",
+        "p": "Wir schlagen einen Rhythmus vor und passen ihn an Ihr Befinden an."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Häufige Fragen",
+    "h2": "Häufige Fragen zur Akupunktur.",
+    "items": [
+      {
+        "q": "Was ist Akupunktur?",
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
+      },
+      {
+        "q": "Tut das weh?",
+        "a": "Die Nadeln sind sehr fein. Beim Setzen kann man einen leichten Stich oder ein Kribbeln spüren, das meist gut auszuhalten ist. Wenn etwas unangenehm ist, sagen Sie es uns, wir passen es an."
+      },
+      {
+        "q": "Wie viele Sitzungen brauche ich?",
+        "a": "Das ist individuell und hängt von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
+      },
+      {
+        "q": "Kann ich sie mit meiner gewohnten Behandlung kombinieren?",
+        "a": "Besprechen Sie das vorher mit Ihrer Gesundheitsfachkraft. Akupunktur ist eine ergänzende Unterstützung und ersetzt deren Betreuung nicht. Bei anhaltenden Schmerzen oder Migräne setzen Sie diese Betreuung bitte fort."
+      },
+      {
+        "q": "Was kostet es?",
+        "a": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen und Regeneration: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "Unverbindlich",
+    "h2_html": "Reservieren Sie Ihre erste Sitzung. <em>Beginnen Sie mit der Beurteilung.</em>",
+    "p": "Wir hören zu, wählen den Ansatz, der am besten zu Ihnen passt, und erklären Ihnen, wie der Rhythmus der Sitzungen aussehen könnte.",
+    "cta": "Beurteilung buchen →"
+  }
+}

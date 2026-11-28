@@ -52,6 +52,9 @@
       { "value": "acido-hialuronico", "label": "Hyaluronsäure-Filler" },
       { "value": "vitaminas-exosomas", "label": "Vitamine + Exosomen" },
       { "value": "micropigmentacion", "label": "Micropigmentierung" },
+      { "value": "lifting-facial-acupuntura", "label": "Akupunktur-Lifting fürs Gesicht" },
+      { "value": "acupuntura-dolores-recuperacion", "label": "Akupunktur bei Schmerzen und zur Regeneration" },
+      { "value": "acupuntura-migranas", "label": "Akupunktur bei Migräne und Kopfschmerzen" },
       { "value": "otro", "label": "Sonstiges / Allgemeine Anfrage" }
     ],
     "mensaje": "Nachricht oder Anmerkungen",

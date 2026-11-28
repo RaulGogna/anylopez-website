@@ -49,6 +49,9 @@
       "Smooth wrinkles and restore volume (Botox & fillers)",
       "Glowing, healthy skin (facials, dermapen, peelings)",
       "Body treatments and contouring",
+      "Acupuncture Facial Lift",
+      "Acupuncture for Pain and Recovery",
+      "Acupuncture for Migraines and Headaches",
       "Other (hair removal, lash extensions, massages)"
     ],
     "other": "I'm not sure — recommend me"
@@ -82,6 +85,18 @@
       {
         "value": "Dermapen",
         "label": "Dermapen"
+      },
+      {
+        "value": "Lifting Facial con Acupuntura",
+        "label": "Acupuncture Facial Lift"
+      },
+      {
+        "value": "Acupuntura para Dolores y Recuperación",
+        "label": "Acupuncture for Pain and Recovery"
+      },
+      {
+        "value": "Acupuntura para Migrañas y Cefaleas",
+        "label": "Acupuncture for Migraines and Headaches"
       },
       {
         "value": "Otro",

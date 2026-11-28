@@ -1,0 +1,169 @@
+{
+  "title": "Acupuncture in Benidorm — facial lift, pain and migraines · AnyLopez",
+  "description": "Acupuncture at AnyLopez Benidorm: facial lift, pain and recovery by area, and migraines. Sessions from €150. Personalised assessment with no commitment.",
+  "jsonld": {
+    "name": "AnyLopez Acupuncture",
+    "alternateName": "Facial and body acupuncture",
+    "description": "Three acupuncture treatments at AnyLopez Aesthetic Clinic Benidorm: facial lift, pain and recovery by area, and migraines and headaches.",
+    "specialties": [
+      "Acupuncture Facial Lift",
+      "Acupuncture for Pain and Recovery",
+      "Acupuncture for Migraines and Headaches"
+    ],
+    "faq": [
+      {
+        "q": "What is acupuncture?",
+        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery by area, and migraines."
+      },
+      {
+        "q": "Does it hurt?",
+        "a": "The needles are very fine. You may feel a slight prick or tingling as they go in, which is usually bearable. If anything bothers you, tell us and we will adjust."
+      },
+      {
+        "q": "How many sessions do I need?",
+        "a": "It depends on each person and on what you are looking for. After the first session we suggest a pace and adjust it together."
+      },
+      {
+        "q": "Can I combine it with my usual treatment?",
+        "a": "Check with your healthcare professional first. Acupuncture is a complementary support and does not replace their follow-up. If you have persistent pain or migraines, please continue with it."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
+      }
+    ]
+  },
+  "breadcrumb": {
+    "services": "Services",
+    "current": "Acupuncture"
+  },
+  "callCta": "Call 656 306 167",
+  "hero": {
+    "imgAlt": "Acupuncture session at AnyLopez Aesthetic Clinic Benidorm",
+    "eyebrow": "Acupuncture · Facial lift, pain and migraines",
+    "h1_html": "Wellbeing and radiance, <em>point by point.</em>",
+    "lead": "For the face you want to see rested and the body that carries tension. Acupuncture with very fine needles, personalised and in a calm setting.",
+    "ctaPrimary": "Book your assessment →",
+    "reviews": "Google reviews",
+    "free": "Personalised assessment with no commitment"
+  },
+  "pain": {
+    "eyebrow": "Does any of this sound familiar?",
+    "h2": "You may recognise yourself in one of these.",
+    "p": "A discomfort that keeps coming back, a headache that shapes your day or a tired-looking face: there are other ways to look after yourself.",
+    "items": [
+      {
+        "h3_html": "Your back, lower back or shoulders have been bothering you for a while.",
+        "p": "Stretching, heat and patience, and the tension returns. Sometimes a gentle, targeted approach is worth trying."
+      },
+      {
+        "h3_html": "Headaches creep into your week.",
+        "p": "Planning around a migraine is exhausting. Acupuncture may help reduce the frequency and intensity of episodes."
+      },
+      {
+        "h3_html": "You want a firmer, more rested face without going under the knife.",
+        "p": "Facial acupuncture that aims for a natural lifting effect, with no added volume and respecting your expression."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why acupuncture at AnyLopez",
+    "h2": "Six reasons to try it here.",
+    "p": "A delicate technique, personal attention and a clear price.",
+    "items": [
+      {
+        "h3": "Three approaches, one technique",
+        "p_html": "Facial lift, pain by area or migraines: you choose what fits what you need."
+      },
+      {
+        "h3": "Very fine needles",
+        "p_html": "A delicate technique, applied calmly and at your pace."
+      },
+      {
+        "h3": "Assessment before we start",
+        "p_html": "We listen and choose together the approach and the areas for your first session."
+      },
+      {
+        "h3": "Adapts to you",
+        "p_html": "For pain and recovery we work area by area: you start with the one that worries you most."
+      },
+      {
+        "h3": "Clear pricing",
+        "p_html": "Facial lift: from €150 per session. Pain: from €150 per session and per area. Migraines: €150 per session and per area. You know it before you start."
+      },
+      {
+        "h3": "Easy to combine with other care",
+        "p_html": "You can add a massage or a facial treatment from the clinic."
+      }
+    ]
+  },
+  "xsell": {
+    "eyebrow": "If you also want to release tension",
+    "h2_html": "Acupuncture and massage <em>complement each other.</em>",
+    "p": "You can combine sessions with a relaxing or therapeutic massage to add rest and wellbeing.",
+    "cta": "See massages →"
+  },
+  "grid": {
+    "eyebrow": "Three treatments · one technique",
+    "h2": "Acupuncture at AnyLopez.",
+    "p": "Tap any card to see benefits and prices.",
+    "altSuffix": "at AnyLopez Benidorm",
+    "detailsAria": "See details of",
+    "detailsCta": "See details →"
+  },
+  "process": {
+    "eyebrow": "How do we get started?",
+    "h2": "Four steps, everything clear.",
+    "p": "From your first message to the end of the session.",
+    "steps": [
+      {
+        "h3": "Book a slot",
+        "p": "Choose a day and time by phone or WhatsApp. No commitment."
+      },
+      {
+        "h3": "Personalised assessment",
+        "p": "We ask what bothers you or what you want to improve, and choose the approach that fits you."
+      },
+      {
+        "h3": "Acupuncture session",
+        "p": "We place very fine needles on the chosen points and you relax during the session."
+      },
+      {
+        "h3": "Session rhythm",
+        "p": "We suggest a pace and adjust it according to how you feel."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "h2": "Common questions about acupuncture.",
+    "items": [
+      {
+        "q": "What is acupuncture?",
+        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery by area, and migraines."
+      },
+      {
+        "q": "Does it hurt?",
+        "a": "The needles are very fine. You may feel a slight prick or tingling as they go in, which is usually bearable. If anything bothers you, tell us and we will adjust."
+      },
+      {
+        "q": "How many sessions do I need?",
+        "a": "It depends on each person and on what you are looking for. After the first session we suggest a pace and adjust it together."
+      },
+      {
+        "q": "Can I combine it with my usual treatment?",
+        "a": "Check with your healthcare professional first. Acupuncture is a complementary support and does not replace their follow-up. If you have persistent pain or migraines, please continue with it."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "No commitment",
+    "h2_html": "Book your first session. <em>Start with the assessment.</em>",
+    "p": "We listen, choose the approach that suits you best and explain what the pace of sessions would look like.",
+    "cta": "Book your assessment →"
+  }
+}

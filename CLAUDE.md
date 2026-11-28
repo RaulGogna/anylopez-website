@@ -47,7 +47,7 @@ src/_data/
   pages.json + pagesI18n.js   # rutas/priority por idioma; "only": ["es"] para paginas de un solo idioma
   i18n/<lang>/chrome.json     # nav, header, footer, mobileBar, crumbs (lo comun a todas las paginas)
   i18n/<lang>/<pagina>.json   # copy de cada pagina (home, about, contact, services, svc-*, partials...)
-  catalogo/<lang>.json        # 36 tratamientos; precios identicos en todos los idiomas
+  catalogo/<lang>.json        # 39 tratamientos; precios identicos en todos los idiomas
 ```
 
 **Anadir un idioma** = 1 entrada en `langs.json` + su carpeta `i18n/<lang>/` + `catalogo/<lang>.json`. Cero cambios en plantillas.
@@ -124,7 +124,7 @@ para CI sin él) comprueba, en los 7 idiomas:
 - clics con modificador (Ctrl, Shift, botón central, Meta) abren pestaña y no el modal;
 - foco: Tab y Shift+Tab a 390 y 1440 px, sin nada enfocado bajo la cabecera, la fila de categorías ni la
   barra móvil, y orden de Tab entre objetivos, filas y chips;
-- desborde horizontal a 320–1440 px y ≤ 8,5 pantallas a 390×844.
+- desborde horizontal a 320–1440 px y ≤ 9 pantallas a 390×844.
 
 **Al cambiar precios del catálogo, `verify:hub` falla a propósito:** la tabla `PRECIO_ESPERADO` de
 `scripts/check-hub.mjs` está escrita a mano (no se deriva de `preciosDesde.js`, para que un error de esa
@@ -143,7 +143,7 @@ recibe el idioma.
 **Páginas de categoría (`/services/<cat>/`): una sola plantilla, `src/services/category.njk`.**
 Para añadir una categoría: entrada en `src/_data/serviceCategories.json` (solo lo que difiere de
 `defaults`), `pages.json`, `i18n/<lang>/svc-<id>.json`, los tratamientos en `catalogo/` y el
-enlace en `footer.servicesLinks` de `i18n/<lang>/chrome.json` (las 8 categorías, en los 7 idiomas). Lo que cambia de
+enlace en `footer.servicesLinks` de `i18n/<lang>/chrome.json` (las 9 categorías, en los 7 idiomas) y `crumbs.<id>` en el mismo fichero (sin él la página no emite `BreadcrumbList` y `llms.txt` omite la categoría). Lo que cambia de
 verdad respecto al resto va como override en `css/category.css` bajo
 `.category-page[data-category="<id>"]`. `scripts/compare-sites.mjs <baseline> <actual>` es una
 herramienta puntual para refactors de estas páginas: compara contra una baseline construida antes
@@ -157,7 +157,7 @@ anylopez/website/
 │   ├── _includes/base.njk     # Layout unico (header, footer, WA, mobile-bar) — 100% i18n, sin if-lang
 │   ├── _data/langs.json       # idiomas activos (es, en, fr, de)
 │   ├── _data/i18n/<lang>/     # copy por idioma (chrome + una entrada por pagina)
-│   ├── _data/catalogo/<lang>.json # 36 tratamientos · 8 categorias, por idioma
+│   ├── _data/catalogo/<lang>.json # 39 tratamientos · 9 categorias, por idioma
 │   ├── index.njk              # Homepage (paginada sobre langs)
 │   ├── about.njk              # ← referencia canonica del patron i18n
 │   ├── services.njk           # Hub del catalogo (byCategory + catalogo[l.code])
@@ -222,7 +222,7 @@ Para CSS variables completas: `.claude/css-variables.md`
   El navegador no bloquea el render por un stylesheet `media="print"`; el `onload` lo activa (`media='all'`) una vez descargado. El `<noscript>` cubre navegadores sin JS. Verificar siempre visualmente que no hay FOUC en la sección afectada. Incidente: jul-2026, `booking.njk`.
 - **Imágenes de catálogo llevan el nombre rotulado dentro.** Las de `images/tratamientos/` tienen el nombre del tratamiento horneado en la imagen. Al añadir un tratamiento nuevo, NUNCA reutilizar la imagen de otro (mostraría el rótulo equivocado): generar variante con PIL — banda crema translúcida `(246,242,237,242)` de ~44px sobre el rótulo viejo + texto nuevo en mayúsculas letterspaced (Arial 15, tracking 5px, color `(120,113,103)`) — y exportar PNG+WebP. Ejemplo: `triple-accion-anticelulitica.png` (2026-08-30).
 - **Precios del pack INDIBA duplicados en 4+ sitios.** `tratamientos.json` (ES+EN), `radiofrecuencia.njk` (HTML + 2 bloques JSON-LD + metas), `index.njk` (sección pack + Product schema + title/OG) y `services.njk` (hub) — todos con espejo EN. Al cambiar una tarifa, grep del precio/ahorro viejo en TODO `src/` (texto visible Y JSON-LD) antes de dar el cambio por cerrado: schema.org con precio distinto al visible es penalizable por Google (structured data price mismatch). Incidente: ago-2026, el claim "350 €/ahorras 525 €" sobrevivió en home, hub y un JSON-LD tras actualizar la página INDIBA.
-- **Footer = las 8 categorías de servicio.** El `footer-col` "Servicios/Treatments" en `base.njk` es el único enlace site-wide a las páginas de `/services/`. Si lista menos de las 8 categorías, las omitidas quedan huérfanas (solo enlazadas desde el hub) → Google las marca "Duplicada: canónica diferente" en GSC. Al crear una categoría nueva, añadirla SIEMPRE al footer (ES+EN). Incidente: jun-2026, masajes/corporal/estetica-decorativa quedaron fuera y cayeron en indexación.
+- **Footer = todas las categorías de servicio (hoy 9).** El `footer-col` "Servicios/Treatments" en `base.njk` es el único enlace site-wide a las páginas de `/services/`. Si lista menos que las que hay, las omitidas quedan huérfanas (solo enlazadas desde el hub) → Google las marca "Duplicada: canónica diferente" en GSC. Al crear una categoría nueva, añadirla SIEMPRE al footer (los 7 idiomas). Incidente: jun-2026, masajes/corporal/estetica-decorativa quedaron fuera y cayeron en indexación.
 
 ---
 
