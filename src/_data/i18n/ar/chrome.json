@@ -61,6 +61,6 @@
   },
   "formWa": {
     "hello": "مرحباً، أنا {name}.",
-    "treatment": "أودّ الاستفسار عن {treatment}."
+    "treatment": "أودّ الاستفسار عن: {treatment}."
   }
 }

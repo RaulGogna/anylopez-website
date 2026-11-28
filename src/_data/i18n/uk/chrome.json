@@ -61,6 +61,6 @@
   },
   "formWa": {
     "hello": "Доброго дня, мене звати {name}.",
-    "treatment": "Мене цікавить {treatment}."
+    "treatment": "Мене цікавить: {treatment}."
   }
 }

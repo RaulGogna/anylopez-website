@@ -202,8 +202,20 @@
     root.querySelector('[data-action="cancel"]').addEventListener("click", () => {
       els.modal.close ? els.modal.close() : els.modal.removeAttribute("open");
     });
+    const submitBtn = els.form.querySelector('button[type="submit"]');
+    let enviando = false;
+    // Si wa.me abre la app y esta pestana sigue viva, al volver el formulario debe poder usarse otra vez.
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && enviando) {
+        enviando = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
     els.form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (enviando) return;
+      enviando = true;
+      if (submitBtn) submitBtn.disabled = true;
       const fd = new FormData(els.form);
       const payload = {
         slot: fd.get("slot"),

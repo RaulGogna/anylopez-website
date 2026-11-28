@@ -283,12 +283,12 @@
       "servLabel": "Tratamiento de interés",
       "servPh": "Selecciona un tratamiento",
       "options": [
-        "Radiofrecuencia INDIBA",
-        "Ultherapy Lifting",
-        "Botox & Rellenos",
-        "Limpieza Facial",
-        "Dermapen",
-        "Otro / Consulta general"
+        { "value": "indiba", "label": "Radiofrecuencia INDIBA" },
+        { "value": "ultherapy", "label": "Ultherapy Lifting" },
+        { "value": "botox", "label": "Botox & Rellenos" },
+        { "value": "limpieza-facial", "label": "Limpieza Facial" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "otro", "label": "Otro / Consulta general" }
       ],
       "msgLabel": "Mensaje",
       "msgPh": "Cuéntanos en qué podemos ayudarte...",

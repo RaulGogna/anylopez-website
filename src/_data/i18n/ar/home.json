@@ -330,12 +330,12 @@
       "servLabel": "العلاج الذي يهمك",
       "servPh": "اختاري علاجاً",
       "options": [
-        "الترددات الراديوية INDIBA",
-        "شد Ultherapy",
-        "حقن Botox والفيلر",
-        "تنظيف البشرة",
-        "Dermapen",
-        "أخرى / استفسار عام"
+        { "value": "indiba", "label": "الترددات الراديوية INDIBA" },
+        { "value": "ultherapy", "label": "شد Ultherapy" },
+        { "value": "botox", "label": "حقن Botox والفيلر" },
+        { "value": "limpieza-facial", "label": "تنظيف البشرة" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "otro", "label": "أخرى / استفسار عام" }
       ],
       "msgLabel": "الرسالة",
       "msgPh": "أخبرينا كيف يمكننا مساعدتك...",

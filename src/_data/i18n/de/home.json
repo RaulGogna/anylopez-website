@@ -330,12 +330,12 @@
       "servLabel": "Gewünschte Behandlung",
       "servPh": "Behandlung auswählen",
       "options": [
-        "INDIBA Radiofrequenz",
-        "Ultherapy Lifting",
-        "Botox & Filler",
-        "Gesichtsreinigung",
-        "Dermapen",
-        "Sonstiges / Allgemeine Anfrage"
+        { "value": "indiba", "label": "INDIBA Radiofrequenz" },
+        { "value": "ultherapy", "label": "Ultherapy Lifting" },
+        { "value": "botox", "label": "Botox & Filler" },
+        { "value": "limpieza-facial", "label": "Gesichtsreinigung" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "otro", "label": "Sonstiges / Allgemeine Anfrage" }
       ],
       "msgLabel": "Nachricht",
       "msgPh": "Erzählen Sie uns, wie wir Ihnen helfen können...",

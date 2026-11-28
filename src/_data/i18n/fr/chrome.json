@@ -61,6 +61,6 @@
   },
   "formWa": {
     "hello": "Bonjour, je suis {name}.",
-    "treatment": "Je souhaite des informations sur {treatment}."
+    "treatment": "Je souhaite des informations sur : {treatment}."
   }
 }

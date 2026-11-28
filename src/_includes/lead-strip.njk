@@ -10,7 +10,7 @@
       <select name="tratamiento" aria-label="{{ tp.leadStrip.selAria }}">
         <option value="" disabled selected>{{ tp.leadStrip.selPh }}</option>
         {%- for o in tp.leadStrip.options %}
-        <option value="{{ o.value }}"{% if o.value == 'Otro' %} data-generic{% endif %} data-es="{{ i18n.es.partials.leadStrip.options[loop.index0].label }}">{{ o.label }}</option>
+        <option value="{{ o.value }}"{% if o.value == 'Otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.partials.leadStrip.options %}{% if e.value == o.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ o.label }}</option>
         {%- endfor %}
       </select>
       <button type="submit" class="btn btn-terra">{{ tp.leadStrip.submit }}</button>
@@ -21,6 +21,6 @@
         </label>
       </div>
     </form>
-    <p id="leadFormMsg">{{ tp.leadStrip.msg_html | safe }}</p>
+    <p id="leadFormMsg" role="status" tabindex="-1">{{ tp.leadStrip.msg_html | safe }}</p>
   </div>
 </section>

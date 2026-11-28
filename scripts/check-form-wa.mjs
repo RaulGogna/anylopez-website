@@ -2,7 +2,7 @@
  * ¿Los formularios mandan el lead a Formspree y después llevan a WhatsApp con el mensaje bien armado?
  *
  * Tres formularios (contacto, franja de captación de la home, "dónde estamos" de la home) x 7 idiomas:
- *  - A/B/C/D: Formspree responde 200, 500, aborta la conexión o no responde nunca (timeout):
+ *  - A/B/C (todos los idiomas) y D (colgado, solo es): Formspree responde 200, 500, aborta la conexión o no responde nunca:
  *    en los cuatro hay POST y después navegación de la pestaña principal (no popup) a wa.me.
  *  - El texto decodificado lleva nombre, etiqueta del tratamiento en el idioma de la página y mensaje;
  *    en no-ES, además, una línea en español con nombre y etiqueta ES. Nada de undefined, null ni "{".
@@ -47,6 +47,14 @@ const UMAMI_SPY = `window.umami = { track: (n, p) => {
 } };`;
 
 // Qué formulario, dónde vive, cómo se rellena y qué etiqueta (idioma de la página y ES) debe salir.
+// La etiqueta ES se empareja SIEMPRE por value (contacto y lead-strip) o por key (dónde estamos: sus <option> llevan
+// value=etiqueta, para que el correo siga diciendo lo mismo que antes, y data-key=identificador estable): si el
+// orden de las opciones de un idioma difiere del español, un emparejamiento por índice daría la etiqueta ES equivocada.
+function porValor(opts, v) {
+  const o = opts.find((x) => x.value === v);
+  if (!o) throw new Error(`no hay opción con value "${v}"`);
+  return o.label;
+}
 function formDefs(code) {
   const c = i18n(code, "contact").form.options;
   const ces = i18n("es", "contact").form.options;
@@ -54,35 +62,32 @@ function formDefs(code) {
   const lpes = i18n("es", "partials").leadStrip.options;
   const dh = i18n(code, "home").donde.form.options;
   const dhes = i18n("es", "home").donde.form.options;
-  const iC = c.findIndex((o) => o.value === "botox");
-  const iL = lp.findIndex((o) => o.value === "Botox");
   return [
     { id: "contact", path: "/contact/", sel: "#contactForm", location: "form-contact", hasMsg: true, hasApellidos: true,
-      tratValue: "botox", label: c[iC].label, labelEs: ces[iC].label,
-      successId: "formSuccess", genValue: "otro", genLabel: c.find((o) => o.value === "otro").label },
+      tratValue: "botox", label: porValor(c, "botox"), labelEs: porValor(ces, "botox"),
+      successId: "formSuccess", genValue: "otro", genLabel: porValor(c, "otro") },
     { id: "lead", path: "/", sel: "#leadForm", location: "form-leadForm", hasMsg: false,
-      tratValue: "Botox", label: lp[iL].label, labelEs: lpes[iL].label,
-      successId: "leadFormMsg", genValue: "Otro", genLabel: lp.find((o) => o.value === "Otro").label },
+      tratValue: "Botox", label: porValor(lp, "Botox"), labelEs: porValor(lpes, "Botox"),
+      successId: "leadFormMsg", genValue: "Otro", genLabel: porValor(lp, "Otro") },
     { id: "donde", path: "/", sel: "#dondeForm", location: "form-dondeForm", hasMsg: true,
-      tratValue: dh[2], label: dh[2], labelEs: dhes[2], tratIndex: 2,
-      successId: "dondeFormSuccess", genIndex: dh.length - 1, genLabel: dh[dh.length - 1] },
+      tratValue: porValor(dh, "botox"), label: porValor(dh, "botox"), labelEs: porValor(dhes, "botox"),
+      successId: "dondeFormSuccess", genValue: porValor(dh, "otro"), genLabel: porValor(dh, "otro") },
   ];
 }
 
-async function rellenar(page, f, { telefono = TEL, tratamiento = true, mensaje = true, generico = false } = {}) {
+function fraseTratamiento(code) {
+  const frag = i18n(code, "chrome").formWa.treatment.split("{treatment}")[0].trim();
+  if (!frag) throw new Error(`formWa.treatment de ${code} no tiene texto fijo antes de {treatment}: el gate no podría detectar la frase hueca`);
+  return frag;
+}
+
+async function rellenar(page, f, { telefono = TEL, tratamiento = true, mensaje = true, generico = false, nombre = NOMBRE } = {}) {
   const form = page.locator(f.sel);
-  await form.locator('[name="nombre"]').fill(NOMBRE);
+  await form.locator('[name="nombre"]').fill(nombre);
   if (f.hasApellidos) await form.locator('[name="apellidos"]').fill(APELLIDOS);
   if (f.id === "contact") await form.locator('[name="email"]').fill("lucia@example.com");
   if (telefono) await form.locator('[name="telefono"]').fill(telefono);
-  if (tratamiento) {
-    const sel = form.locator('select[name="tratamiento"]');
-    if (generico) {
-      if (f.id === "donde") await sel.selectOption({ index: f.genIndex + 1 });
-      else await sel.selectOption(f.genValue);
-    } else if (f.id === "donde") await sel.selectOption({ index: f.tratIndex + 1 });
-    else await sel.selectOption(f.tratValue);
-  }
+  if (tratamiento) await form.locator('select[name="tratamiento"]').selectOption(generico ? f.genValue : f.tratValue);
   if (mensaje && f.hasMsg) await form.locator('[name="mensaje"]').fill(MENSAJE);
   await form.locator('[name="_consent"]').check();
 }
@@ -90,6 +95,8 @@ async function rellenar(page, f, { telefono = TEL, tratamiento = true, mensaje =
 async function caso(browser, base, lang, f, modo) {
   const fallos = [];
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, bypassCSP: modo === "L" });
+  const casoId = ++casoN;
+  const lentoUrl = `${lentoBase}/${casoId}`;
   await ctx.addInitScript(UMAMI_SPY);
   const page = await ctx.newPage();
   const posts = [];
@@ -98,6 +105,7 @@ async function caso(browser, base, lang, f, modo) {
   const instantanea = { snap: undefined };
   const errores = [];
   let popups = 0;
+  let waReqs = 0;
   page.on("pageerror", (e) => errores.push(e.message));
   ctx.on("page", () => { if (ctx.pages().length > 1) popups++; });
   page.on("dialog", (d) => d.accept());
@@ -114,6 +122,10 @@ async function caso(browser, base, lang, f, modo) {
       if (modo === "B") return route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"x"}' });
       if (modo === "C") return route.abort("failed");
       if (modo === "D") return; // colgada: nunca responde
+      if (modo === "T" || modo === "V") { // tardía: responde 200 pasada la redirección, con la pestaña aún viva (wa.me responde 204)
+        await new Promise((r) => setTimeout(r, 7500));
+        return route.fulfill({ status: 200, contentType: "application/json", body: "{}" }).catch(() => {});
+      }
       if (modo === "S") return route.fulfill({ status: 200, contentType: "text/html", body: "<title>formspree</title>" });
       return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
     }
@@ -123,6 +135,8 @@ async function caso(browser, base, lang, f, modo) {
       return route.continue();
     }
     if (u.hostname === "wa.me") {
+      waReqs++;
+      if (modo === "T" || modo === "V") return route.fulfill({ status: 204 });
       return route.fulfill({ status: 200, contentType: "text/html", body: "<title>wa</title>" });
     }
     if (u.pathname === "/__umami") {
@@ -140,11 +154,43 @@ async function caso(browser, base, lang, f, modo) {
   try {
     await page.goto(base + (lang.prefix || "") + f.path, { waitUntil: "load" });
     if (modo === "L") await page.locator(f.sel).evaluate((el, url) => { el.action = url; }, lentoUrl);
-    const invalido = modo === "invalido";
+    const invalido = modo === "invalido" || modo === "espacios";
     const vacio = modo === "vacio";
-    await rellenar(page, f, { telefono: invalido ? "" : TEL, tratamiento: !vacio, mensaje: !vacio, generico: modo === "otro" });
+    await rellenar(page, f, { telefono: modo === "invalido" ? "" : TEL, tratamiento: !vacio, mensaje: !vacio, generico: modo === "otro", nombre: modo === "espacios" ? "   " : NOMBRE });
+    if (modo === "grande") {
+      // Cuerpo de >64 KB: con keepalive el fetch se rechazaría y el correo se perdería. Los textareas llevan maxlength.
+      await page.locator(`${f.sel} [name="nombre"]`).evaluate((el, n) => { el.value = n + "x".repeat(70000); }, NOMBRE);
+      if (f.hasMsg) {
+        const max = await page.locator(`${f.sel} textarea`).getAttribute("maxlength");
+        if (max !== "2000") fallos.push(`el textarea no lleva maxlength="2000" (${max})`);
+      }
+    }
+    const botonOriginal = await page.locator(`${f.sel} button[type="submit"]`).innerHTML();
     const t0 = Date.now();
-    await page.locator(`${f.sel} button[type="submit"]`).click();
+    if (modo === "doble") await page.locator(f.sel).evaluate((el) => { el.requestSubmit(); el.requestSubmit(); });
+    else await page.locator(`${f.sel} button[type="submit"]`).click();
+
+    if (modo === "T" || modo === "V") {
+      // wa.me responde 204: la pestaña sigue viva. T: el 200 de los 7,5 s (ya redirigido) muestra el bloque de éxito.
+      // V: antes de ese 200 vuelve la visibilidad: el botón se rehabilita con su contenido original (SVG incluido) y la
+      // respuesta vieja NO redirige otra vez ni emite otro whatsapp_clicked.
+      while (waReqs === 0 && Date.now() - t0 < 9000) await page.waitForTimeout(100);
+      if (waReqs !== 1) { fallos.push(`redirecciones a wa.me: ${waReqs} (se esperaba 1)`); return fallos; }
+      if (modo === "V") {
+        await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+        const est = await page.locator(`${f.sel} button[type="submit"]`).evaluate((b) => ({ dis: b.disabled, html: b.innerHTML }));
+        if (est.dis) fallos.push("el botón sigue deshabilitado al volver la visibilidad");
+        if (est.html !== botonOriginal) fallos.push(`el botón no recupera su contenido original: ${JSON.stringify(est.html)} != ${JSON.stringify(botonOriginal)}`);
+      }
+      await page.waitForTimeout(Math.max(0, 9500 - (Date.now() - t0)));
+      const vis = await page.evaluate((id) => getComputedStyle(document.getElementById(id)).display !== "none", f.successId);
+      if (!vis) fallos.push("200 tardío: el bloque de éxito no se muestra");
+      if (waReqs !== 1) fallos.push(`la respuesta vieja provocó otra redirección (${waReqs} en total)`);
+      const was = umami.filter(([n]) => n === "whatsapp_clicked").length;
+      if (was !== 1) fallos.push(`whatsapp_clicked emitido ${was} veces (se esperaba 1)`);
+      if (errores.length) fallos.push(`errores de JS: ${errores.join(" | ")}`);
+      return fallos;
+    }
 
     if (modo === "S") {
       // Sin wa-lead.js los manejadores no deben secuestrar el envío: POST nativo a Formspree.
@@ -174,13 +220,14 @@ async function caso(browser, base, lang, f, modo) {
     else {
       const body = posts[0];
       if (!body.includes(NOMBRE)) fallos.push("el POST no lleva el nombre");
+      if (modo === "grande" && body.length < 65536) fallos.push(`el POST de "grande" mide ${body.length} (< 64 KiB)`);
       if (!body.includes(TEL)) fallos.push("el POST no lleva el teléfono");
       if (!vacio && modo !== "otro" && !body.includes(f.tratValue)) fallos.push("el POST no lleva el tratamiento");
     }
     if (eventos[0]?.t !== "post") fallos.push("la navegación a wa.me ocurrió sin POST previo");
 
     await page.waitForTimeout(300);
-    const exitoEsperado = ["A", "vacio", "otro"].includes(modo);
+    const exitoEsperado = ["A", "vacio", "otro", "doble", "grande"].includes(modo);
     const snap = instantanea.snap;
     if (!snap) fallos.push("no llegó el estado de la página al redirigir");
     else if (exitoEsperado && !(snap.exito && snap.formOculto)) fallos.push(`Formspree OK: el bloque de éxito debía verse y el formulario ocultarse (${JSON.stringify(snap)})`);
@@ -189,7 +236,7 @@ async function caso(browser, base, lang, f, modo) {
       // El servidor local de formspree.io responde a los 7,5 s, pasada la redirección. Lo fiable es lo que ve ÉL:
       // el POST completo y la conexión abierta hasta poder responder (sin keepalive, la navegación la corta).
       await page.waitForTimeout(Math.max(0, 9500 - (Date.now() - t0)));
-      const regs = lentoRegistros.filter((x) => x.t >= t0);
+      const regs = lentoRegistros.filter((x) => x.url === `/f/lento/${casoId}`);
       if (!regs.some((x) => x.cuerpo.includes(NOMBRE) && x.cuerpo.includes(TEL))) fallos.push("Formspree lento: el servidor no recibió el POST completo");
       if (!regs.some((x) => x.respondido)) fallos.push("Formspree lento: la conexión se cortó antes de que el servidor pudiera responder (POST abortado)");
     }
@@ -205,8 +252,7 @@ async function caso(browser, base, lang, f, modo) {
     const cuerpo = text.split("\n\n")[0];
     if (!cuerpo.includes(NOMBRE)) fallos.push("el cuerpo del mensaje no lleva el nombre");
     if (modo === "otro") {
-      const trat = i18n(lang.code, "chrome").formWa.treatment;
-      const frag = trat.split("{treatment}")[0].trim();
+      const frag = fraseTratamiento(lang.code);
       if (text.includes(f.genLabel)) fallos.push(`la opción genérica aparece como tratamiento: "${f.genLabel}"`);
       if (text.includes(frag)) fallos.push(`opción genérica: aparece la frase de tratamiento "${frag}"`);
       if (/Otro/.test(text)) fallos.push(`opción genérica: "Otro" aparece en el mensaje: ${JSON.stringify(text)}`);
@@ -223,9 +269,8 @@ async function caso(browser, base, lang, f, modo) {
         }
       }
     } else {
-      const trat = i18n(lang.code, "chrome").formWa?.treatment || "";
-      const frag = trat.split("{treatment}")[0].trim();
-      if (frag && text.includes(frag)) fallos.push(`sin tratamiento aparece la frase hueca "${frag}"`);
+      const frag = fraseTratamiento(lang.code);
+      if (text.includes(frag)) fallos.push(`sin tratamiento aparece la frase hueca "${frag}"`);
       if (/ {2}|\.\.|\.\s*\./.test(text) || text !== text.trim() || /[ \t]\n|\n[ \t]|\n{3,}/.test(text)) fallos.push(`espacios o puntos sobrantes: ${JSON.stringify(text)}`);
       if (!es && !text.split("\n").pop().includes(NOMBRE)) fallos.push("falta la línea en español");
     }
@@ -234,7 +279,58 @@ async function caso(browser, base, lang, f, modo) {
     const was = umami.filter(([n]) => n === "whatsapp_clicked");
     if (was.length !== 1) fallos.push(`whatsapp_clicked emitido ${was.length} veces (se esperaba 1)`);
     else if (was[0][1]?.location !== f.location) fallos.push(`whatsapp_clicked con location ${JSON.stringify(was[0][1])}, se esperaba ${f.location}`);
-    if (!umami.some(([n]) => n === "form_submitted")) fallos.push("no se emitió form_submitted");
+    const subs = umami.filter(([n]) => n === "form_submitted").length;
+    if (subs !== 1) fallos.push(`form_submitted emitido ${subs} veces (se esperaba 1)`);
+  } catch (err) {
+    fallos.push(`excepción: ${err.message || err}`);
+  } finally {
+    await ctx.close();
+  }
+  return fallos;
+}
+
+// Reservas (booking.js): Formspree 200 redirige enseguida; colgado, a los ~5 s. Doble envío = 1 solo POST.
+// La API de huecos se simula para no depender del worker en vivo.
+async function casoReservas(browser, base, modo) {
+  const fallos = [];
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  let posts = 0, tWa = 0, waUrl = "";
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  const d = new Date(); d.setDate(d.getDate() + 1); d.setUTCHours(9, 0, 0, 0);
+  const slot = { start: d.toISOString(), end: new Date(d.getTime() + 3600e3).toISOString() };
+  await page.route("**/*", async (route) => {
+    const u = new URL(route.request().url());
+    if (u.hostname.includes("booking-worker")) return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ slots: [slot] }) });
+    if (u.hostname === "formspree.io") {
+      if (route.request().method() === "POST") posts++;
+      if (modo === "colgado") return;
+      return route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" });
+    }
+    if (u.hostname === "wa.me") { tWa = Date.now(); waUrl = u.href; return route.fulfill({ status: 200, contentType: "text/html", body: "<title>wa</title>" }); }
+    if (u.hostname === "anylopez.test") return route.continue();
+    return route.abort();
+  });
+  try {
+    await page.goto(base + "/", { waitUntil: "load" });
+    await page.locator("#booking").scrollIntoViewIfNeeded();
+    await page.locator(".booking-day.has-slots").first().click();
+    await page.locator(".booking-slot").first().click();
+    const f = page.locator('[data-bind="form"]');
+    await f.locator('[name="name"]').fill(NOMBRE);
+    await f.locator('[name="phone"]').fill(TEL);
+    await f.locator('select[name="treatment"]').selectOption({ index: 1 });
+    const t0 = Date.now();
+    await f.evaluate((el) => { el.requestSubmit(); el.requestSubmit(); });
+    await page.waitForURL(/^https:\/\/wa\.me\//, { timeout: 9000 }).catch(() => {});
+    if (!tWa) { fallos.push(`reservas: no hubo navegación a wa.me (POSTs a Formspree: ${posts}, errores JS: ${errores.join(" / ") || "ninguno"})`); return fallos; }
+    const dt = tWa - t0;
+    if (modo === "200" && dt > 3000) fallos.push(`reservas 200: redirigió a los ${dt} ms (> 3 s)`);
+    if (modo === "colgado" && (dt < 4500 || dt > 6500)) fallos.push(`reservas colgado: redirigió a los ${dt} ms (se esperaba ~5 s)`);
+    if (posts !== 1) fallos.push(`reservas: POSTs a Formspree ${posts} (se esperaba 1; doble envío)`);
+    if (!decodeURIComponent(new URL(waUrl).searchParams.get("text") || "").includes(NOMBRE)) fallos.push("reservas: el mensaje no lleva el nombre");
+    if (errores.length) fallos.push(`errores de JS: ${errores.join(" | ")}`);
   } catch (err) {
     fallos.push(`excepción: ${err.message || err}`);
   } finally {
@@ -252,9 +348,11 @@ if (!base) {
 // Servidor HTTP local que hace de Formspree solo en el caso "lento" (page.route no distingue un POST
 // abortado por la navegación de uno que sobrevive): recibe el cuerpo entero y responde a los 7,5 s.
 // El test reescribe el `action` del formulario a esta URL y usa bypassCSP, para no meter claves ni certificados.
+// Cada caso usa su propia ruta (/f/lento/<n>) y solo mira sus registros.
+let casoN = 0;
 const lentoRegistros = [];
-const lentoHttps = createHttp((req, res) => {
-  const reg = { t: Date.now(), cuerpo: "", respondido: false };
+const lentoHttp = createHttp((req, res) => {
+  const reg = { url: req.url, cuerpo: "", respondido: false };
   lentoRegistros.push(reg);
   const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
   if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
@@ -264,8 +362,8 @@ const lentoHttps = createHttp((req, res) => {
     res.writeHead(200, { ...cors, "content-type": "application/json" }).end("{}", () => { reg.respondido = true; });
   }, 7500);
 });
-await new Promise((r) => lentoHttps.listen(0, "127.0.0.1", r));
-const lentoUrl = `http://127.0.0.1:${lentoHttps.address().port}/f/lento`;
+await new Promise((r) => lentoHttp.listen(0, "127.0.0.1", r));
+const lentoBase = `http://127.0.0.1:${lentoHttp.address().port}/f/lento`;
 const browser = await chromium.launch({ args: ["--host-resolver-rules=MAP anylopez.test 127.0.0.1"] });
 
 const tareas = [];
@@ -274,11 +372,20 @@ for (const lang of LANGS) {
   for (const f of formDefs(lang.code)) {
     for (const modo of ["A", "B", "C", "invalido", "vacio", "otro", "S"]) tareas.push({ nombre: `${lang.code}/${f.id}/${modo}`, run: () => caso(browser, base, lang, f, modo) });
     if (lang.code === "es") tareas.push({ nombre: `es/${f.id}/D-timeout`, run: () => caso(browser, base, lang, f, "D") });
-    if (lang.code === "es") tareas.push({ nombre: `es/${f.id}/L-lento`, run: () => caso(browser, base, lang, f, "L") });
+    if (lang.code === "es") {
+      for (const [modo, nombre] of [["L", "L-lento"], ["T", "T-tardio"], ["V", "V-vuelta"], ["doble", "doble"], ["grande", "grande"], ["espacios", "espacios"]]) {
+        tareas.push({ nombre: `es/${f.id}/${nombre}`, run: () => caso(browser, base, lang, f, modo) });
+      }
+    }
   }
 }
 
+for (const m of ["200", "colgado"]) tareas.push({ nombre: `es/reservas/${m}`, run: () => casoReservas(browser, base, m) });
 if (FILTRO) tareas.splice(0, tareas.length, ...tareas.filter((t) => FILTRO.test(t.nombre)));
+if (tareas.length === 0) {
+  console.error(`ROJO: FORM_WA_FILTER=${process.env.FORM_WA_FILTER} no casa con ningún caso: un filtro vacío daría verde sin comprobar nada`);
+  process.exit(1);
+}
 const POOL = 4;
 let i = 0;
 const rojos = [];
@@ -291,7 +398,7 @@ await Promise.all(Array.from({ length: POOL }, async () => {
 }));
 await browser.close();
 if (server) server.close();
-lentoHttps.close();
+lentoHttp.close();
 
 if (rojos.length) {
   console.error(`ROJO: ${rojos.length} de ${tareas.length} casos fallan\n` + rojos.sort().map((r) => " - " + r).join("\n"));

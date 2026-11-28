@@ -7,6 +7,8 @@
  * Redirección en la misma pestaña y no window.open: tras un await, Safari iOS bloquea el popup. */
 (function () {
   var REDIRECT_MS = 5000;
+  // keepalive rechaza cuerpos de más de 64 KiB (y el correo se perdería en silencio): por encima se usa un fetch normal.
+  var KEEPALIVE_MAX = 60000;
   var states = new WeakMap();
 
   function fill(tpl, key, value) {
@@ -46,25 +48,61 @@
     if (!box) return false;
     form.style.display = 'none';
     box.style.display = 'block';
+    box.focus();
     return true;
+  }
+
+  function bodyBytes(fd) {
+    var n = 0, enc = new TextEncoder();
+    fd.forEach(function (v, k) { n += enc.encode(k).length + (typeof v === 'string' ? enc.encode(v).length : v.size) + 64; });
+    return n;
+  }
+
+  // Un nombre o teléfono de solo espacios pasa el `required` nativo: se vacía para que el navegador avise con su texto.
+  function validate(form) {
+    var ok = true;
+    Array.prototype.forEach.call(form.querySelectorAll('input[required]:not([type="checkbox"])'), function (el) {
+      if (typeof el.value !== 'string') return;
+      if (el.value !== el.value.trim()) el.value = el.value.trim();
+      if (!el.value) ok = false;
+    });
+    if (!ok) form.reportValidity();
+    return ok;
+  }
+
+  function state(form, btn) {
+    var st = states.get(form);
+    if (st) return st;
+    st = { original: btn ? btn.innerHTML : '', id: 0, busy: false, done: false, shown: false };
+    states.set(form, st);
+    // Volver a la página (bfcache o, con wa.me abriendo la app, la pestaña que nunca se descargó) deja el botón en
+    // «Enviando…»: si el envío no salió bien, el formulario vuelve a ser usable; si salió bien, queda el bloque de éxito.
+    function reset() {
+      if (!st.done || st.shown) return;
+      if (btn) { btn.disabled = false; btn.innerHTML = st.original; }
+      st.busy = false;
+      st.done = false;
+      st.id++; // invalida timers y respuestas del envío anterior
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) reset(); });
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reset(); });
+    return st;
+  }
+
+  function busy(form) {
+    var st = states.get(form);
+    return !!(st && st.busy);
   }
 
   function send(form) {
     var btn = form.querySelector('button[type="submit"]');
-    var st = states.get(form);
-    if (!st) {
-      st = { original: btn ? btn.textContent : '' };
-      states.set(form, st);
-      // Volver atrás desde WhatsApp restaura la página desde bfcache: si el envío falló, el formulario
-      // vuelve usable; si salió bien, se queda el bloque de éxito para que no se reenvíe.
-      window.addEventListener('pageshow', function (e) {
-        if (!e.persisted || st.shown) return;
-        if (btn) { btn.disabled = false; btn.textContent = st.original; }
-        st.done = false;
-      });
-    }
+    var st = state(form, btn);
+    if (st.busy) return;
+    if (!validate(form)) return;
+    st.busy = true;
     st.shown = false;
     st.done = false;
+    var id = ++st.id;
     if (btn) {
       btn.disabled = true;
       if (form.dataset.waSending) btn.textContent = form.dataset.waSending;
@@ -73,23 +111,24 @@
     var name = form.dataset.formName || form.id || 'unknown';
 
     function go() {
-      if (st.done) return;
+      if (st.id !== id || st.done) return; // un envío viejo no redirige dos veces
       st.done = true;
       if (typeof window.anylopezTrack === 'function') window.anylopezTrack('whatsapp_clicked', { location: 'form-' + name });
       window.location.href = url;
     }
 
     // keepalive: el POST sobrevive a la navegación; a los 5 s solo se redirige, no se aborta nada.
+    var body = new FormData(form);
     var timer = setTimeout(go, REDIRECT_MS);
     fetch(form.action, {
       method: 'POST',
-      body: new FormData(form),
+      body: body,
       headers: { 'Accept': 'application/json' },
-      keepalive: true
+      keepalive: bodyBytes(body) < KEEPALIVE_MAX
     }).then(function (r) {
-      if (r.ok && !st.done) st.shown = showSuccess(form);
+      if (r.ok) st.shown = showSuccess(form);
     }, function () {}).then(function () { clearTimeout(timer); go(); });
   }
 
-  window.waLead = { send: send };
+  window.waLead = { send: send, busy: busy };
 })();

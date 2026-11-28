@@ -124,14 +124,14 @@ eleventyComputed:
                 <label for="tratamiento">{{ tx.form.tratamiento }}</label>
                 <select id="tratamiento" name="tratamiento">
                   {%- for opt in tx.form.options %}
-                  <option value="{{ opt.value }}"{% if opt.value == 'otro' %} data-generic{% endif %} data-es="{{ i18n.es.contact.form.options[loop.index0].label }}">{{ opt.label }}</option>
+                  <option value="{{ opt.value }}"{% if opt.value == 'otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.contact.form.options %}{% if e.value == opt.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ opt.label }}</option>
                   {%- endfor %}
                 </select>
               </div>
 
               <div class="form-group">
                 <label for="mensaje">{{ tx.form.mensaje }}</label>
-                <textarea id="mensaje" name="mensaje" placeholder="{{ tx.form.mensajePh }}"></textarea>
+                <textarea id="mensaje" name="mensaje" maxlength="2000" placeholder="{{ tx.form.mensajePh }}"></textarea>
               </div>
 
               <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
@@ -152,7 +152,7 @@ eleventyComputed:
               </p>
             </form>
 
-            <div id="formSuccess" style="display:none; text-align:center; padding:32px 0;">
+            <div id="formSuccess" role="status" tabindex="-1" style="display:none; text-align:center; padding:32px 0;">
               <div style="font-size:48px; margin-bottom:16px;">✅</div>
               <h3 style="color:var(--primary); margin-bottom:8px;">{{ tx.form.successH3 }}</h3>
               <p style="color:var(--text-mid);">{{ tx.form.successP_html | safe }}</p>
@@ -177,6 +177,7 @@ eleventyComputed:
   <script>
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      if (window.waLead && window.waLead.busy(this)) { e.stopPropagation(); return; }
       const form = this;
       const nombre = document.getElementById('nombre').value.trim();
       const apellidos = document.getElementById('apellidos').value.trim();

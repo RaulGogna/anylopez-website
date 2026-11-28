@@ -283,12 +283,12 @@
       "servLabel": "Интересующая процедура",
       "servPh": "Выберите процедуру",
       "options": [
-        "Радиочастота INDIBA",
-        "Ultherapy лифтинг",
-        "Ботокс и филлеры",
-        "Чистка лица",
-        "Dermapen",
-        "Другое / Общая консультация"
+        { "value": "indiba", "label": "Радиочастота INDIBA" },
+        { "value": "ultherapy", "label": "Ultherapy лифтинг" },
+        { "value": "botox", "label": "Ботокс и филлеры" },
+        { "value": "limpieza-facial", "label": "Чистка лица" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "otro", "label": "Другое / Общая консультация" }
       ],
       "msgLabel": "Сообщение",
       "msgPh": "Расскажите, чем мы можем вам помочь...",

@@ -283,12 +283,12 @@
       "servLabel": "Процедура, яка цікавить",
       "servPh": "Оберіть процедуру",
       "options": [
-        "Радіочастота INDIBA",
-        "Ultherapy ліфтинг",
-        "Ботокс і філери",
-        "Чищення обличчя",
-        "Dermapen",
-        "Інше / загальна консультація"
+        { "value": "indiba", "label": "Радіочастота INDIBA" },
+        { "value": "ultherapy", "label": "Ultherapy ліфтинг" },
+        { "value": "botox", "label": "Ботокс і філери" },
+        { "value": "limpieza-facial", "label": "Чищення обличчя" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "otro", "label": "Інше / загальна консультація" }
       ],
       "msgLabel": "Повідомлення",
       "msgPh": "Розкажіть, чим ми можемо вам допомогти...",
