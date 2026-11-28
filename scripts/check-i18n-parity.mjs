@@ -93,6 +93,10 @@ function mayMatchSpanish(value) {
 const EXCEPCIONES = new Map([
   ["fr::home.json::hero.chips[2]", "«Pack», «min» y «€» se escriben igual en francés"],
   ["fr::catalogo::tratamientos[8].nombre", "«Cicatrices» es idéntico en francés y español"],
+  ["en::about.json::equipo.roles.svitlana_nombre", "nombre propio: se escribe igual"],
+  ["fr::about.json::equipo.roles.svitlana_nombre", "nombre propio: se escribe igual"],
+  ["de::about.json::equipo.roles.svitlana_nombre", "nombre propio: se escribe igual"],
+  ["ar::about.json::equipo.roles.svitlana_nombre", "nombre propio, en letras latinas en la versión árabe"],
   ["en::catalogo::tratamientos[11].nombre", "«Dermaplaning Facial» es el nombre comercial, y «facial» es palabra inglesa"],
 ]);
 
