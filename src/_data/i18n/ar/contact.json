@@ -54,7 +54,7 @@
       { "value": "micropigmentacion", "label": "المكياج الدائم" },
       { "value": "lifting-facial-acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
       { "value": "acupuntura-dolores-recuperacion", "label": "الوخز بالإبر للآلام والتعافي" },
-      { "value": "acupuntura-migranas", "label": "الوخز بالإبر للصداع النصفي" },
+      { "value": "acupuntura-migranas", "label": "الوخز بالإبر للصداع والصداع النصفي" },
       { "value": "otro", "label": "أخرى / استشارة عامة" }
     ],
     "mensaje": "رسالة أو ملاحظات",

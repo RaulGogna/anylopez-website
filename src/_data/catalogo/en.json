@@ -1306,7 +1306,7 @@
       "categoria": "acupuntura",
       "nombre": "Acupuncture for Pain and Recovery",
       "descripcion": "Acupuncture sessions per area (back, lower back, shoulders, legs and knees) that may help ease certain discomforts, relax muscles and support recovery.",
-      "paraQuien": "For those with discomfort in the back, lower back, shoulders, legs or knees from overload, work or physical activity.",
+      "paraQuien": "For those with discomfort in the back, lower back, shoulders, legs or knees.",
       "comoFunciona": [
         "We assess the area that bothers you and place very fine needles on the points chosen for it.",
         "The stimulation may help relax the muscles and reduce tension in the area.",
@@ -1324,7 +1324,7 @@
         "Possible muscle relaxation",
         "Possible reduction in tension"
       ],
-      "idealPara": "People with muscle or joint discomfort looking for a complementary wellbeing support.",
+      "idealPara": "People with muscle or joint discomfort looking for complementary wellbeing support.",
       "duracion": "Depends on assessment",
       "precios": [{ "concepto": "From, per session and per area", "precio": "150 €" }],
       "packDestacado": 0
@@ -1339,7 +1339,7 @@
       "comoFunciona": [
         "We place very fine needles on the points chosen for your case.",
         "The stimulation may help relax the muscles and ease tension.",
-        "Over successive sessions we see how the frequency and intensity of the episodes change."
+        "Over successive sessions we assess with you whether the frequency and intensity of the episodes change."
       ],
       "beneficios": [
         "May help reduce the frequency and intensity of migraines",

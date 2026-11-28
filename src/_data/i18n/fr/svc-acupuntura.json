@@ -25,11 +25,11 @@
       },
       {
         "q": "Puis-je la combiner avec mon traitement habituel ?",
-        "a": "Oui. L'acupuncture est un soutien complémentaire et ne remplace pas le suivi de votre professionnel de santé. Si vous avez des douleurs persistantes ou des migraines, conservez ce suivi."
+        "a": "Consultez-le d'abord avec votre professionnel de santé. L'acupuncture est un soutien complémentaire et ne remplace pas son suivi. Si vous avez des douleurs persistantes ou des migraines, conservez ce suivi."
       },
       {
         "q": "Combien ça coûte ?",
-        "a": "Lifting du visage : dès 150 € la séance. Douleurs et récupération : dès 150 € la séance et par zone. Migraines : 150 € la séance et par zone."
+        "a": "Lifting du visage : dès 150 € par séance. Douleurs et récupération : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone."
       }
     ]
   },
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Un prix clair",
-        "p_html": "Lifting du visage : dès 150 € la séance. Douleurs : dès 150 € la séance et par zone. Migraines : 150 € la séance et par zone. Vous le savez avant de commencer."
+        "p_html": "Lifting du visage : dès 150 € par séance. Douleurs : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone. Vous le savez avant de commencer."
       },
       {
         "h3": "Compatible avec d'autres soins",
@@ -126,7 +126,7 @@
       },
       {
         "h3": "Séance d'acupuncture",
-        "p": "Nous plaçons des aiguilles très fines sur les points choisis et vous vous détendez pendant qu'elles agissent."
+        "p": "Nous plaçons des aiguilles très fines sur les points choisis et vous vous détendez pendant la séance."
       },
       {
         "h3": "Rythme des séances",
@@ -136,7 +136,7 @@
   },
   "faq": {
     "eyebrow": "Questions fréquentes",
-    "h2": "Ce que l'on nous demande le plus sur l'acupuncture.",
+    "h2": "Questions fréquentes sur l'acupuncture.",
     "items": [
       {
         "q": "Qu'est-ce que l'acupuncture ?",
@@ -152,11 +152,11 @@
       },
       {
         "q": "Puis-je la combiner avec mon traitement habituel ?",
-        "a": "Oui. L'acupuncture est un soutien complémentaire et ne remplace pas le suivi de votre professionnel de santé. Si vous avez des douleurs persistantes ou des migraines, conservez ce suivi."
+        "a": "Consultez-le d'abord avec votre professionnel de santé. L'acupuncture est un soutien complémentaire et ne remplace pas son suivi. Si vous avez des douleurs persistantes ou des migraines, conservez ce suivi."
       },
       {
         "q": "Combien ça coûte ?",
-        "a": "Lifting du visage : dès 150 € la séance. Douleurs et récupération : dès 150 € la séance et par zone. Migraines : 150 € la séance et par zone."
+        "a": "Lifting du visage : dès 150 € par séance. Douleurs et récupération : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone."
       }
     ]
   },

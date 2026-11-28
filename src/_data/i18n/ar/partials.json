@@ -43,7 +43,7 @@
       "علاجات الجسم والتنحيف",
       "شدّ الوجه بالوخز بالإبر",
       "الوخز بالإبر للآلام والتعافي",
-      "الوخز بالإبر للصداع النصفي",
+      "الوخز بالإبر للصداع والصداع النصفي",
       "أخرى — إزالة الشعر، المكياج الدائم والرموش، التدليك"
     ],
     "other": "لست متأكدة — انصحوني"
@@ -65,7 +65,7 @@
       { "value": "Dermapen", "label": "Dermapen" },
       { "value": "Lifting Facial con Acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
       { "value": "Acupuntura para Dolores y Recuperación", "label": "الوخز بالإبر للآلام والتعافي" },
-      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "الوخز بالإبر للصداع النصفي" },
+      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "الوخز بالإبر للصداع والصداع النصفي" },
       { "value": "Otro", "label": "علاج آخر" }
     ],
     "submit": "اطلبي موعداً",

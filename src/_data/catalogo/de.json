@@ -34,7 +34,7 @@
     {
       "id": "acupuntura",
       "nombre": "Akupunktur",
-      "descripcion": "Gesichts-Lifting, Schmerzen pro Zone und Migräne mit sehr feinen Nadeln."
+      "descripcion": "Gesichts-Lifting, Schmerzen nach Körperzone und Migräne mit sehr feinen Nadeln."
     },
     {
       "id": "estetica-decorativa",
@@ -1653,7 +1653,7 @@
       "categoria": "acupuntura",
       "nombre": "Akupunktur bei Schmerzen und zur Regeneration",
       "descripcion": "Akupunktur-Sitzungen pro Zone (Rücken, unterer Rücken, Schultern, Beine und Knie), die helfen können, bestimmte Beschwerden zu lindern, die Muskulatur zu entspannen und die Regeneration zu unterstützen.",
-      "paraQuien": "Für alle mit Beschwerden an Rücken, unterem Rücken, Schultern, Beinen oder Knien durch Überlastung, Arbeit oder körperliche Aktivität.",
+      "paraQuien": "Für alle mit Beschwerden an Rücken, unterem Rücken, Schultern, Beinen oder Knien.",
       "comoFunciona": [
         "Wir schauen uns die Zone an, die Ihnen zu schaffen macht, und setzen sehr feine Nadeln an den dafür ausgewählten Punkten.",
         "Die Stimulation kann helfen, die Muskulatur zu entspannen und die Spannung in der Zone zu verringern.",
@@ -1686,7 +1686,7 @@
       "comoFunciona": [
         "Wir setzen sehr feine Nadeln an den Punkten, die für Ihren Fall ausgewählt werden.",
         "Die Stimulation kann helfen, die Muskulatur zu entspannen und Verspannungen zu lösen.",
-        "Über mehrere Sitzungen beobachten wir, wie sich Häufigkeit und Intensität der Anfälle verändern."
+        "Über mehrere Sitzungen beurteilen wir gemeinsam mit Ihnen, ob sich Häufigkeit und Intensität der Anfälle verändern."
       ],
       "beneficios": [
         "Kann helfen, Häufigkeit und Intensität von Migräne zu verringern",

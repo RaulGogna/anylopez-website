@@ -1,10 +1,10 @@
 {
   "title": "Akupunktur in Benidorm — Gesichts-Lifting, Schmerzen und Migräne · AnyLopez",
-  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne. Sitzung ab 150 €. Persönliche, unverbindliche Beurteilung.",
+  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne. Sitzung ab 150 €. Persönliche, unverbindliche Beurteilung.",
   "jsonld": {
     "name": "AnyLopez Akupunktur",
     "alternateName": "Akupunktur für Gesicht und Körper",
-    "description": "Drei Akupunktur-Behandlungen in der AnyLopez Ästhetikklinik Benidorm: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne und Kopfschmerzen.",
+    "description": "Drei Akupunktur-Behandlungen in der AnyLopez Ästhetikklinik Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne und Kopfschmerzen.",
     "specialties": [
       "Akupunktur-Lifting fürs Gesicht",
       "Akupunktur bei Schmerzen und zur Regeneration",
@@ -13,7 +13,7 @@
     "faq": [
       {
         "q": "Was ist Akupunktur?",
-        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne."
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
       },
       {
         "q": "Tut das weh?",
@@ -21,11 +21,11 @@
       },
       {
         "q": "Wie viele Sitzungen brauche ich?",
-        "a": "Das hängt von jedem Menschen und von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
+        "a": "Das ist individuell und hängt von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
       },
       {
         "q": "Kann ich sie mit meiner gewohnten Behandlung kombinieren?",
-        "a": "Ja. Akupunktur ist eine ergänzende Unterstützung und ersetzt nicht die Betreuung durch Ihre Gesundheitsfachkraft. Bei anhaltenden Schmerzen oder Migräne behalten Sie diese Betreuung bei."
+        "a": "Besprechen Sie es vorher mit Ihrer Gesundheitsfachkraft. Akupunktur ist eine ergänzende Unterstützung und ersetzt deren Betreuung nicht. Bei anhaltenden Schmerzen oder Migräne behalten Sie diese Betreuung bei."
       },
       {
         "q": "Was kostet es?",
@@ -42,7 +42,7 @@
     "imgAlt": "Akupunktur-Sitzung in der AnyLopez Ästhetikklinik Benidorm",
     "eyebrow": "Akupunktur · Gesichts-Lifting, Schmerzen und Migräne",
     "h1_html": "Wohlbefinden und Ausstrahlung, <em>Punkt für Punkt.</em>",
-    "lead": "Für das Gesicht, das Sie erholt sehen möchten, und den Körper, der Verspannungen trägt. Akupunktur mit sehr feinen Nadeln, individuell und in ruhiger Atmosphäre.",
+    "lead": "Für das Gesicht, das Sie erholt sehen möchten, und den Körper, der Verspannungen spürt. Akupunktur mit sehr feinen Nadeln, individuell und in ruhiger Atmosphäre.",
     "ctaPrimary": "Beurteilung buchen →",
     "reviews": "Google-Bewertungen",
     "free": "Persönliche, unverbindliche Beurteilung"
@@ -73,7 +73,7 @@
     "items": [
       {
         "h3": "Drei Ansätze, eine Technik",
-        "p_html": "Gesichts-Lifting, Schmerzen pro Zone oder Migräne: Sie wählen, was zu Ihrem Bedarf passt."
+        "p_html": "Gesichts-Lifting, Schmerzen nach Körperzone oder Migräne: Sie wählen, was zu Ihrem Bedarf passt."
       },
       {
         "h3": "Sehr feine Nadeln",
@@ -126,7 +126,7 @@
       },
       {
         "h3": "Akupunktur-Sitzung",
-        "p": "Wir setzen sehr feine Nadeln an den ausgewählten Punkten und Sie entspannen, während sie wirken."
+        "p": "Wir setzen sehr feine Nadeln an den ausgewählten Punkten und Sie entspannen sich während der Sitzung."
       },
       {
         "h3": "Rhythmus der Sitzungen",
@@ -136,11 +136,11 @@
   },
   "faq": {
     "eyebrow": "Häufige Fragen",
-    "h2": "Was uns am häufigsten zur Akupunktur gefragt wird.",
+    "h2": "Häufige Fragen zur Akupunktur.",
     "items": [
       {
         "q": "Was ist Akupunktur?",
-        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration pro Zone sowie Migräne."
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
       },
       {
         "q": "Tut das weh?",
@@ -148,11 +148,11 @@
       },
       {
         "q": "Wie viele Sitzungen brauche ich?",
-        "a": "Das hängt von jedem Menschen und von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
+        "a": "Das ist individuell und hängt von Ihrem Ziel ab. Nach der ersten Sitzung schlagen wir einen Rhythmus vor und passen ihn gemeinsam an."
       },
       {
         "q": "Kann ich sie mit meiner gewohnten Behandlung kombinieren?",
-        "a": "Ja. Akupunktur ist eine ergänzende Unterstützung und ersetzt nicht die Betreuung durch Ihre Gesundheitsfachkraft. Bei anhaltenden Schmerzen oder Migräne behalten Sie diese Betreuung bei."
+        "a": "Besprechen Sie es vorher mit Ihrer Gesundheitsfachkraft. Akupunktur ist eine ergänzende Unterstützung und ersetzt deren Betreuung nicht. Bei anhaltenden Schmerzen oder Migräne behalten Sie diese Betreuung bei."
       },
       {
         "q": "Was kostet es?",

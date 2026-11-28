@@ -1374,7 +1374,7 @@
       "categoria": "acupuntura",
       "nombre": "Acupuncture pour Douleurs et Récupération",
       "descripcion": "Séances d'acupuncture par zone (dos, lombaires, épaules, jambes et genoux) qui peuvent aider à soulager certaines gênes, détendre les muscles et favoriser la récupération.",
-      "paraQuien": "Pour celles et ceux qui ressentent des gênes au dos, aux lombaires, aux épaules, aux jambes ou aux genoux, par surcharge, travail ou activité physique.",
+      "paraQuien": "Pour celles et ceux qui ressentent des gênes au dos, aux lombaires, aux épaules, aux jambes ou aux genoux.",
       "comoFunciona": [
         "Nous évaluons la zone qui vous gêne et plaçons des aiguilles très fines sur les points choisis pour elle.",
         "La stimulation peut aider à détendre les muscles et à réduire la tension de la zone.",
@@ -1407,7 +1407,7 @@
       "comoFunciona": [
         "Nous plaçons des aiguilles très fines sur les points choisis pour votre cas.",
         "La stimulation peut aider à détendre les muscles et à soulager les tensions.",
-        "Au fil des séances, nous observons comment évoluent la fréquence et l'intensité des épisodes."
+        "Au fil des séances, nous évaluons avec vous si la fréquence et l'intensité des épisodes évoluent."
       ],
       "beneficios": [
         "Peut aider à réduire la fréquence et l'intensité des migraines",

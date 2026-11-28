@@ -25,7 +25,7 @@
       },
       {
         "q": "Can I combine it with my usual treatment?",
-        "a": "Yes. Acupuncture is a complementary support and does not replace follow-up with your healthcare professional. If you have persistent pain or migraines, keep that follow-up."
+        "a": "Check with your healthcare professional first. Acupuncture is a complementary support and does not replace their follow-up. If you have persistent pain or migraines, please continue with it."
       },
       {
         "q": "How much does it cost?",
@@ -53,7 +53,7 @@
     "p": "A discomfort that keeps coming back, a headache that shapes your day or a tired-looking face: there are other ways to look after yourself.",
     "items": [
       {
-        "h3_html": "Your back, lower back or shoulders have been taking a toll for a while.",
+        "h3_html": "Your back, lower back or shoulders have been bothering you for a while.",
         "p": "Stretching, heat and patience, and the tension returns. Sometimes a gentle, targeted approach is worth trying."
       },
       {
@@ -126,7 +126,7 @@
       },
       {
         "h3": "Acupuncture session",
-        "p": "We place very fine needles on the chosen points and you relax while they work."
+        "p": "We place very fine needles on the chosen points and you relax during the session."
       },
       {
         "h3": "Session rhythm",
@@ -136,7 +136,7 @@
   },
   "faq": {
     "eyebrow": "Frequently asked questions",
-    "h2": "What people ask us most about acupuncture.",
+    "h2": "Common questions about acupuncture.",
     "items": [
       {
         "q": "What is acupuncture?",
@@ -152,7 +152,7 @@
       },
       {
         "q": "Can I combine it with my usual treatment?",
-        "a": "Yes. Acupuncture is a complementary support and does not replace follow-up with your healthcare professional. If you have persistent pain or migraines, keep that follow-up."
+        "a": "Check with your healthcare professional first. Acupuncture is a complementary support and does not replace their follow-up. If you have persistent pain or migraines, please continue with it."
       },
       {
         "q": "How much does it cost?",

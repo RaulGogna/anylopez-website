@@ -25,7 +25,7 @@
       },
       {
         "q": "¿Puedo combinarla con mi tratamiento habitual?",
-        "a": "Sí. La acupuntura es un apoyo complementario y no sustituye el seguimiento de tu profesional de la salud. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
+        "a": "Consúltalo antes con tu profesional de la salud. La acupuntura es un apoyo complementario y no sustituye su seguimiento. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
       },
       {
         "q": "¿Cuánto cuesta?",
@@ -54,7 +54,7 @@
     "items": [
       {
         "h3_html": "Tu espalda, tu zona lumbar o tus hombros llevan tiempo pasándote factura.",
-        "p": "Estiramientos, calor y paciencia, y la tensión vuelve. A veces ayuda probar un enfoque localizado y suave."
+        "p": "Estiramientos, calor y paciencia, y la tensión vuelve. A veces merece la pena probar un enfoque localizado y suave."
       },
       {
         "h3_html": "El dolor de cabeza se cuela en tu semana.",
@@ -126,7 +126,7 @@
       },
       {
         "h3": "Sesión de acupuntura",
-        "p": "Colocamos agujas muy finas en los puntos elegidos y te relajas mientras actúan."
+        "p": "Colocamos agujas muy finas en los puntos elegidos y te relajas durante la sesión."
       },
       {
         "h3": "Ritmo de sesiones",
@@ -136,7 +136,7 @@
   },
   "faq": {
     "eyebrow": "Dudas frecuentes",
-    "h2": "Lo que más nos preguntan sobre la acupuntura.",
+    "h2": "Dudas habituales sobre la acupuntura.",
     "items": [
       {
         "q": "¿Qué es la acupuntura?",
@@ -152,7 +152,7 @@
       },
       {
         "q": "¿Puedo combinarla con mi tratamiento habitual?",
-        "a": "Sí. La acupuntura es un apoyo complementario y no sustituye el seguimiento de tu profesional de la salud. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
+        "a": "Consúltalo antes con tu profesional de la salud. La acupuntura es un apoyo complementario y no sustituye su seguimiento. Si tienes dolor persistente o migrañas, mantén ese seguimiento."
       },
       {
         "q": "¿Cuánto cuesta?",
