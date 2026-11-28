@@ -73,8 +73,6 @@
 
     "consent": "Por favor acepta la política de privacidad para enviar el formulario.",
     "invalidEmail": "Por favor introduce un email válido.",
-    "sending": "Enviando...",
-    "serverError": "Error del servidor",
-    "sendError": "Hubo un error al enviar el formulario. Por favor, inténtalo de nuevo o llámanos al 656 306 167."
+    "sending": "Enviando..."
   }
 }

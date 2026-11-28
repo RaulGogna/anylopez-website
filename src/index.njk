@@ -455,7 +455,7 @@ eleventyComputed:
         </div>
         <div id="dondeFormWrap">
           <form id="dondeForm" class="donde-form" action="https://formspree.io/f/xrerbgdw" method="POST"
-            data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}">
+            data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="dondeFormSuccess">
             <input type="hidden" name="_subject" value="{{ tx.donde.form.subject }}" />
             <div class="donde-form-row">
               <div class="form-field">
@@ -472,7 +472,7 @@ eleventyComputed:
               <select id="d-serv" name="tratamiento">
                 <option value="" disabled selected>{{ tx.donde.form.servPh }}</option>
                 {%- for o in tx.donde.form.options %}
-                <option data-es="{{ i18n.es.home.donde.form.options[loop.index0] }}">{{ o }}</option>
+                <option{% if loop.last %} data-generic{% endif %} data-es="{{ i18n.es.home.donde.form.options[loop.index0] }}">{{ o }}</option>
                 {%- endfor %}
               </select>
             </div>
@@ -553,6 +553,7 @@ eleventyComputed:
   ['dondeForm', 'leadForm'].forEach(function (id) {
     var f = document.getElementById(id);
     if (f) f.addEventListener('submit', function (e) {
+      if (!window.waLead) return; // sin wa-lead.js: envío nativo a Formspree
       e.preventDefault();
       window.waLead.send(f);
     });

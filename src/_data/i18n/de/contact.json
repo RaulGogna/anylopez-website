@@ -73,8 +73,6 @@
 
     "consent": "Bitte akzeptieren Sie die Datenschutzerklärung, um das Formular zu senden.",
     "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "sending": "Wird gesendet...",
-    "serverError": "Serverfehler",
-    "sendError": "Beim Senden des Formulars ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder rufen Sie uns an: 656 306 167."
+    "sending": "Wird gesendet..."
   }
 }

@@ -112,8 +112,10 @@ delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobr
 no apto para CI sin él). Los 3 formularios (`#contactForm`, `#leadForm`, `#dondeForm`) × 7 idiomas, con Formspree
 interceptado en 200 / 500 / abortado / colgado (timeout 5 s): debe haber POST y después navegación de la misma pestaña
 a `wa.me/<phoneE164>` con nombre, etiqueta del tratamiento, mensaje y, en no-ES, la línea en español (`data-es` en las
-`<option>`); validación inválida sin POST ni navegación; sin tratamiento/mensaje sin frases huecas; un `whatsapp_clicked`.
-La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta que WhatsApp abra de
+`<option>`); validación inválida sin POST ni navegación; sin tratamiento/mensaje ni con la opción genérica (`data-generic`) sin frases
+huecas; un `whatsapp_clicked`; bloque de éxito solo si Formspree respondió OK; sin `wa-lead.js` el envío cae a nativo; con
+Formspree lento (7,5 s) el POST no se aborta al redirigir (servidor HTTP local, `action` reescrito y `bypassCSP` en ese caso).
+La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta el bfcache al volver atrás, que WhatsApp abra de
 verdad, ni Safari iOS, ni que Formspree acepte el envío (todo simulado con `page.route`).
 
 **Hub `/services/` = carta filtrable (`css/services.css`, `js/services-filter.js`).** Los objetivos del

@@ -307,9 +307,6 @@
     "wa2Cta": "Escríbenos por WhatsApp"
   },
   "js": {
-    "leadComment": "── Lead form AJAX (evitar redirect a Formspree) ──",
-    "sending": "Enviando...",
-    "send": "Enviar mensaje",
-    "err": "Error al enviar. Llámanos al 656 306 167."
+    "sending": "Enviando..."
   }
 }

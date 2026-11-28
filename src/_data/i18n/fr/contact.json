@@ -73,8 +73,6 @@
 
     "consent": "Veuillez accepter la politique de confidentialité pour envoyer le formulaire.",
     "invalidEmail": "Veuillez saisir un email valide.",
-    "sending": "Envoi en cours...",
-    "serverError": "Erreur du serveur",
-    "sendError": "Une erreur est survenue lors de l'envoi du formulaire. Veuillez réessayer ou nous appeler au 656 306 167."
+    "sending": "Envoi en cours..."
   }
 }
