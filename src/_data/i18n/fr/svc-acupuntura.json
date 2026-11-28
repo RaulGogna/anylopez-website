@@ -1,0 +1,169 @@
+{
+  "title": "Acupuncture à Benidorm — lifting du visage, douleurs et migraines · AnyLopez",
+  "description": "Acupuncture chez AnyLopez à Benidorm : lifting du visage, douleurs et récupération par zone, migraines. Séance dès 150 €. Bilan personnalisé sans engagement.",
+  "jsonld": {
+    "name": "Acupuncture AnyLopez",
+    "alternateName": "Acupuncture du visage et du corps",
+    "description": "Trois soins d'acupuncture à la Clinique Esthétique AnyLopez de Benidorm : lifting du visage, douleurs et récupération par zone, migraines et céphalées.",
+    "specialties": [
+      "Lifting du Visage par Acupuncture",
+      "Acupuncture pour Douleurs et Récupération",
+      "Acupuncture pour Migraines et Céphalées"
+    ],
+    "faq": [
+      {
+        "q": "Qu'est-ce que l'acupuncture ?",
+        "a": "Une technique ancestrale qui utilise des aiguilles très fines placées sur des points précis du corps. Chez AnyLopez, nous la proposons selon trois approches : lifting du visage, douleurs et récupération par zone, et migraines."
+      },
+      {
+        "q": "Est-ce que ça fait mal ?",
+        "a": "Les aiguilles sont très fines. On peut sentir une légère piqûre ou un picotement à la pose, généralement supportable. Si quelque chose vous gêne, dites-le-nous et nous ajusterons."
+      },
+      {
+        "q": "De combien de séances ai-je besoin ?",
+        "a": "Cela dépend de chaque personne et de votre objectif. Après la première séance, nous vous proposons un rythme et l'ajustons ensemble."
+      },
+      {
+        "q": "Puis-je la combiner avec mon traitement habituel ?",
+        "a": "Parlez-en d'abord à votre professionnel de santé. L'acupuncture est un soutien complémentaire et ne remplace pas son suivi. Si vous avez des douleurs persistantes ou des migraines, poursuivez ce suivi."
+      },
+      {
+        "q": "Combien ça coûte ?",
+        "a": "Lifting du visage : dès 150 € par séance. Douleurs et récupération : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone."
+      }
+    ]
+  },
+  "breadcrumb": {
+    "services": "Soins",
+    "current": "Acupuncture"
+  },
+  "callCta": "Appeler le 656 306 167",
+  "hero": {
+    "imgAlt": "Séance d'acupuncture à la Clinique Esthétique AnyLopez de Benidorm",
+    "eyebrow": "Acupuncture · Lifting du visage, douleurs et migraines",
+    "h1_html": "Bien-être et éclat, <em>point par point.</em>",
+    "lead": "Pour le visage que vous voulez voir reposé et le corps qui porte des tensions. Une acupuncture aux aiguilles très fines, personnalisée, dans un cadre calme.",
+    "ctaPrimary": "Réserver un bilan →",
+    "reviews": "avis Google",
+    "free": "Bilan personnalisé sans engagement"
+  },
+  "pain": {
+    "eyebrow": "Cela vous parle ?",
+    "h2": "Vous vous reconnaissez peut-être dans l'une de ces situations.",
+    "p": "Une gêne qui revient, un mal de tête qui rythme vos journées ou un visage fatigué : il existe d'autres façons de prendre soin de soi.",
+    "items": [
+      {
+        "h3_html": "Votre dos, vos lombaires ou vos épaules vous pèsent depuis un moment.",
+        "p": "Étirements, chaleur et patience, et la tension revient. Parfois, une approche ciblée et douce mérite d'être essayée."
+      },
+      {
+        "h3_html": "Les maux de tête s'invitent dans votre semaine.",
+        "p": "S'organiser autour d'une migraine est épuisant. L'acupuncture peut aider à réduire la fréquence et l'intensité des épisodes."
+      },
+      {
+        "h3_html": "Vous voulez un visage plus ferme et reposé sans passer par le bloc opératoire.",
+        "p": "Une acupuncture du visage qui vise un effet lifting naturel, sans ajout de volume et en respectant votre expression."
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Pourquoi l'acupuncture chez AnyLopez",
+    "h2": "Six raisons de l'essayer ici.",
+    "p": "Une technique délicate, une écoute attentive et un prix clair.",
+    "items": [
+      {
+        "h3": "Trois approches, une même technique",
+        "p_html": "Lifting du visage, douleurs par zone ou migraines : vous choisissez ce qui correspond à votre besoin."
+      },
+      {
+        "h3": "Des aiguilles très fines",
+        "p_html": "Une technique délicate, appliquée avec calme et à votre rythme."
+      },
+      {
+        "h3": "Un bilan avant de commencer",
+        "p_html": "Nous vous écoutons et choisissons ensemble l'approche et les zones de la première séance."
+      },
+      {
+        "h3": "Elle s'adapte à vous",
+        "p_html": "Pour les douleurs et la récupération, on travaille zone par zone : vous commencez par celle qui vous préoccupe le plus."
+      },
+      {
+        "h3": "Un prix clair",
+        "p_html": "Lifting du visage : dès 150 € par séance. Douleurs : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone. Vous le savez avant de commencer."
+      },
+      {
+        "h3": "Compatible avec d'autres soins",
+        "p_html": "Vous pouvez y ajouter un massage ou un soin du visage de la clinique."
+      }
+    ]
+  },
+  "xsell": {
+    "eyebrow": "Si vous souhaitez aussi relâcher les tensions",
+    "h2_html": "Acupuncture et massage <em>se complètent.</em>",
+    "p": "Vous pouvez associer les séances à un massage relaxant ou thérapeutique pour ajouter détente et bien-être.",
+    "cta": "Voir les massages →"
+  },
+  "grid": {
+    "eyebrow": "Trois soins · une technique",
+    "h2": "L'acupuncture chez AnyLopez.",
+    "p": "Touchez une carte pour voir les bienfaits et les tarifs.",
+    "altSuffix": "chez AnyLopez Benidorm",
+    "detailsAria": "Voir les détails de",
+    "detailsCta": "Voir les détails →"
+  },
+  "process": {
+    "eyebrow": "Comment commence-t-on ?",
+    "h2": "Quatre étapes, tout est clair.",
+    "p": "De votre premier message à la fin de la séance.",
+    "steps": [
+      {
+        "h3": "Vous réservez un créneau",
+        "p": "Par téléphone ou WhatsApp, vous choisissez le jour et l'heure. Sans engagement."
+      },
+      {
+        "h3": "Bilan personnalisé",
+        "p": "Nous vous demandons ce qui vous gêne ou ce que vous souhaitez améliorer, et choisissons l'approche qui vous convient."
+      },
+      {
+        "h3": "Séance d'acupuncture",
+        "p": "Nous plaçons des aiguilles très fines sur les points choisis et vous vous détendez pendant la séance."
+      },
+      {
+        "h3": "Rythme des séances",
+        "p": "Nous vous proposons une cadence et l'ajustons selon votre ressenti."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "h2": "Questions fréquentes sur l'acupuncture.",
+    "items": [
+      {
+        "q": "Qu'est-ce que l'acupuncture ?",
+        "a": "Une technique ancestrale qui utilise des aiguilles très fines placées sur des points précis du corps. Chez AnyLopez, nous la proposons selon trois approches : lifting du visage, douleurs et récupération par zone, et migraines."
+      },
+      {
+        "q": "Est-ce que ça fait mal ?",
+        "a": "Les aiguilles sont très fines. On peut sentir une légère piqûre ou un picotement à la pose, généralement supportable. Si quelque chose vous gêne, dites-le-nous et nous ajusterons."
+      },
+      {
+        "q": "De combien de séances ai-je besoin ?",
+        "a": "Cela dépend de chaque personne et de votre objectif. Après la première séance, nous vous proposons un rythme et l'ajustons ensemble."
+      },
+      {
+        "q": "Puis-je la combiner avec mon traitement habituel ?",
+        "a": "Parlez-en d'abord à votre professionnel de santé. L'acupuncture est un soutien complémentaire et ne remplace pas son suivi. Si vous avez des douleurs persistantes ou des migraines, poursuivez ce suivi."
+      },
+      {
+        "q": "Combien ça coûte ?",
+        "a": "Lifting du visage : dès 150 € par séance. Douleurs et récupération : dès 150 € par séance et par zone. Migraines : 150 € par séance et par zone."
+      }
+    ]
+  },
+  "final": {
+    "eyebrow": "Sans engagement",
+    "h2_html": "Réservez votre première séance. <em>Commencez par le bilan.</em>",
+    "p": "Nous vous écoutons, choisissons l'approche qui vous convient le mieux et vous expliquons ce que serait le rythme des séances.",
+    "cta": "Réserver un bilan →"
+  }
+}

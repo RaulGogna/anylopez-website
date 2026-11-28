@@ -335,6 +335,9 @@
         { "value": "botox", "label": "حقن Botox والفيلر" },
         { "value": "limpieza-facial", "label": "تنظيف البشرة" },
         { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "الوخز بالإبر للآلام والتعافي" },
+        { "value": "acupuntura-migranas", "label": "الوخز بالإبر للصداع والصداع النصفي" },
         { "value": "otro", "label": "أخرى / استفسار عام" }
       ],
       "msgLabel": "الرسالة",

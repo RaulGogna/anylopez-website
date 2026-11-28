@@ -32,6 +32,11 @@
       "descripcion": "Relajantes, terapéuticos, faciales y especializados."
     },
     {
+      "id": "acupuntura",
+      "nombre": "Acupuntura",
+      "descripcion": "Lifting facial, dolores por zonas y migrañas con agujas muy finas."
+    },
+    {
       "id": "estetica-decorativa",
       "nombre": "Estética Decorativa",
       "descripcion": "Pestañas pelo a pelo y micropigmentación semipermanente."
@@ -838,7 +843,7 @@
     },
     {
       "slug": "dolor-muscular-corporal",
-      "imagen": "masajes.png",
+      "imagen": "dolor-muscular.png",
       "categoria": "corporal",
       "nombre": "Di Adiós al Dolor Muscular",
       "descripcion": "Tratamiento corporal no invasivo para hombros, espalda, lumbar, rodillas o piernas cansadas. Relaja musculatura, alivia tensión y favorece recuperación.",
@@ -1301,6 +1306,92 @@
         { "concepto": "Pack 10 sesiones (oferta)", "precio": "800 €" }
       ],
       "packDestacado": 7
+    },
+    {
+      "slug": "lifting-facial-acupuntura",
+      "imagen": "lifting-facial-acupuntura.png",
+      "categoria": "acupuntura",
+      "nombre": "Lifting Facial con Acupuntura",
+      "descripcion": "Acupuntura facial personalizada para un efecto lifting natural, sin cirugía ni rellenos. Puede ayudar a estimular el colágeno y a mejorar la elasticidad, la luminosidad y la firmeza de la piel.",
+      "paraQuien": "Para quien busca rejuvenecer el rostro de forma natural, con un cutis más descansado y sin añadir volumen.",
+      "comoFunciona": [
+        "Se colocan agujas muy finas en puntos concretos del rostro, elegidos según lo que necesita tu piel.",
+        "La estimulación puede favorecer la circulación y la producción de colágeno en la zona tratada.",
+        "Puede ayudar además a relajar la musculatura facial y a dar un aspecto más descansado."
+      ],
+      "beneficios": [
+        "Puede contribuir a la firmeza y la elasticidad de la piel",
+        "Puede suavizar líneas de expresión y arrugas de forma natural",
+        "Puede favorecer la circulación y la luminosidad del cutis",
+        "Puede ayudar a relajar la musculatura facial y a lograr un cutis descansado",
+        "Enfoque personalizado, sin cirugía ni rellenos"
+      ],
+      "incluye": [
+        "Posible efecto lifting natural",
+        "Puede aportar firmeza y luminosidad",
+        "Puede ayudar a relajar la musculatura"
+      ],
+      "idealPara": "Personas que quieren cuidar la firmeza y la luminosidad de su piel con un enfoque natural.",
+      "duracion": "Según valoración",
+      "precios": [{ "concepto": "Desde, por sesión", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-dolores-recuperacion",
+      "imagen": "acupuntura-dolores-recuperacion.png",
+      "categoria": "acupuntura",
+      "nombre": "Acupuntura para Dolores y Recuperación",
+      "descripcion": "Sesiones de acupuntura por zona (espalda, zona lumbar, hombros, piernas y rodillas) que pueden ayudar a aliviar ciertas molestias, relajar la musculatura y favorecer la recuperación.",
+      "paraQuien": "Para quien arrastra molestias en espalda, zona lumbar, hombros, piernas o rodillas.",
+      "comoFunciona": [
+        "Valoramos la zona que te molesta y colocamos agujas muy finas en los puntos elegidos para ella.",
+        "La estimulación puede ayudar a relajar la musculatura y a disminuir la tensión de la zona.",
+        "Se trabaja zona a zona: puedes empezar por la que más te preocupa y añadir otras más adelante."
+      ],
+      "beneficios": [
+        "Puede ayudar a aliviar ciertas molestias y dolores",
+        "Puede contribuir a la relajación muscular",
+        "Puede disminuir la tensión acumulada",
+        "Puede favorecer el bienestar y una mejor movilidad",
+        "Se adapta a la zona que necesitas"
+      ],
+      "incluye": [
+        "Posible alivio de ciertas molestias",
+        "Posible relajación muscular",
+        "Posible reducción de la tensión"
+      ],
+      "idealPara": "Personas con molestias musculares o articulares que buscan un apoyo complementario de bienestar.",
+      "duracion": "Según valoración",
+      "precios": [{ "concepto": "Desde, por sesión y por zona", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-migranas",
+      "imagen": "acupuntura-migranas.png",
+      "categoria": "acupuntura",
+      "nombre": "Acupuntura para Migrañas y Cefaleas",
+      "descripcion": "Sesiones de acupuntura para quien convive con dolor de cabeza y tensión. Puede ayudar a reducir la frecuencia e intensidad de las migrañas y a relajar la musculatura.",
+      "paraQuien": "Para quien nota que el dolor de cabeza y la tensión condicionan su día a día.",
+      "comoFunciona": [
+        "Colocamos agujas muy finas en los puntos elegidos para tu caso.",
+        "La estimulación puede ayudar a relajar la musculatura y a aliviar la tensión.",
+        "Con las sesiones sucesivas valoramos contigo si cambian la frecuencia y la intensidad de los episodios."
+      ],
+      "beneficios": [
+        "Puede ayudar a reducir la frecuencia e intensidad de las migrañas",
+        "Puede contribuir a la relajación muscular",
+        "Puede aliviar la tensión asociada al dolor de cabeza",
+        "Puede favorecer el bienestar y la calidad de vida"
+      ],
+      "incluye": [
+        "Puede ayudar a reducir frecuencia e intensidad",
+        "Posible relajación muscular",
+        "Puede aliviar la tensión"
+      ],
+      "idealPara": "Personas con migrañas o cefaleas frecuentes que buscan un apoyo complementario.",
+      "duracion": "Según valoración",
+      "precios": [{ "concepto": "Sesión por zona", "precio": "150 €" }],
+      "packDestacado": 0
     }
   ]
 }

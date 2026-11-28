@@ -41,6 +41,9 @@
       "Lisser les rides et restaurer les volumes (Botox et comblements)",
       "Améliorer ma peau et son éclat (soins du visage, dermapen, peelings)",
       "Soins du corps et remodelage",
+      "Lifting du Visage par Acupuncture",
+      "Acupuncture pour Douleurs et Récupération",
+      "Acupuncture pour Migraines et Céphalées",
       "Autres (épilation, esthétique décorative, massages)"
     ],
     "other": "Je ne suis pas sûre — conseillez-moi"
@@ -60,6 +63,9 @@
       { "value": "Botox", "label": "Botox & Comblements" },
       { "value": "Limpieza Facial", "label": "Nettoyage de peau" },
       { "value": "Dermapen", "label": "Dermapen" },
+      { "value": "Lifting Facial con Acupuntura", "label": "Lifting du Visage par Acupuncture" },
+      { "value": "Acupuntura para Dolores y Recuperación", "label": "Acupuncture pour Douleurs et Récupération" },
+      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "Acupuncture pour Migraines et Céphalées" },
       { "value": "Otro", "label": "Autre soin" }
     ],
     "submit": "Demander un rendez-vous",

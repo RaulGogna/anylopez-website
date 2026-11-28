@@ -9,6 +9,7 @@
   { "key": "inyectables", "path": "/services/inyectables/", "priority": "0.85", "changefreq": "monthly" },
   { "key": "corporal", "path": "/services/corporal/", "priority": "0.85", "changefreq": "monthly" },
   { "key": "masajes", "path": "/services/masajes/", "priority": "0.85", "changefreq": "monthly" },
+  { "key": "acupuntura", "path": "/services/acupuntura/", "priority": "0.85", "changefreq": "monthly" },
   { "key": "estetica-decorativa", "path": "/services/estetica-decorativa/", "priority": "0.85", "changefreq": "monthly" },
   { "key": "depilacion", "path": "/services/depilacion/", "priority": "0.85", "changefreq": "monthly" },
   { "key": "contact", "path": "/contact/", "priority": "0.6", "changefreq": "monthly" },

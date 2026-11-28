@@ -163,11 +163,13 @@ eleventyComputed:
   "numberOfItems": {{ tdata.categorias | length }},
   "itemListElement": [
     {%- for cat in tdata.categorias -%}
+    {%- set tipo = serviceCategories.defaults.schemaType -%}
+    {%- for sc in serviceCategories.categories -%}{%- if sc.id == cat.id and sc.schemaType -%}{%- set tipo = sc.schemaType -%}{%- endif -%}{%- endfor -%}
     {
       "@type": "ListItem",
       "position": {{ loop.index }},
       "item": {
-        "@type": "MedicalSpecialty",
+        "@type": {{ tipo | dump | safe }},
         "name": {{ cat.nombre | dump | safe }},
         "description": {{ cat.descripcion | dump | safe }},
         "url": "{{ site.url }}{{ l.prefix }}/services/{{ cat.id }}/"

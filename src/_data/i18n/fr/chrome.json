@@ -25,6 +25,7 @@
       "/services/tratamientos-faciales/": "Dermapen",
       "/services/depilacion/": "Épilation IPL",
       "/services/masajes/": "Massages",
+      "/services/acupuntura/": "Acupuncture",
       "/services/corporal/": "Soins du corps",
       "/services/estetica-decorativa/": "Micropigmentation"
     },
@@ -55,6 +56,7 @@
     "inyectables": "Médecine Esthétique Injectable",
     "corporal": "Soins du Corps",
     "masajes": "Massages",
+    "acupuntura": "Acupuncture",
     "estetica-decorativa": "Esthétique Décorative",
     "depilacion": "Épilation IPL",
     "contact": "Contact"

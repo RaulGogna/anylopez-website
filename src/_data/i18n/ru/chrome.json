@@ -25,6 +25,7 @@
       "/services/tratamientos-faciales/": "Dermapen",
       "/services/depilacion/": "Эпиляция IPL",
       "/services/masajes/": "Массаж",
+      "/services/acupuntura/": "Акупунктура",
       "/services/corporal/": "Тело",
       "/services/estetica-decorativa/": "Микропигментация"
     },
@@ -55,6 +56,7 @@
     "inyectables": "Инъекционная эстетическая медицина",
     "corporal": "Процедуры для тела",
     "masajes": "Массаж",
+    "acupuntura": "Акупунктура",
     "estetica-decorativa": "Декоративная эстетика",
     "depilacion": "Эпиляция IPL",
     "contact": "Контакты"

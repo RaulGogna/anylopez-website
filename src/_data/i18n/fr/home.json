@@ -288,6 +288,9 @@
         { "value": "botox", "label": "Botox & Comblements" },
         { "value": "limpieza-facial", "label": "Nettoyage de peau" },
         { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "Lifting du Visage par Acupuncture" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "Acupuncture pour Douleurs et Récupération" },
+        { "value": "acupuntura-migranas", "label": "Acupuncture pour Migraines et Céphalées" },
         { "value": "otro", "label": "Autre / Demande générale" }
       ],
       "msgLabel": "Message",

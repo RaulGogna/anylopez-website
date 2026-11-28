@@ -288,6 +288,9 @@
         { "value": "botox", "label": "Ботокс і філери" },
         { "value": "limpieza-facial", "label": "Чищення обличчя" },
         { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "Ліфтинг обличчя з акупунктурою" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "Акупунктура при болях і для відновлення" },
+        { "value": "acupuntura-migranas", "label": "Акупунктура при мігренях і головному болю" },
         { "value": "otro", "label": "Інше / загальна консультація" }
       ],
       "msgLabel": "Повідомлення",
