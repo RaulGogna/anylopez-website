@@ -293,7 +293,7 @@
       "msgLabel": "Message",
       "msgPh": "Tell us how we can help you...",
       "submit": "Send message",
-      "successMsg_html": "Message received! We'll be in touch shortly."
+      "successMsg_html": "Details received. To complete your request, press Send in WhatsApp."
     }
   },
   "cta": {

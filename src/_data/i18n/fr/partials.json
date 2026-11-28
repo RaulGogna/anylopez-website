@@ -46,7 +46,7 @@
     "other": "Je ne suis pas sûre — conseillez-moi"
   },
   "leadStrip": {
-    "label_html": "En dehors des horaires WhatsApp ?<br>Laissez-nous vos coordonnées et nous vous rappelons sous 24 h.",
+    "label_html": "Des questions ?<br>Laissez-nous vos coordonnées et nous poursuivons sur WhatsApp.",
     "subject": "Demande depuis le lead strip de la page d'accueil FR",
     "namePh": "Votre prénom",
     "nameAria": "Prénom",
@@ -63,7 +63,7 @@
       { "value": "Otro", "label": "Autre soin" }
     ],
     "submit": "Demander un rendez-vous",
-    "msg_html": "✓ Bien reçu — nous vous contactons très vite."
+    "msg_html": "✓ Coordonnées reçues. Pour finaliser votre demande, appuyez sur Envoyer dans WhatsApp."
   },
   "dolorSolucion": {
     "dolor": {

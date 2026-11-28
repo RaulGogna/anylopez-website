@@ -293,7 +293,7 @@
       "msgLabel": "Mensaje",
       "msgPh": "Cuéntanos en qué podemos ayudarte...",
       "submit": "Enviar mensaje",
-      "successMsg_html": "¡Mensaje recibido! Te contactamos pronto."
+      "successMsg_html": "Datos recibidos. Para completar tu solicitud, pulsa Enviar en WhatsApp."
     }
   },
   "cta": {

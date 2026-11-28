@@ -188,6 +188,8 @@ async function caso(browser, base, lang, f, modo) {
       if (waReqs !== 1) fallos.push(`la respuesta vieja provocó otra redirección (${waReqs} en total)`);
       const was = umami.filter(([n]) => n === "whatsapp_clicked").length;
       if (was !== 1) fallos.push(`whatsapp_clicked emitido ${was} veces (se esperaba 1)`);
+      const feT = umami.filter(([n]) => n === "form_email_failed").length;
+      if (feT !== 0) fallos.push(`form_email_failed emitido ${feT} veces con un 200 tardío (se esperaba 0)`);
       if (errores.length) fallos.push(`errores de JS: ${errores.join(" | ")}`);
       return fallos;
     }
@@ -281,6 +283,11 @@ async function caso(browser, base, lang, f, modo) {
     else if (was[0][1]?.location !== f.location) fallos.push(`whatsapp_clicked con location ${JSON.stringify(was[0][1])}, se esperaba ${f.location}`);
     const subs = umami.filter(([n]) => n === "form_submitted").length;
     if (subs !== 1) fallos.push(`form_submitted emitido ${subs} veces (se esperaba 1)`);
+    // form_email_failed: solo con 500 o fallo de red, una vez, y nunca por tardar (D colgado, L lento, T tardío: 0).
+    const esperadosFallo = modo === "B" || modo === "C" ? 1 : 0;
+    const fe = umami.filter(([n]) => n === "form_email_failed");
+    if (fe.length !== esperadosFallo) fallos.push(`form_email_failed emitido ${fe.length} veces (se esperaba ${esperadosFallo})`);
+    else if (fe[0] && fe[0][1]?.location !== f.location) fallos.push(`form_email_failed con location ${JSON.stringify(fe[0][1])}, se esperaba ${f.location}`);
   } catch (err) {
     fallos.push(`excepción: ${err.message || err}`);
   } finally {
@@ -294,7 +301,9 @@ async function caso(browser, base, lang, f, modo) {
 async function casoReservas(browser, base, modo) {
   const fallos = [];
   const ctx = await browser.newContext();
+  await ctx.addInitScript(UMAMI_SPY);
   const page = await ctx.newPage();
+  const umami = [];
   let posts = 0, tWa = 0, waUrl = "";
   const errores = [];
   page.on("pageerror", (e) => errores.push(e.message));
@@ -306,9 +315,10 @@ async function casoReservas(browser, base, modo) {
     if (u.hostname === "formspree.io") {
       if (route.request().method() === "POST") posts++;
       if (modo === "colgado") return;
-      return route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" });
+      return route.fulfill({ status: modo === "500" ? 500 : 200, headers: { "access-control-allow-origin": "*" }, contentType: "application/json", body: "{}" });
     }
     if (u.hostname === "wa.me") { tWa = Date.now(); waUrl = u.href; return route.fulfill({ status: 200, contentType: "text/html", body: "<title>wa</title>" }); }
+    if (u.pathname === "/__umami") { umami.push([u.searchParams.get("n"), JSON.parse(u.searchParams.get("p"))]); return route.fulfill({ status: 204 }); }
     if (u.hostname === "anylopez.test") return route.continue();
     return route.abort();
   });
@@ -326,7 +336,12 @@ async function casoReservas(browser, base, modo) {
     await page.waitForURL(/^https:\/\/wa\.me\//, { timeout: 9000 }).catch(() => {});
     if (!tWa) { fallos.push(`reservas: no hubo navegación a wa.me (POSTs a Formspree: ${posts}, errores JS: ${errores.join(" / ") || "ninguno"})`); return fallos; }
     const dt = tWa - t0;
-    if (modo === "200" && dt > 3000) fallos.push(`reservas 200: redirigió a los ${dt} ms (> 3 s)`);
+    await page.waitForTimeout(300);
+    const feR = umami.filter(([n]) => n === "form_email_failed");
+    const espR = modo === "500" ? 1 : 0;
+    if (feR.length !== espR) fallos.push(`reservas ${modo}: form_email_failed emitido ${feR.length} veces (se esperaba ${espR})`);
+    else if (feR[0] && feR[0][1]?.location !== "form-booking") fallos.push(`reservas: form_email_failed con location ${JSON.stringify(feR[0][1])}`);
+    if ((modo === "200" || modo === "500") && dt > 3000) fallos.push(`reservas 200: redirigió a los ${dt} ms (> 3 s)`);
     if (modo === "colgado" && (dt < 4500 || dt > 6500)) fallos.push(`reservas colgado: redirigió a los ${dt} ms (se esperaba ~5 s)`);
     if (posts !== 1) fallos.push(`reservas: POSTs a Formspree ${posts} (se esperaba 1; doble envío)`);
     if (!decodeURIComponent(new URL(waUrl).searchParams.get("text") || "").includes(NOMBRE)) fallos.push("reservas: el mensaje no lleva el nombre");
@@ -380,7 +395,7 @@ for (const lang of LANGS) {
   }
 }
 
-for (const m of ["200", "colgado"]) tareas.push({ nombre: `es/reservas/${m}`, run: () => casoReservas(browser, base, m) });
+for (const m of ["200", "500", "colgado"]) tareas.push({ nombre: `es/reservas/${m}`, run: () => casoReservas(browser, base, m) });
 if (FILTRO) tareas.splice(0, tareas.length, ...tareas.filter((t) => FILTRO.test(t.nombre)));
 if (tareas.length === 0) {
   console.error(`ROJO: FORM_WA_FILTER=${process.env.FORM_WA_FILTER} no casa con ningún caso: un filtro vacío daría verde sin comprobar nada`);

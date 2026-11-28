@@ -54,7 +54,7 @@
     "other": "I'm not sure — recommend me"
   },
   "leadStrip": {
-    "label_html": "Outside WhatsApp hours?<br>Leave your details and we'll call you within 24 hours.",
+    "label_html": "Any questions?<br>Leave your details and we'll continue on WhatsApp.",
     "subject": "Enquiry from EN homepage lead strip",
     "namePh": "Your name",
     "nameAria": "Name",
@@ -89,7 +89,7 @@
       }
     ],
     "submit": "Book appointment",
-    "msg_html": "✓ Received — we'll be in touch shortly."
+    "msg_html": "✓ Details received. To complete your request, press Send in WhatsApp."
   },
   "dolorSolucion": {
     "dolor": {

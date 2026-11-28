@@ -263,14 +263,26 @@
 
       // Lead a Formspree. keepalive: el envio sobrevive a la navegacion a WhatsApp, asi que la
       // redireccion espera como mucho 5 s y un Formspree lento no cuelga la reserva ni pierde el correo.
+      // Analitica: error real de respuesta o de red (no el retraso de >5 s), una vez por envio. Tras la redireccion
+      // un rechazo puede ser la propia descarga de la pagina: no se cuenta.
+      let redirigido = false, emailFallo = false;
+      const avisarFallo = () => {
+        if (emailFallo) return;
+        emailFallo = true;
+        if (typeof window.anylopezTrack === "function") window.anylopezTrack("form_email_failed", { location: "form-booking" });
+      };
       const envio = fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify(payload),
         keepalive: true,
-      }).catch((err) => console.warn("[booking] formspree failed", err));
+      }).then((r) => { if (!r.ok) avisarFallo(); }).catch((err) => {
+        console.warn("[booking] formspree failed", err);
+        if (!redirigido) avisarFallo();
+      });
       await Promise.race([envio, new Promise((resolve) => setTimeout(resolve, 5000))]);
 
+      redirigido = true;
       els.form.hidden = true;
       els.success.hidden = false;
       // Misma pestana: window.open tras un await lo bloquea Safari iOS (ya no es un gesto del usuario).

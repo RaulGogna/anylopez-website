@@ -60,7 +60,7 @@
     "submit": "Anfrage senden",
     "note": "Wir antworten in weniger als 24 Stunden.",
     "successH3": "Nachricht gesendet!",
-    "successP_html": "Wir melden uns innerhalb von 24 Stunden bei Ihnen."
+    "successP_html": "Wir haben Ihre Daten erhalten. Um Ihre Anfrage abzuschließen, tippen Sie in WhatsApp auf Senden."
   },
   "ctaBottom": {
     "label": "Direkter Anruf",

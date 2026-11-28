@@ -110,6 +110,14 @@
     var url = 'https://wa.me/' + form.dataset.waPhone + '?text=' + encodeURIComponent(buildMessage(form));
     var name = form.dataset.formName || form.id || 'unknown';
 
+    // Una sola vez por envío; el POST lento (>5 s) no es un fallo, solo un error real de respuesta o de red.
+    var failedSent = false;
+    function emailFailed() {
+      if (failedSent) return;
+      failedSent = true;
+      if (typeof window.anylopezTrack === 'function') window.anylopezTrack('form_email_failed', { location: 'form-' + name });
+    }
+
     function go() {
       if (st.id !== id || st.done) return; // un envío viejo no redirige dos veces
       st.done = true;
@@ -127,7 +135,11 @@
       keepalive: bodyBytes(body) < KEEPALIVE_MAX
     }).then(function (r) {
       if (r.ok) st.shown = showSuccess(form);
-    }, function () {}).then(function () { clearTimeout(timer); go(); });
+      else emailFailed();
+    }, function () {
+      // Tras la redirección un rechazo puede ser la propia descarga de la página, no un fallo de red: no se cuenta.
+      if (!st.done) emailFailed();
+    }).then(function () { clearTimeout(timer); go(); });
   }
 
   window.waLead = { send: send, busy: busy };

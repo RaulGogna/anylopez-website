@@ -60,7 +60,7 @@
     "submit": "Send Message",
     "note": "We reply within 24 hours.",
     "successH3": "Message sent!",
-    "successP_html": "Thank you! We'll be in touch shortly."
+    "successP_html": "We have received your details. To complete your request, press Send in WhatsApp."
   },
   "ctaBottom": {
     "label": "Book on WhatsApp",
