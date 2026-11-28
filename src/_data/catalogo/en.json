@@ -7,6 +7,7 @@
     { "id": "inyectables",          "nombre": "Botox & Fillers",                           "descripcion": "Botox, hyaluronic acid, thread lifts and PRP." },
     { "id": "corporal",             "nombre": "Body Treatments",                           "descripcion": "Wood therapy, pressotherapy, drainage and muscle recovery." },
     { "id": "masajes",              "nombre": "Massages",                                  "descripcion": "Relaxing, therapeutic, facial and specialist massages." },
+    { "id": "acupuntura", "nombre": "Acupuncture", "descripcion": "Facial lifting, targeted pain relief and migraines with very fine needles." },
     { "id": "estetica-decorativa",  "nombre": "Lash Extensions & Semi-Permanent Make-up", "descripcion": "Individual lash extensions and semi-permanent pigmentation." },
     { "id": "depilacion",           "nombre": "IPL Hair Removal",                         "descripcion": "Intense pulsed light, safe and comfortable for all skin types." }
   ],
@@ -806,7 +807,7 @@
     },
     {
       "slug": "dolor-muscular-corporal",
-      "imagen": "masajes.png",
+      "imagen": "dolor-muscular.png",
       "categoria": "corporal",
       "nombre": "Muscle Pain Relief Treatment",
       "descripcion": "A non-invasive body treatment for shoulders, back, lower back, knees or tired legs. Relaxes muscles, relieves tension and promotes recovery.",
@@ -1269,6 +1270,93 @@
         { "concepto": "Pack 10 sessions (offer)", "precio": "800 €" }
       ],
       "packDestacado": 7
+    },
+    {
+      "slug": "lifting-facial-acupuntura",
+      "imagen": "lifting-facial-acupuntura.png",
+      "categoria": "acupuntura",
+      "nombre": "Acupuncture Facial Lift",
+      "descripcion": "Personalised facial acupuncture for a natural lifting effect, with no surgery or fillers. It may help stimulate collagen and improve the skin's elasticity, radiance and firmness.",
+      "paraQuien": "For those who want a naturally rejuvenated face and a more rested complexion, without added volume.",
+      "comoFunciona": [
+        "Very fine needles are placed on specific points of the face, chosen according to what your skin needs.",
+        "The stimulation may support microcirculation and collagen production in the treated area.",
+        "Facial muscles are also relaxed, for a more rested look."
+      ],
+      "beneficios": [
+        "Contributes to skin firmness and elasticity",
+        "May naturally soften expression lines and wrinkles",
+        "Supports circulation and a radiant complexion",
+        "Relaxes facial muscles for a rested look",
+        "Personalised approach, no surgery or fillers"
+      ],
+      "incluye": [
+        "Natural lifting effect",
+        "Firmness and radiance",
+        "Relaxes facial muscles"
+      ],
+      "idealPara": "People who want to care for their skin's firmness and radiance with a natural approach.",
+      "duracion": "Depends on assessment",
+      "precios": [{ "concepto": "Session", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-dolores-recuperacion",
+      "imagen": "acupuntura-dolores-recuperacion.png",
+      "categoria": "acupuntura",
+      "nombre": "Acupuncture for Pain and Recovery",
+      "descripcion": "Acupuncture sessions per area (back, lower back, shoulders, legs and knees) to ease certain discomforts, relax muscles and support your recovery.",
+      "paraQuien": "For those with discomfort in the back, lower back, shoulders, legs or knees from overload, work or physical activity.",
+      "comoFunciona": [
+        "We assess the area that bothers you and place very fine needles on the points chosen for it.",
+        "The stimulation may help relax the muscles and reduce tension in the area.",
+        "We work area by area: you can start with the one that worries you most and add others later."
+      ],
+      "beneficios": [
+        "Relief from certain discomforts and pain",
+        "Contributes to muscle relaxation",
+        "May reduce built-up tension",
+        "Supports wellbeing and better mobility",
+        "Adapts to the area you need"
+      ],
+      "incluye": [
+        "Relief from certain discomforts",
+        "Muscle relaxation",
+        "Less built-up tension"
+      ],
+      "idealPara": "People with muscle or joint discomfort looking for a complementary wellbeing support.",
+      "duracion": "Depends on assessment",
+      "precios": [{ "concepto": "Session per area", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-migranas",
+      "imagen": "acupuntura-migranas.png",
+      "categoria": "acupuntura",
+      "nombre": "Acupuncture for Migraines and Headaches",
+      "descripcion": "Acupuncture sessions for those living with headaches and tension. It may help reduce the frequency and intensity of migraines and relax the muscles.",
+      "paraQuien": "For those who feel that headaches and tension get in the way of daily life.",
+      "comoFunciona": [
+        "We place very fine needles on points of the head, neck and other areas chosen for your case.",
+        "The stimulation may help relax the muscles and ease tension.",
+        "Over successive sessions we see how the frequency and intensity of the episodes change."
+      ],
+      "beneficios": [
+        "May help reduce the frequency and intensity of migraines",
+        "Contributes to muscle relaxation",
+        "Eases tension in the head, neck and shoulders",
+        "Supports wellbeing and quality of life"
+      ],
+      "incluye": [
+        "May reduce frequency and intensity",
+        "Muscle relaxation",
+        "Tension relief"
+      ],
+      "idealPara": "People with frequent migraines or headaches looking for complementary support.",
+      "duracion": "Depends on assessment",
+      "precios": [{ "concepto": "Session", "precio": "150 €" }],
+      "packDestacado": 0
     }
   ]
 }
+

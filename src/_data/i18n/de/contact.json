@@ -52,6 +52,7 @@
       { "value": "acido-hialuronico", "label": "Hyaluronsäure-Filler" },
       { "value": "vitaminas-exosomas", "label": "Vitamine + Exosomen" },
       { "value": "micropigmentacion", "label": "Micropigmentierung" },
+      { "value": "acupuntura", "label": "Akupunktur" },
       { "value": "otro", "label": "Sonstiges / Allgemeine Anfrage" }
     ],
     "mensaje": "Nachricht oder Anmerkungen",

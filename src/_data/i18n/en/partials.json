@@ -49,6 +49,7 @@
       "Smooth wrinkles and restore volume (Botox & fillers)",
       "Glowing, healthy skin (facials, dermapen, peelings)",
       "Body treatments and contouring",
+      "Acupuncture (facial lift, pain, migraines)",
       "Other (hair removal, lash extensions, massages)"
     ],
     "other": "I'm not sure — recommend me"
@@ -82,6 +83,10 @@
       {
         "value": "Dermapen",
         "label": "Dermapen"
+      },
+      {
+        "value": "Acupuntura",
+        "label": "Acupuncture"
       },
       {
         "value": "Otro",

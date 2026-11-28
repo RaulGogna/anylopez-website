@@ -52,6 +52,7 @@
       { "value": "acido-hialuronico", "label": "Comblement acide hyaluronique" },
       { "value": "vitaminas-exosomas", "label": "Vitamines + Exosomes" },
       { "value": "micropigmentacion", "label": "Micropigmentation" },
+      { "value": "acupuntura", "label": "Acupuncture" },
       { "value": "otro", "label": "Autre / Demande générale" }
     ],
     "mensaje": "Message ou commentaires",

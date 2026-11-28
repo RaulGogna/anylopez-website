@@ -26,7 +26,7 @@ const textos = (code) => require(`../src/_data/i18n/${code}/services.json`);
 const SITE = "_site";
 const HOST = "anylopez.test";
 const ANCHOS = [320, 375, 768, 1024, 1440];
-const MAX_PANTALLAS = 8.5;
+const MAX_PANTALLAS = 9.5;
 const ULTIMO_OBJETIVO = OBJETIVOS.at(-1).id;
 
 // Precios que debe pintar el hub, fijados a mano contra catalogo/es.json (los packs y los retoques
@@ -70,6 +70,9 @@ const PRECIO_ESPERADO = new Map(Object.entries({
   "pestanas-pelo-a-pelo": ["70 €", DESDE],
   "micropigmentacion": ["300 €"],
   "depilacion-ipl": ["12 €", DESDE],
+  "lifting-facial-acupuntura": ["150 €"],
+  "acupuntura-dolores-recuperacion": ["150 €"],
+  "acupuntura-migranas": ["150 €"],
 }).map(([slug, [precio, esDesde = false]]) => [slug, { precio, esDesde }]));
 
 const AVISO_TABLA = "revisa el catálogo y actualiza PRECIO_ESPERADO en scripts/check-hub.mjs a mano";

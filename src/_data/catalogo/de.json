@@ -32,6 +32,11 @@
       "descripcion": "Entspannend, therapeutisch, fürs Gesicht und spezialisiert."
     },
     {
+      "id": "acupuntura",
+      "nombre": "Akupunktur",
+      "descripcion": "Gesichts-Lifting, gezielte Schmerzbehandlung und Migräne mit sehr feinen Nadeln."
+    },
+    {
       "id": "estetica-decorativa",
       "nombre": "Dekorative Ästhetik",
       "descripcion": "Einzeln applizierte Wimpern und semipermanente Micropigmentierung."
@@ -1020,7 +1025,7 @@
     },
     {
       "slug": "dolor-muscular-corporal",
-      "imagen": "masajes.png",
+      "imagen": "dolor-muscular.png",
       "categoria": "corporal",
       "nombre": "Verabschieden Sie den Muskelschmerz",
       "descripcion": "Nicht-invasive Körperbehandlung für Schultern, Rücken, Lendenbereich, Knie oder müde Beine. Entspannt die Muskulatur, lindert Verspannung und fördert die Regeneration.",
@@ -1612,6 +1617,93 @@
         }
       ],
       "packDestacado": 7
+    },
+    {
+      "slug": "lifting-facial-acupuntura",
+      "imagen": "lifting-facial-acupuntura.png",
+      "categoria": "acupuntura",
+      "nombre": "Akupunktur-Lifting fürs Gesicht",
+      "descripcion": "Individuelle Gesichtsakupunktur für einen natürlichen Lifting-Effekt, ohne Operation und ohne Filler. Sie kann helfen, das Kollagen anzuregen und Elastizität, Ausstrahlung und Festigkeit der Haut zu verbessern.",
+      "paraQuien": "Für alle, die ihr Gesicht auf natürliche Weise verjüngen möchten, mit einem erholteren Teint und ohne zusätzliches Volumen.",
+      "comoFunciona": [
+        "Sehr feine Nadeln werden an bestimmten Punkten des Gesichts gesetzt, ausgewählt nach den Bedürfnissen Ihrer Haut.",
+        "Die Stimulation kann die Mikrozirkulation und die Kollagenbildung im behandelten Bereich unterstützen.",
+        "Zusätzlich wird die Gesichtsmuskulatur entspannt, für ein erholteres Aussehen."
+      ],
+      "beneficios": [
+        "Trägt zu Festigkeit und Elastizität der Haut bei",
+        "Kann Mimikfalten und Falten auf natürliche Weise mildern",
+        "Unterstützt Durchblutung und Ausstrahlung des Teints",
+        "Entspannt die Gesichtsmuskulatur für einen erholten Ausdruck",
+        "Individueller Ansatz, ohne Operation und ohne Filler"
+      ],
+      "incluye": [
+        "Natürlicher Lifting-Effekt",
+        "Festigkeit und Ausstrahlung",
+        "Entspannt die Gesichtsmuskulatur"
+      ],
+      "idealPara": "Menschen, die Festigkeit und Ausstrahlung ihrer Haut auf natürliche Weise pflegen möchten.",
+      "duracion": "Nach Beratung",
+      "precios": [{ "concepto": "Sitzung", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-dolores-recuperacion",
+      "imagen": "acupuntura-dolores-recuperacion.png",
+      "categoria": "acupuntura",
+      "nombre": "Akupunktur bei Schmerzen und zur Regeneration",
+      "descripcion": "Akupunktur-Sitzungen pro Zone (Rücken, unterer Rücken, Schultern, Beine und Knie), um bestimmte Beschwerden zu lindern, die Muskulatur zu entspannen und Ihre Regeneration zu unterstützen.",
+      "paraQuien": "Für alle mit Beschwerden an Rücken, unterem Rücken, Schultern, Beinen oder Knien durch Überlastung, Arbeit oder körperliche Aktivität.",
+      "comoFunciona": [
+        "Wir schauen uns die Zone an, die Ihnen zu schaffen macht, und setzen sehr feine Nadeln an den dafür ausgewählten Punkten.",
+        "Die Stimulation kann helfen, die Muskulatur zu entspannen und die Spannung in der Zone zu verringern.",
+        "Wir arbeiten Zone für Zone: Sie können mit der beginnen, die Sie am meisten beschäftigt, und später weitere hinzunehmen."
+      ],
+      "beneficios": [
+        "Linderung bestimmter Beschwerden und Schmerzen",
+        "Trägt zur Muskelentspannung bei",
+        "Kann angesammelte Verspannungen verringern",
+        "Unterstützt das Wohlbefinden und eine bessere Beweglichkeit",
+        "Passt sich der Zone an, die Sie brauchen"
+      ],
+      "incluye": [
+        "Linderung bestimmter Beschwerden",
+        "Muskelentspannung",
+        "Weniger angesammelte Spannung"
+      ],
+      "idealPara": "Menschen mit Muskel- oder Gelenkbeschwerden, die eine ergänzende Unterstützung für ihr Wohlbefinden suchen.",
+      "duracion": "Nach Beratung",
+      "precios": [{ "concepto": "Sitzung pro Zone", "precio": "150 €" }],
+      "packDestacado": 0
+    },
+    {
+      "slug": "acupuntura-migranas",
+      "imagen": "acupuntura-migranas.png",
+      "categoria": "acupuntura",
+      "nombre": "Akupunktur bei Migräne und Kopfschmerzen",
+      "descripcion": "Akupunktur-Sitzungen für alle, die mit Kopfschmerzen und Verspannungen leben. Sie kann helfen, Häufigkeit und Intensität von Migräneanfällen zu verringern und die Muskulatur zu entspannen.",
+      "paraQuien": "Für alle, die merken, dass Kopfschmerzen und Verspannungen ihren Alltag bestimmen.",
+      "comoFunciona": [
+        "Wir setzen sehr feine Nadeln an Punkten an Kopf, Nacken und weiteren Zonen, die für Ihren Fall ausgewählt werden.",
+        "Die Stimulation kann helfen, die Muskulatur zu entspannen und Verspannungen zu lösen.",
+        "Über mehrere Sitzungen beobachten wir, wie sich Häufigkeit und Intensität der Anfälle verändern."
+      ],
+      "beneficios": [
+        "Kann helfen, Häufigkeit und Intensität von Migräne zu verringern",
+        "Trägt zur Muskelentspannung bei",
+        "Lindert Spannung in Kopf, Nacken und Schultern",
+        "Unterstützt Wohlbefinden und Lebensqualität"
+      ],
+      "incluye": [
+        "Kann Häufigkeit und Intensität verringern",
+        "Muskelentspannung",
+        "Linderung von Verspannungen"
+      ],
+      "idealPara": "Menschen mit häufiger Migräne oder Kopfschmerzen, die eine ergänzende Unterstützung suchen.",
+      "duracion": "Nach Beratung",
+      "precios": [{ "concepto": "Sitzung", "precio": "150 €" }],
+      "packDestacado": 0
     }
   ]
 }
+

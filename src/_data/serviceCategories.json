@@ -47,6 +47,12 @@
       "xsellHref": "/services/corporal/"
     },
     {
+      "id": "acupuntura",
+      "heroImage": "/images/tratamientos/acupuntura-hero",
+      "sections": ["hero", "pain", "why", "grid", "xsell", "process", "faq", "final"],
+      "xsellHref": "/services/masajes/"
+    },
+    {
       "id": "tratamientos-faciales",
       "heroImage": "/images/fotoscatalogoanylopez/dermapen",
       "sections": ["hero", "pain", "why", "grid", "cross", "tests", "process", "faq", "final"],

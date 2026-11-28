@@ -52,6 +52,7 @@
       { "value": "acido-hialuronico", "label": "حقن حمض الهيالورونيك" },
       { "value": "vitaminas-exosomas", "label": "فيتامينات + إكسوسومات" },
       { "value": "micropigmentacion", "label": "المكياج الدائم" },
+      { "value": "acupuntura", "label": "الوخز بالإبر" },
       { "value": "otro", "label": "أخرى / استشارة عامة" }
     ],
     "mensaje": "رسالة أو ملاحظات",

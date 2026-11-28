@@ -34,7 +34,7 @@ const SUFFIXES = [
   "/", "/about/", "/contact/", "/radiofrecuencia/", "/services/",
   "/services/limpiezas-faciales/", "/services/tratamientos-faciales/",
   "/services/lifting-antiaging/", "/services/inyectables/", "/services/corporal/",
-  "/services/masajes/", "/services/estetica-decorativa/", "/services/depilacion/",
+  "/services/masajes/", "/services/acupuntura/", "/services/estetica-decorativa/", "/services/depilacion/",
   "/privacidad/",
 ];
 const PAGES = SUFFIXES.map((s) => `${PREFIX}${s}`);

@@ -52,6 +52,7 @@
       { "value": "acido-hialuronico", "label": "Relleno Ácido Hialurónico" },
       { "value": "vitaminas-exosomas", "label": "Vitaminas + Exosomas" },
       { "value": "micropigmentacion", "label": "Micropigmentación" },
+      { "value": "acupuntura", "label": "Acupuntura" },
       { "value": "otro", "label": "Otro / Consulta general" }
     ],
     "mensaje": "Mensaje o comentarios",
