@@ -107,8 +107,8 @@
     "consent_html": "<span>Погоджуюся з <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">політикою конфіденційності</a></span>",
     "submit": "Надіслати запит",
     "note": "Відповідаємо протягом 24 годин.",
-    "successH3": "Повідомлення надіслано!",
-    "successP_html": "Ми отримали ваші дані. Щоб завершити заявку, натисніть «Надіслати» у WhatsApp."
+    "successH3": "Дані отримано!",
+    "successP_html": "Щоб завершити заявку, натисніть «Надіслати» у WhatsApp."
   },
   "ctaBottom": {
     "label": "Прямий дзвінок",

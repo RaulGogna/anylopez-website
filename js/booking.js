@@ -204,9 +204,12 @@
     });
     const submitBtn = els.form.querySelector('button[type="submit"]');
     let enviando = false;
+    let yaRedirigido = false;
     // Si wa.me abre la app y esta pestana sigue viva, al volver el formulario debe poder usarse otra vez.
+    // Solo si ya se redirigio: cambiar de pestana con el envio en curso no debe permitir un segundo POST.
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && enviando) {
+      if (document.visibilityState === "visible" && enviando && yaRedirigido) {
+        yaRedirigido = false;
         enviando = false;
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -215,6 +218,7 @@
       e.preventDefault();
       if (enviando) return;
       enviando = true;
+      yaRedirigido = false;
       if (submitBtn) submitBtn.disabled = true;
       const fd = new FormData(els.form);
       const payload = {
@@ -269,7 +273,7 @@
       const avisarFallo = () => {
         if (emailFallo) return;
         emailFallo = true;
-        if (typeof window.anylopezTrack === "function") window.anylopezTrack("form_email_failed", { location: "form-booking" });
+        if (window.waLead) window.waLead.reportEmailFailed("booking", root.getAttribute("data-fail"));
       };
       const envio = fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
@@ -286,6 +290,7 @@
       els.form.hidden = true;
       els.success.hidden = false;
       // Misma pestana: window.open tras un await lo bloquea Safari iOS (ya no es un gesto del usuario).
+      yaRedirigido = true;
       window.location.href = waUrl;
     });
   }

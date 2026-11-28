@@ -62,8 +62,8 @@
     "consent_html": "<span>J'ai lu et j'accepte la <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">politique de confidentialité</a></span>",
     "submit": "Envoyer la Demande",
     "note": "Nous répondons en moins de 24 h.",
-    "successH3": "Message envoyé !",
-    "successP_html": "Nous avons bien reçu vos coordonnées. Pour finaliser votre demande, appuyez sur Envoyer dans WhatsApp."
+    "successH3": "Coordonnées reçues !",
+    "successP_html": "Pour finaliser votre demande, appuyez sur Envoyer dans WhatsApp."
   },
   "ctaBottom": {
     "label": "Appel direct",

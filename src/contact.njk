@@ -98,7 +98,7 @@ eleventyComputed:
             <p style="color:var(--text-mid); margin-bottom:32px; font-size:15px;">{{ tx.form.p_html | safe }}</p>
 
             <form id="contactForm" action="https://formspree.io/f/xrerbgdw" method="POST" novalidate data-form-name="contact"
-                  data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="formSuccess">
+                  data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="formSuccess" data-wa-fail-url="{{ site.bookingWorker }}/booking/formulario-fallo">
               <div class="form-row">
                 <div class="form-group">
                   <label for="nombre">{{ tx.form.nombre }}</label>

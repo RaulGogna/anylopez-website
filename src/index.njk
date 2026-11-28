@@ -455,7 +455,7 @@ eleventyComputed:
         </div>
         <div id="dondeFormWrap">
           <form id="dondeForm" class="donde-form" action="https://formspree.io/f/xrerbgdw" method="POST"
-            data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="dondeFormSuccess">
+            data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="dondeFormSuccess" data-wa-fail-url="{{ site.bookingWorker }}/booking/formulario-fallo">
             <input type="hidden" name="_subject" value="{{ tx.donde.form.subject }}" />
             <div class="donde-form-row">
               <div class="form-field">

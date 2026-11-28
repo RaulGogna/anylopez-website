@@ -62,8 +62,8 @@
     "consent_html": "<span>He leído y acepto la <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">política de privacidad</a></span>",
     "submit": "Enviar Solicitud",
     "note": "Respondemos en menos de 24h.",
-    "successH3": "¡Mensaje enviado!",
-    "successP_html": "Hemos recibido tus datos. Para completar tu solicitud, pulsa Enviar en WhatsApp."
+    "successH3": "¡Datos recibidos!",
+    "successP_html": "Para completar tu solicitud, pulsa Enviar en WhatsApp."
   },
   "ctaBottom": {
     "label": "Llamada directa",

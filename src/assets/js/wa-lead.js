@@ -43,6 +43,19 @@
     return msg;
   }
 
+  // El correo del formulario falló: evento de analítica y aviso al Worker (que avisa a la clínica). Sin datos personales:
+  // solo el nombre del formulario. El aviso va por sendBeacon (text/plain, sin preflight) y no depende de que Umami haya cargado.
+  function reportEmailFailed(name, url) {
+    if (typeof window.anylopezTrack === 'function') window.anylopezTrack('form_email_failed', { location: 'form-' + name });
+    if (!url) return;
+    var body = JSON.stringify({ formulario: name });
+    var sent = false;
+    try { sent = !!(navigator.sendBeacon && navigator.sendBeacon(url, body)); } catch (e) {}
+    if (!sent) {
+      try { fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {}); } catch (e) {}
+    }
+  }
+
   function showSuccess(form) {
     var box = form.dataset.waSuccess && document.getElementById(form.dataset.waSuccess);
     if (!box) return false;
@@ -115,7 +128,7 @@
     function emailFailed() {
       if (failedSent) return;
       failedSent = true;
-      if (typeof window.anylopezTrack === 'function') window.anylopezTrack('form_email_failed', { location: 'form-' + name });
+      reportEmailFailed(name, form.dataset.waFailUrl);
     }
 
     function go() {
@@ -142,5 +155,5 @@
     }).then(function () { clearTimeout(timer); go(); });
   }
 
-  window.waLead = { send: send, busy: busy };
+  window.waLead = { send: send, busy: busy, reportEmailFailed: reportEmailFailed };
 })();

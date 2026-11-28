@@ -114,7 +114,7 @@ no apto para CI sin él; `FORM_WA_FILTER=<regex>` filtra casos y sale en rojo si
 y después navegación de la misma pestaña a `wa.me/<phoneE164>` con nombre, etiqueta del tratamiento, mensaje y, en no-ES,
 la línea en español (`data-es` en las `<option>`, emparejado por `value`/`data-key`, nunca por índice); validación inválida
 sin POST ni navegación; sin tratamiento/mensaje ni con la opción genérica (`data-generic`) sin frases huecas; exactamente un
-`form_submitted` y un `whatsapp_clicked`; `form_email_failed` (500 o red, una vez, nunca por tardar >5 s); bloque de éxito solo si Formspree respondió OK; sin `wa-lead.js` el envío cae a nativo.
+`form_submitted` y un `whatsapp_clicked`; `form_email_failed` y aviso al Worker (`site.bookingWorker`+`/booking/formulario-fallo`, `sendBeacon` o fetch `keepalive`; 500 o red, una vez, sin datos personales, también sin Umami y sin `sendBeacon`; nunca por tardar >5 s); bloque de éxito solo si Formspree respondió OK; sin `wa-lead.js` el envío cae a nativo.
 Solo en **es**: Formspree colgado (redirige a los 5 s), lento de 7,5 s (servidor HTTP local, `action` reescrito y `bypassCSP`:
 el POST no se aborta), 200 tardío con la pestaña viva, vuelta de visibilidad, doble envío, cuerpo >64 KB, nombre de espacios y
 reservas (`booking.js`, API de huecos simulada). La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` →

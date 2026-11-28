@@ -62,8 +62,8 @@
     "consent_html": "<span>I have read and accept the <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a></span>",
     "submit": "Send Message",
     "note": "We reply within 24 hours.",
-    "successH3": "Message sent!",
-    "successP_html": "We have received your details. To complete your request, press Send in WhatsApp."
+    "successH3": "Details received!",
+    "successP_html": "To complete your request, press Send in WhatsApp."
   },
   "ctaBottom": {
     "label": "Book on WhatsApp",

@@ -4,7 +4,8 @@
 {% set LES = i18n.es.partials.booking %}
 
 <section class="booking-section" id="booking"
-  data-api="https://anylopez-booking-worker.anylopez.workers.dev/booking/availability"
+  data-api="{{ site.bookingWorker }}/booking/availability"
+  data-fail="{{ site.bookingWorker }}/booking/formulario-fallo"
   data-formspree="xrerbgdw"
   data-wa="34656306167">
   <div class="booking-container">
