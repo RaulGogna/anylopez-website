@@ -58,5 +58,9 @@
     "estetica-decorativa": "Lash Extensions & Semi-Permanent Make-up",
     "depilacion": "IPL Hair Removal",
     "contact": "Contact"
+  },
+  "formWa": {
+    "hello": "Hello, I'm {name}.",
+    "treatment": "I'm interested in {treatment}."
   }
 }
