@@ -29,7 +29,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "From €150 per session. For pain and recovery and for migraines the price is per area treated."
+        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
       }
     ]
   },
@@ -41,7 +41,7 @@
   "hero": {
     "imgAlt": "Acupuncture session at AnyLopez Aesthetic Clinic Benidorm",
     "eyebrow": "Acupuncture · Facial lift, pain and migraines",
-    "h1_html": "Relief and radiance, <em>point by point.</em>",
+    "h1_html": "Wellbeing and radiance, <em>point by point.</em>",
     "lead": "For the face you want to see rested and the body that carries tension. Acupuncture with very fine needles, personalised and in a calm setting.",
     "ctaPrimary": "Book your assessment →",
     "reviews": "Google reviews",
@@ -62,7 +62,7 @@
       },
       {
         "h3_html": "You want a firmer, more rested face without going under the knife.",
-        "p": "A natural lifting effect, with no added volume and respecting your expression."
+        "p": "Facial acupuncture that aims for a natural lifting effect, with no added volume and respecting your expression."
       }
     ]
   },
@@ -77,7 +77,7 @@
       },
       {
         "h3": "Very fine needles",
-        "p_html": "A delicate technique that many people describe as relaxing."
+        "p_html": "A delicate technique, applied calmly and at your pace."
       },
       {
         "h3": "Assessment before we start",
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Clear pricing",
-        "p_html": "From €150 per session (per area for pain and migraines). You know it before you start."
+        "p_html": "Facial lift: from €150 per session. Pain: from €150 per session and per area. Migraines: €150 per session and per area. You know it before you start."
       },
       {
         "h3": "Easy to combine with other care",
@@ -100,7 +100,7 @@
   "xsell": {
     "eyebrow": "If you also want to release tension",
     "h2_html": "Acupuncture and massage <em>complement each other.</em>",
-    "p": "Many people alternate sessions with a relaxing or therapeutic massage to add rest and wellbeing.",
+    "p": "You can combine sessions with a relaxing or therapeutic massage to add rest and wellbeing.",
     "cta": "See massages →"
   },
   "grid": {
@@ -118,7 +118,7 @@
     "steps": [
       {
         "h3": "Book a slot",
-        "p": "Choose a day and time by phone or WhatsApp. No commitment and no upfront payment."
+        "p": "Choose a day and time by phone or WhatsApp. No commitment."
       },
       {
         "h3": "Personalised assessment",
@@ -156,7 +156,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "From €150 per session. For pain and recovery and for migraines the price is per area treated."
+        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
       }
     ]
   },

@@ -52,7 +52,9 @@
       { "value": "acido-hialuronico", "label": "Hyaluronic Acid Filler" },
       { "value": "vitaminas-exosomas", "label": "Vitamins + Exosomes" },
       { "value": "micropigmentacion", "label": "Micropigmentation" },
-      { "value": "acupuntura", "label": "Acupuncture" },
+      { "value": "lifting-facial-acupuntura", "label": "Acupuncture Facial Lift" },
+      { "value": "acupuntura-dolores-recuperacion", "label": "Acupuncture for Pain and Recovery" },
+      { "value": "acupuntura-migranas", "label": "Acupuncture for Migraines and Headaches" },
       { "value": "otro", "label": "Other / General enquiry" }
     ],
     "mensaje": "Message or comments",

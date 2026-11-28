@@ -29,7 +29,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "Desde 150 € por sesión. En dolores y recuperación y en migrañas el precio es por zona tratada."
+        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
       }
     ]
   },
@@ -41,7 +41,7 @@
   "hero": {
     "imgAlt": "Sesión de acupuntura en AnyLopez Clínica Estética Benidorm",
     "eyebrow": "Acupuntura · Lifting facial, dolores y migrañas",
-    "h1_html": "Alivio y luminosidad, <em>punto a punto.</em>",
+    "h1_html": "Bienestar y luminosidad, <em>punto a punto.</em>",
     "lead": "Para el rostro que quieres ver descansado y para el cuerpo que arrastra tensión. Acupuntura con agujas muy finas, personalizada y en un ambiente tranquilo.",
     "ctaPrimary": "Reservar valoración →",
     "reviews": "reseñas Google",
@@ -62,7 +62,7 @@
       },
       {
         "h3_html": "Quieres un rostro más firme y descansado sin pasar por quirófano.",
-        "p": "Un efecto lifting natural, sin añadir volumen y respetando tu expresión."
+        "p": "Acupuntura facial que busca un efecto lifting natural, sin añadir volumen y respetando tu expresión."
       }
     ]
   },
@@ -77,7 +77,7 @@
       },
       {
         "h3": "Agujas muy finas",
-        "p_html": "Una técnica delicada que muchas personas describen como relajante."
+        "p_html": "Una técnica delicada, aplicada con calma y a tu ritmo."
       },
       {
         "h3": "Valoración antes de empezar",
@@ -89,7 +89,7 @@
       },
       {
         "h3": "Precio claro",
-        "p_html": "Desde 150 € por sesión (en dolores y migrañas, por zona). Lo sabes antes de empezar."
+        "p_html": "Lifting facial: desde 150 € por sesión. Dolores: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona. Lo sabes antes de empezar."
       },
       {
         "h3": "Combinable con otros cuidados",
@@ -100,7 +100,7 @@
   "xsell": {
     "eyebrow": "Si además quieres soltar tensión",
     "h2_html": "Acupuntura y masaje <em>se complementan.</em>",
-    "p": "Muchas personas alternan las sesiones con un masaje relajante o terapéutico para sumar descanso y bienestar.",
+    "p": "Puedes combinar las sesiones con un masaje relajante o terapéutico para sumar descanso y bienestar.",
     "cta": "Ver masajes →"
   },
   "grid": {
@@ -118,7 +118,7 @@
     "steps": [
       {
         "h3": "Reservas hueco",
-        "p": "Por llamada o WhatsApp eliges día y hora. Sin compromiso y sin pago previo."
+        "p": "Por llamada o WhatsApp eliges día y hora. Sin compromiso."
       },
       {
         "h3": "Valoración personalizada",
@@ -156,7 +156,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "Desde 150 € por sesión. En dolores y recuperación y en migrañas el precio es por zona tratada."
+        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
       }
     ]
   },

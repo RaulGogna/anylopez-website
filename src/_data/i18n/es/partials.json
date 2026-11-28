@@ -41,7 +41,9 @@
       "Suavizar arrugas y recuperar volumen (Botox y rellenos)",
       "Mejorar mi piel y luminosidad (faciales, dermapen, peelings)",
       "Tratamientos corporales y reducción",
-      "Acupuntura (lifting facial, dolores, migrañas)",
+      "Lifting Facial con Acupuntura",
+      "Acupuntura para Dolores y Recuperación",
+      "Acupuntura para Migrañas y Cefaleas",
       "Otros (depilación, estética decorativa, masajes)"
     ],
     "other": "No estoy segura — recomiéndame"
@@ -61,7 +63,9 @@
       { "value": "Botox", "label": "Botox & Rellenos" },
       { "value": "Limpieza Facial", "label": "Limpieza Facial" },
       { "value": "Dermapen", "label": "Dermapen" },
-      { "value": "Acupuntura", "label": "Acupuntura" },
+      { "value": "Lifting Facial con Acupuntura", "label": "Lifting Facial con Acupuntura" },
+      { "value": "Acupuntura para Dolores y Recuperación", "label": "Acupuntura para Dolores y Recuperación" },
+      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "Acupuntura para Migrañas y Cefaleas" },
       { "value": "Otro", "label": "Otro tratamiento" }
     ],
     "submit": "Solicitar cita",

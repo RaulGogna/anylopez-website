@@ -34,7 +34,7 @@
     {
       "id": "acupuntura",
       "nombre": "Akupunktur",
-      "descripcion": "Gesichts-Lifting, gezielte Schmerzbehandlung und Migräne mit sehr feinen Nadeln."
+      "descripcion": "Gesichts-Lifting, Schmerzen pro Zone und Migräne mit sehr feinen Nadeln."
     },
     {
       "id": "estetica-decorativa",
@@ -1627,24 +1627,24 @@
       "paraQuien": "Für alle, die ihr Gesicht auf natürliche Weise verjüngen möchten, mit einem erholteren Teint und ohne zusätzliches Volumen.",
       "comoFunciona": [
         "Sehr feine Nadeln werden an bestimmten Punkten des Gesichts gesetzt, ausgewählt nach den Bedürfnissen Ihrer Haut.",
-        "Die Stimulation kann die Mikrozirkulation und die Kollagenbildung im behandelten Bereich unterstützen.",
-        "Zusätzlich wird die Gesichtsmuskulatur entspannt, für ein erholteres Aussehen."
+        "Die Stimulation kann die Durchblutung und die Kollagenbildung im behandelten Bereich unterstützen.",
+        "Sie kann außerdem helfen, die Gesichtsmuskulatur zu entspannen und ein erholteres Aussehen zu fördern."
       ],
       "beneficios": [
-        "Trägt zu Festigkeit und Elastizität der Haut bei",
+        "Kann zu Festigkeit und Elastizität der Haut beitragen",
         "Kann Mimikfalten und Falten auf natürliche Weise mildern",
-        "Unterstützt Durchblutung und Ausstrahlung des Teints",
-        "Entspannt die Gesichtsmuskulatur für einen erholten Ausdruck",
+        "Kann Durchblutung und Ausstrahlung des Teints unterstützen",
+        "Kann helfen, die Gesichtsmuskulatur zu entspannen und den Teint erholter wirken zu lassen",
         "Individueller Ansatz, ohne Operation und ohne Filler"
       ],
       "incluye": [
-        "Natürlicher Lifting-Effekt",
-        "Festigkeit und Ausstrahlung",
-        "Entspannt die Gesichtsmuskulatur"
+        "Möglicher natürlicher Lifting-Effekt",
+        "Kann Festigkeit und Ausstrahlung fördern",
+        "Kann helfen, die Muskulatur zu entspannen"
       ],
       "idealPara": "Menschen, die Festigkeit und Ausstrahlung ihrer Haut auf natürliche Weise pflegen möchten.",
-      "duracion": "Nach Beratung",
-      "precios": [{ "concepto": "Ab, pro Sitzung", "precio": "150 €" }],
+      "duracion": "Nach Beurteilung",
+      "precios": [{ "concepto": "Ab (pro Sitzung)", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1652,7 +1652,7 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Akupunktur bei Schmerzen und zur Regeneration",
-      "descripcion": "Akupunktur-Sitzungen pro Zone (Rücken, unterer Rücken, Schultern, Beine und Knie), um bestimmte Beschwerden zu lindern, die Muskulatur zu entspannen und Ihre Regeneration zu unterstützen.",
+      "descripcion": "Akupunktur-Sitzungen pro Zone (Rücken, unterer Rücken, Schultern, Beine und Knie), die helfen können, bestimmte Beschwerden zu lindern, die Muskulatur zu entspannen und die Regeneration zu unterstützen.",
       "paraQuien": "Für alle mit Beschwerden an Rücken, unterem Rücken, Schultern, Beinen oder Knien durch Überlastung, Arbeit oder körperliche Aktivität.",
       "comoFunciona": [
         "Wir schauen uns die Zone an, die Ihnen zu schaffen macht, und setzen sehr feine Nadeln an den dafür ausgewählten Punkten.",
@@ -1660,20 +1660,20 @@
         "Wir arbeiten Zone für Zone: Sie können mit der beginnen, die Sie am meisten beschäftigt, und später weitere hinzunehmen."
       ],
       "beneficios": [
-        "Linderung bestimmter Beschwerden und Schmerzen",
-        "Trägt zur Muskelentspannung bei",
+        "Kann helfen, bestimmte Beschwerden und Schmerzen zu lindern",
+        "Kann zur Muskelentspannung beitragen",
         "Kann angesammelte Verspannungen verringern",
-        "Unterstützt das Wohlbefinden und eine bessere Beweglichkeit",
+        "Kann Wohlbefinden und eine bessere Beweglichkeit fördern",
         "Passt sich der Zone an, die Sie brauchen"
       ],
       "incluye": [
-        "Linderung bestimmter Beschwerden",
-        "Muskelentspannung",
-        "Weniger angesammelte Spannung"
+        "Mögliche Linderung bestimmter Beschwerden",
+        "Mögliche Muskelentspannung",
+        "Mögliche Verringerung der Spannung"
       ],
       "idealPara": "Menschen mit Muskel- oder Gelenkbeschwerden, die eine ergänzende Unterstützung für ihr Wohlbefinden suchen.",
-      "duracion": "Nach Beratung",
-      "precios": [{ "concepto": "Ab, pro Sitzung und Zone", "precio": "150 €" }],
+      "duracion": "Nach Beurteilung",
+      "precios": [{ "concepto": "Ab (pro Sitzung und Zone)", "precio": "150 €" }],
       "packDestacado": 0
     },
     {
@@ -1684,26 +1684,25 @@
       "descripcion": "Akupunktur-Sitzungen für alle, die mit Kopfschmerzen und Verspannungen leben. Sie kann helfen, Häufigkeit und Intensität von Migräneanfällen zu verringern und die Muskulatur zu entspannen.",
       "paraQuien": "Für alle, die merken, dass Kopfschmerzen und Verspannungen ihren Alltag bestimmen.",
       "comoFunciona": [
-        "Wir setzen sehr feine Nadeln an Punkten an Kopf, Nacken und weiteren Zonen, die für Ihren Fall ausgewählt werden.",
+        "Wir setzen sehr feine Nadeln an den Punkten, die für Ihren Fall ausgewählt werden.",
         "Die Stimulation kann helfen, die Muskulatur zu entspannen und Verspannungen zu lösen.",
         "Über mehrere Sitzungen beobachten wir, wie sich Häufigkeit und Intensität der Anfälle verändern."
       ],
       "beneficios": [
         "Kann helfen, Häufigkeit und Intensität von Migräne zu verringern",
-        "Trägt zur Muskelentspannung bei",
-        "Lindert Spannung in Kopf, Nacken und Schultern",
-        "Unterstützt Wohlbefinden und Lebensqualität"
+        "Kann zur Muskelentspannung beitragen",
+        "Kann Spannungen lindern, die mit Kopfschmerzen verbunden sind",
+        "Kann Wohlbefinden und Lebensqualität fördern"
       ],
       "incluye": [
-        "Kann Häufigkeit und Intensität verringern",
-        "Muskelentspannung",
-        "Linderung von Verspannungen"
+        "Kann helfen, Häufigkeit und Intensität zu verringern",
+        "Mögliche Muskelentspannung",
+        "Kann Verspannungen lindern"
       ],
       "idealPara": "Menschen mit häufiger Migräne oder Kopfschmerzen, die eine ergänzende Unterstützung suchen.",
-      "duracion": "Nach Beratung",
+      "duracion": "Nach Beurteilung",
       "precios": [{ "concepto": "Sitzung pro Zone", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]
 }
-

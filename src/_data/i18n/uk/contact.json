@@ -86,8 +86,16 @@
         "label": "Мікропігментація"
       },
       {
-        "value": "acupuntura",
-        "label": "Акупунктура"
+        "value": "lifting-facial-acupuntura",
+        "label": "Ліфтинг обличчя з акупунктурою"
+      },
+      {
+        "value": "acupuntura-dolores-recuperacion",
+        "label": "Акупунктура при болях і для відновлення"
+      },
+      {
+        "value": "acupuntura-migranas",
+        "label": "Акупунктура при мігренях і головному болю"
       },
       {
         "value": "otro",

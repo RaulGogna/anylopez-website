@@ -52,7 +52,9 @@
       { "value": "acido-hialuronico", "label": "حقن حمض الهيالورونيك" },
       { "value": "vitaminas-exosomas", "label": "فيتامينات + إكسوسومات" },
       { "value": "micropigmentacion", "label": "المكياج الدائم" },
-      { "value": "acupuntura", "label": "الوخز بالإبر" },
+      { "value": "lifting-facial-acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
+      { "value": "acupuntura-dolores-recuperacion", "label": "الوخز بالإبر للآلام والتعافي" },
+      { "value": "acupuntura-migranas", "label": "الوخز بالإبر للصداع النصفي" },
       { "value": "otro", "label": "أخرى / استشارة عامة" }
     ],
     "mensaje": "رسالة أو ملاحظات",

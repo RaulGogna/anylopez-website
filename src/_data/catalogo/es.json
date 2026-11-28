@@ -1316,20 +1316,20 @@
       "paraQuien": "Para quien busca rejuvenecer el rostro de forma natural, con un cutis más descansado y sin añadir volumen.",
       "comoFunciona": [
         "Se colocan agujas muy finas en puntos concretos del rostro, elegidos según lo que necesita tu piel.",
-        "La estimulación puede favorecer la microcirculación y la producción de colágeno en la zona tratada.",
-        "Se trabaja también la relajación de la musculatura facial, para un aspecto más descansado."
+        "La estimulación puede favorecer la circulación y la producción de colágeno en la zona tratada.",
+        "Puede ayudar además a relajar la musculatura facial y a dar un aspecto más descansado."
       ],
       "beneficios": [
-        "Contribuye a la firmeza y la elasticidad de la piel",
+        "Puede contribuir a la firmeza y la elasticidad de la piel",
         "Puede suavizar líneas de expresión y arrugas de forma natural",
-        "Favorece la circulación y la luminosidad del cutis",
-        "Relaja la musculatura facial y deja un aspecto descansado",
+        "Puede favorecer la circulación y la luminosidad del cutis",
+        "Puede ayudar a relajar la musculatura facial y a lograr un cutis descansado",
         "Enfoque personalizado, sin cirugía ni rellenos"
       ],
       "incluye": [
-        "Efecto lifting natural",
-        "Firmeza y luminosidad",
-        "Relaja la musculatura facial"
+        "Posible efecto lifting natural",
+        "Puede aportar firmeza y luminosidad",
+        "Puede ayudar a relajar la musculatura"
       ],
       "idealPara": "Personas que quieren cuidar la firmeza y la luminosidad de su piel con un enfoque natural.",
       "duracion": "Según valoración",
@@ -1341,7 +1341,7 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Acupuntura para Dolores y Recuperación",
-      "descripcion": "Sesiones de acupuntura por zona (espalda, zona lumbar, hombros, piernas y rodillas) para aliviar ciertas molestias, relajar la musculatura y favorecer tu recuperación.",
+      "descripcion": "Sesiones de acupuntura por zona (espalda, zona lumbar, hombros, piernas y rodillas) que pueden ayudar a aliviar ciertas molestias, relajar la musculatura y favorecer la recuperación.",
       "paraQuien": "Para quien arrastra molestias en espalda, zona lumbar, hombros, piernas o rodillas por sobrecarga, trabajo o actividad física.",
       "comoFunciona": [
         "Valoramos la zona que te molesta y colocamos agujas muy finas en los puntos elegidos para ella.",
@@ -1349,16 +1349,16 @@
         "Se trabaja zona a zona: puedes empezar por la que más te preocupa y añadir otras más adelante."
       ],
       "beneficios": [
-        "Alivio de ciertas molestias y dolores",
-        "Contribuye a la relajación muscular",
+        "Puede ayudar a aliviar ciertas molestias y dolores",
+        "Puede contribuir a la relajación muscular",
         "Puede disminuir la tensión acumulada",
-        "Favorece el bienestar y una mejor movilidad",
+        "Puede favorecer el bienestar y una mejor movilidad",
         "Se adapta a la zona que necesitas"
       ],
       "incluye": [
-        "Alivio de ciertas molestias",
-        "Relajación muscular",
-        "Menos tensión acumulada"
+        "Posible alivio de ciertas molestias",
+        "Posible relajación muscular",
+        "Posible reducción de la tensión"
       ],
       "idealPara": "Personas con molestias musculares o articulares que buscan un apoyo complementario de bienestar.",
       "duracion": "Según valoración",
@@ -1373,20 +1373,20 @@
       "descripcion": "Sesiones de acupuntura para quien convive con dolor de cabeza y tensión. Puede ayudar a reducir la frecuencia e intensidad de las migrañas y a relajar la musculatura.",
       "paraQuien": "Para quien nota que el dolor de cabeza y la tensión condicionan su día a día.",
       "comoFunciona": [
-        "Colocamos agujas muy finas en puntos de cabeza, cuello y otras zonas elegidos para tu caso.",
+        "Colocamos agujas muy finas en los puntos elegidos para tu caso.",
         "La estimulación puede ayudar a relajar la musculatura y a aliviar la tensión.",
         "Con las sesiones sucesivas vamos viendo cómo cambian la frecuencia y la intensidad de los episodios."
       ],
       "beneficios": [
         "Puede ayudar a reducir la frecuencia e intensidad de las migrañas",
-        "Contribuye a la relajación muscular",
-        "Alivia la tensión de cabeza, cuello y hombros",
-        "Favorece el bienestar y la calidad de vida"
+        "Puede contribuir a la relajación muscular",
+        "Puede aliviar la tensión asociada al dolor de cabeza",
+        "Puede favorecer el bienestar y la calidad de vida"
       ],
       "incluye": [
-        "Puede reducir frecuencia e intensidad",
-        "Relajación muscular",
-        "Alivio de la tensión"
+        "Puede ayudar a reducir frecuencia e intensidad",
+        "Posible relajación muscular",
+        "Puede aliviar la tensión"
       ],
       "idealPara": "Personas con migrañas o cefaleas frecuentes que buscan un apoyo complementario.",
       "duracion": "Según valoración",
@@ -1395,4 +1395,3 @@
     }
   ]
 }
-

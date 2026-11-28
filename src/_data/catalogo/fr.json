@@ -1348,23 +1348,23 @@
       "paraQuien": "Pour celles et ceux qui souhaitent rajeunir le visage naturellement, avec un teint plus reposé et sans ajout de volume.",
       "comoFunciona": [
         "Des aiguilles très fines sont placées sur des points précis du visage, choisis selon les besoins de votre peau.",
-        "La stimulation peut favoriser la microcirculation et la production de collagène dans la zone traitée.",
-        "On travaille aussi la détente des muscles du visage, pour une apparence plus reposée."
+        "La stimulation peut favoriser la circulation et la production de collagène dans la zone traitée.",
+        "Elle peut aussi aider à détendre les muscles du visage et à donner une apparence plus reposée."
       ],
       "beneficios": [
-        "Contribue à la fermeté et à l'élasticité de la peau",
+        "Peut contribuer à la fermeté et à l'élasticité de la peau",
         "Peut atténuer naturellement les ridules et les rides d'expression",
-        "Favorise la circulation et l'éclat du teint",
-        "Détend les muscles du visage pour un air reposé",
+        "Peut favoriser la circulation et l'éclat du teint",
+        "Peut aider à détendre les muscles du visage pour un teint reposé",
         "Approche personnalisée, sans chirurgie ni injections"
       ],
       "incluye": [
-        "Effet lifting naturel",
-        "Fermeté et éclat",
-        "Détend les muscles du visage"
+        "Effet lifting naturel possible",
+        "Peut apporter fermeté et éclat",
+        "Peut aider à détendre les muscles"
       ],
       "idealPara": "Personnes souhaitant prendre soin de la fermeté et de l'éclat de leur peau avec une approche naturelle.",
-      "duracion": "Selon l'évaluation",
+      "duracion": "Selon le bilan",
       "precios": [{ "concepto": "À partir de, par séance", "precio": "150 €" }],
       "packDestacado": 0
     },
@@ -1373,7 +1373,7 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Acupuncture pour Douleurs et Récupération",
-      "descripcion": "Séances d'acupuncture par zone (dos, lombaires, épaules, jambes et genoux) pour soulager certaines gênes, détendre les muscles et favoriser votre récupération.",
+      "descripcion": "Séances d'acupuncture par zone (dos, lombaires, épaules, jambes et genoux) qui peuvent aider à soulager certaines gênes, détendre les muscles et favoriser la récupération.",
       "paraQuien": "Pour celles et ceux qui ressentent des gênes au dos, aux lombaires, aux épaules, aux jambes ou aux genoux, par surcharge, travail ou activité physique.",
       "comoFunciona": [
         "Nous évaluons la zone qui vous gêne et plaçons des aiguilles très fines sur les points choisis pour elle.",
@@ -1381,19 +1381,19 @@
         "On travaille zone par zone : vous pouvez commencer par celle qui vous préoccupe le plus et en ajouter d'autres ensuite."
       ],
       "beneficios": [
-        "Soulagement de certaines gênes et douleurs",
-        "Contribue à la détente musculaire",
+        "Peut aider à soulager certaines gênes et douleurs",
+        "Peut contribuer à la détente musculaire",
         "Peut réduire les tensions accumulées",
-        "Favorise le bien-être et une meilleure mobilité",
+        "Peut favoriser le bien-être et une meilleure mobilité",
         "S'adapte à la zone dont vous avez besoin"
       ],
       "incluye": [
-        "Soulagement de certaines gênes",
-        "Détente musculaire",
-        "Moins de tensions accumulées"
+        "Soulagement possible de certaines gênes",
+        "Détente musculaire possible",
+        "Réduction possible des tensions"
       ],
       "idealPara": "Personnes ayant des gênes musculaires ou articulaires et cherchant un soutien complémentaire de bien-être.",
-      "duracion": "Selon l'évaluation",
+      "duracion": "Selon le bilan",
       "precios": [{ "concepto": "À partir de, par séance et par zone", "precio": "150 €" }],
       "packDestacado": 0
     },
@@ -1405,26 +1405,25 @@
       "descripcion": "Séances d'acupuncture pour celles et ceux qui vivent avec des maux de tête et des tensions. Elle peut aider à réduire la fréquence et l'intensité des migraines et à détendre les muscles.",
       "paraQuien": "Pour celles et ceux qui sentent que les maux de tête et les tensions pèsent sur leur quotidien.",
       "comoFunciona": [
-        "Nous plaçons des aiguilles très fines sur des points de la tête, de la nuque et d'autres zones choisis pour votre cas.",
+        "Nous plaçons des aiguilles très fines sur les points choisis pour votre cas.",
         "La stimulation peut aider à détendre les muscles et à soulager les tensions.",
         "Au fil des séances, nous observons comment évoluent la fréquence et l'intensité des épisodes."
       ],
       "beneficios": [
         "Peut aider à réduire la fréquence et l'intensité des migraines",
-        "Contribue à la détente musculaire",
-        "Soulage les tensions de la tête, de la nuque et des épaules",
-        "Favorise le bien-être et la qualité de vie"
+        "Peut contribuer à la détente musculaire",
+        "Peut soulager les tensions liées aux maux de tête",
+        "Peut favoriser le bien-être et la qualité de vie"
       ],
       "incluye": [
-        "Peut réduire fréquence et intensité",
-        "Détente musculaire",
-        "Soulagement des tensions"
+        "Peut aider à réduire fréquence et intensité",
+        "Détente musculaire possible",
+        "Peut soulager les tensions"
       ],
       "idealPara": "Personnes sujettes aux migraines ou aux céphalées fréquentes et cherchant un soutien complémentaire.",
-      "duracion": "Selon l'évaluation",
+      "duracion": "Selon le bilan",
       "precios": [{ "concepto": "Séance par zone", "precio": "150 €" }],
       "packDestacado": 0
     }
   ]
 }
-

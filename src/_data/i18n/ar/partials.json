@@ -41,7 +41,9 @@
       "تنعيم التجاعيد واستعادة الامتلاء — حقن Botox والفيلر",
       "تحسين بشرتي وإشراقتها — علاجات الوجه و Dermapen والتقشير",
       "علاجات الجسم والتنحيف",
-      "الوخز بالإبر — شدّ الوجه، الآلام، الصداع النصفي",
+      "شدّ الوجه بالوخز بالإبر",
+      "الوخز بالإبر للآلام والتعافي",
+      "الوخز بالإبر للصداع النصفي",
       "أخرى — إزالة الشعر، المكياج الدائم والرموش، التدليك"
     ],
     "other": "لست متأكدة — انصحوني"
@@ -61,7 +63,9 @@
       { "value": "Botox", "label": "حقن Botox والفيلر" },
       { "value": "Limpieza Facial", "label": "تنظيف البشرة" },
       { "value": "Dermapen", "label": "Dermapen" },
-      { "value": "Acupuntura", "label": "الوخز بالإبر" },
+      { "value": "Lifting Facial con Acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
+      { "value": "Acupuntura para Dolores y Recuperación", "label": "الوخز بالإبر للآلام والتعافي" },
+      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "الوخز بالإبر للصداع النصفي" },
       { "value": "Otro", "label": "علاج آخر" }
     ],
     "submit": "اطلبي موعداً",

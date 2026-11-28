@@ -41,7 +41,9 @@
       "Falten glätten und Volumen zurückgewinnen (Botox und Filler)",
       "Haut und Ausstrahlung verbessern (Gesichtsbehandlungen, Dermapen, Peelings)",
       "Körperbehandlungen und Umfangsreduktion",
-      "Akupunktur (Gesichts-Lifting, Schmerzen, Migräne)",
+      "Akupunktur-Lifting fürs Gesicht",
+      "Akupunktur bei Schmerzen und zur Regeneration",
+      "Akupunktur bei Migräne und Kopfschmerzen",
       "Sonstiges (Haarentfernung, dekorative Ästhetik, Massagen)"
     ],
     "other": "Ich bin unsicher — beraten Sie mich"
@@ -61,7 +63,9 @@
       { "value": "Botox", "label": "Botox & Filler" },
       { "value": "Limpieza Facial", "label": "Gesichtsreinigung" },
       { "value": "Dermapen", "label": "Dermapen" },
-      { "value": "Acupuntura", "label": "Akupunktur" },
+      { "value": "Lifting Facial con Acupuntura", "label": "Akupunktur-Lifting fürs Gesicht" },
+      { "value": "Acupuntura para Dolores y Recuperación", "label": "Akupunktur bei Schmerzen und zur Regeneration" },
+      { "value": "Acupuntura para Migrañas y Cefaleas", "label": "Akupunktur bei Migräne und Kopfschmerzen" },
       { "value": "Otro", "label": "Andere Behandlung" }
     ],
     "submit": "Termin anfragen",
