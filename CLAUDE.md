@@ -110,16 +110,18 @@ delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobr
 
 **Gate de formularios → WhatsApp: `npm run verify:forms`** (`eleventy && node scripts/check-form-wa.mjs`, Chromium real,
 no apto para CI sin él; `FORM_WA_FILTER=<regex>` filtra casos y sale en rojo si no casa ninguno). Los 3 formularios
-(`#contactForm`, `#leadForm`, `#dondeForm`) × 7 idiomas, con Formspree interceptado en 200 / 500 / abortado: debe haber POST
-y después navegación de la misma pestaña a `wa.me/<phoneE164>` con nombre, etiqueta del tratamiento, mensaje y, en no-ES,
-la línea en español (`data-es` en las `<option>`, emparejado por `value`/`data-key`, nunca por índice); validación inválida
-sin POST ni navegación; sin tratamiento/mensaje ni con la opción genérica (`data-generic`) sin frases huecas; exactamente un
-`form_submitted` y un `whatsapp_clicked`; `form_email_failed` y aviso al Worker (`site.bookingWorker`+`/booking/formulario-fallo`, `sendBeacon` o fetch `keepalive`; 500 o red, una vez, sin datos personales, también sin Umami y sin `sendBeacon`; nunca por tardar >5 s); bloque de éxito solo si Formspree respondió OK; sin `wa-lead.js` el envío cae a nativo.
-Solo en **es**: Formspree colgado (redirige a los 5 s), lento de 7,5 s (servidor HTTP local, `action` reescrito y `bypassCSP`:
-el POST no se aborta), 200 tardío con la pestaña viva, vuelta de visibilidad, doble envío, cuerpo >64 KB, nombre de espacios y
-reservas (`booking.js`, API de huecos simulada). La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` →
-`formWa`). No detecta el bfcache al volver atrás, que WhatsApp abra de verdad, ni Safari iOS, ni que Formspree acepte el envío
-(todo simulado).
+(`#contactForm`, `#leadForm`, `#dondeForm`) × 7 idiomas, con Formspree interceptado en 200 / 500 / abortado: POST y después
+navegación de la misma pestaña a `wa.me/<phoneE164>` con nombre, etiqueta del tratamiento, mensaje y, en no-ES, la línea en
+español (`data-es` en las `<option>`, emparejado por `value` del JSON, nunca por índice); sin frases huecas ni con la opción
+genérica (`data-generic`); exactamente un `form_submitted` y un `whatsapp_clicked`; `form_email_failed` y aviso al Worker
+(`site.bookingWorker` + `/booking/formulario-fallo`, `text/plain`, solo el nombre del formulario) con 500 o red, una vez, también sin
+Umami y sin `sendBeacon`; bloque de éxito solo si Formspree responde OK; nombre en blanco o validación inválida sin POST, sin
+navegación y sin `form_submitted`; sin `wa-lead.js` el envío cae a nativo. Solo en **es**: Formspree colgado (redirige a los
+5 s), lento de 7,5 s (servidor HTTP local, `action` reescrito y `bypassCSP`: el POST no se aborta), 200 y rechazo tardíos con la
+pestaña viva, vuelta de visibilidad, cambio de pestaña con el envío en curso, doble envío, cuerpo >64 KB, surrogate suelto y
+las reservas de `booking.js` (API de huecos simulada; `keepalive` medido con un espía de `fetch`, la opción y no el
+comportamiento). La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta el bfcache
+real, que WhatsApp abra de verdad, ni Safari iOS, ni que Formspree acepte el envío (todo simulado).
 
 **Hub `/services/` = carta filtrable (`css/services.css`, `js/services-filter.js`).** Los objetivos del
 filtro viven en `src/_data/catalogo/objetivos.json` (`id` + `slugs`; etiquetas en `i18n/<lang>/services.json`

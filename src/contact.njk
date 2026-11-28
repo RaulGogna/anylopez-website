@@ -185,14 +185,17 @@ eleventyComputed:
       const telefono = document.getElementById('telefono').value.trim();
       if (!nombre || !apellidos || !email || !telefono) {
         alert({{ tx.js.required | dump | safe }});
+        e.stopPropagation();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert({{ tx.js.invalidEmail | dump | safe }});
+        e.stopPropagation();
         return;
       }
       if (!form.querySelector('input[name="_consent"]').checked) {
         alert({{ tx.js.consent | dump | safe }});
+        e.stopPropagation();
         return;
       }
       if (window.waLead) window.waLead.send(form);

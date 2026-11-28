@@ -15,6 +15,11 @@
     return String(tpl || '').replace('{' + key + '}', function () { return value; });
   }
 
+  // encodeURIComponent lanza URIError con un surrogate suelto; sin esto el POST no saldría y el botón quedaría atascado.
+  function wellFormed(s) {
+    return String(s).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, function (m) { return m.length === 2 ? m : '\uFFFD'; });
+  }
+
   function val(form, name) {
     var el = form.elements[name];
     return el && typeof el.value === 'string' ? el.value.trim() : '';
@@ -120,16 +125,11 @@
       btn.disabled = true;
       if (form.dataset.waSending) btn.textContent = form.dataset.waSending;
     }
-    var url = 'https://wa.me/' + form.dataset.waPhone + '?text=' + encodeURIComponent(buildMessage(form));
+    var url = 'https://wa.me/' + form.dataset.waPhone + '?text=' + encodeURIComponent(wellFormed(buildMessage(form)));
     var name = form.dataset.formName || form.id || 'unknown';
 
-    // Una sola vez por envío; el POST lento (>5 s) no es un fallo, solo un error real de respuesta o de red.
-    var failedSent = false;
-    function emailFailed() {
-      if (failedSent) return;
-      failedSent = true;
-      reportEmailFailed(name, form.dataset.waFailUrl);
-    }
+    // El POST lento (>5 s) no es un fallo; solo un error real de respuesta o de red, y el fetch resuelve una sola vez.
+    function emailFailed() { reportEmailFailed(name, form.dataset.waFailUrl); }
 
     function go() {
       if (st.id !== id || st.done) return; // un envío viejo no redirige dos veces
@@ -155,5 +155,5 @@
     }).then(function () { clearTimeout(timer); go(); });
   }
 
-  window.waLead = { send: send, busy: busy, reportEmailFailed: reportEmailFailed };
+  window.waLead = { send: send, busy: busy, validate: validate, reportEmailFailed: reportEmailFailed };
 })();

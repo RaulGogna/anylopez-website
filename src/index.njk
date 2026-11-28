@@ -472,7 +472,7 @@ eleventyComputed:
               <select id="d-serv" name="tratamiento">
                 <option value="" disabled selected>{{ tx.donde.form.servPh }}</option>
                 {%- for o in tx.donde.form.options %}
-                <option value="{{ o.label }}" data-key="{{ o.value }}"{% if o.value == 'otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.home.donde.form.options %}{% if e.value == o.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ o.label }}</option>
+                <option value="{{ o.label }}"{% if o.value == 'otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.home.donde.form.options %}{% if e.value == o.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ o.label }}</option>
                 {%- endfor %}
               </select>
             </div>
@@ -555,7 +555,8 @@ eleventyComputed:
     if (f) f.addEventListener('submit', function (e) {
       if (!window.waLead) return; // sin wa-lead.js: envío nativo a Formspree
       e.preventDefault();
-      if (window.waLead.busy(f)) { e.stopPropagation(); return; } // doble envío: tracking.js no lo cuenta
+      // Doble envío o datos en blanco: no es un envío, y tracking.js (que escucha después) no debe contarlo como form_submitted.
+      if (window.waLead.busy(f) || !window.waLead.validate(f)) { e.stopPropagation(); return; }
       window.waLead.send(f);
     });
   });
