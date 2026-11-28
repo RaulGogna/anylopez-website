@@ -260,9 +260,10 @@
         console.warn("[booking] formspree failed", err);
       }
 
-      window.open(waUrl, "_blank", "noopener");
       els.form.hidden = true;
       els.success.hidden = false;
+      // Misma pestana: window.open tras un await lo bloquea Safari iOS (ya no es un gesto del usuario).
+      window.location.href = waUrl;
     });
   }
 
