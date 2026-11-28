@@ -249,16 +249,15 @@
       }
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-      // Lead a Formspree (no bloquear si falla)
-      try {
-        await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-          method: "POST",
-          headers: { "content-type": "application/json", accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        console.warn("[booking] formspree failed", err);
-      }
+      // Lead a Formspree. keepalive: el envio sobrevive a la navegacion a WhatsApp, asi que la
+      // redireccion espera como mucho 5 s y un Formspree lento no cuelga la reserva ni pierde el correo.
+      const envio = fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch((err) => console.warn("[booking] formspree failed", err));
+      await Promise.race([envio, new Promise((resolve) => setTimeout(resolve, 5000))]);
 
       els.form.hidden = true;
       els.success.hidden = false;
