@@ -60,5 +60,9 @@
     "estetica-decorativa": "المكياج الدائم والرموش",
     "depilacion": "إزالة الشعر IPL",
     "contact": "اتصلي بنا"
+  },
+  "formWa": {
+    "hello": "مرحباً، أنا {name}.",
+    "treatment": "أودّ الاستفسار عن: {treatment}."
   }
 }

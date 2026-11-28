@@ -62,8 +62,8 @@
     "consent_html": "<span>I have read and accept the <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">privacy policy</a></span>",
     "submit": "Send Message",
     "note": "We reply within 24 hours.",
-    "successH3": "Message sent!",
-    "successP_html": "Thank you! We'll be in touch shortly."
+    "successH3": "Details received!",
+    "successP_html": "To complete your request, press Send in WhatsApp."
   },
   "ctaBottom": {
     "label": "Book on WhatsApp",
@@ -76,8 +76,6 @@
 
     "consent": "Please accept the privacy policy to send the form.",
     "invalidEmail": "Please enter a valid email address.",
-    "sending": "Sending...",
-    "serverError": "Server error",
-    "sendError": "There was an error sending your message. Please try again or call us on 656 306 167."
+    "sending": "Sending..."
   }
 }

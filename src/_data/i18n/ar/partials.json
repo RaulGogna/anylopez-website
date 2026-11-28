@@ -49,7 +49,7 @@
     "other": "لست متأكدة — انصحوني"
   },
   "leadStrip": {
-    "label_html": "خارج ساعات عمل <span dir=\"ltr\">WhatsApp</span>؟<br>اتركي بياناتك وسنتصل بك في أقل من 24 ساعة.",
+    "label_html": "هل لديكِ أسئلة؟<br>اتركي بياناتك ونتابع عبر <span dir=\"ltr\">WhatsApp</span>.",
     "subject": "استفسار من شريط التواصل في الصفحة الرئيسية AR",
     "namePh": "اسمك",
     "nameAria": "الاسم",
@@ -69,7 +69,7 @@
       { "value": "Otro", "label": "علاج آخر" }
     ],
     "submit": "اطلبي موعداً",
-    "msg_html": "✓ تم الاستلام — سنتواصل معك قريباً."
+    "msg_html": "✓ تم استلام بياناتك. لإكمال طلبك، اضغطي على «إرسال» في <span dir=\"ltr\">WhatsApp</span>."
   },
   "dolorSolucion": {
     "dolor": {

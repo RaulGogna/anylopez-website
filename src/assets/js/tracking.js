@@ -14,6 +14,8 @@
     }
   }
 
+  window.anylopezTrack = track;
+
   window.addEventListener('anylopez-chat', function (e) {
     var type = e.detail && e.detail.type;
     if (type === 'opened') track('chat_opened');

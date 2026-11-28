@@ -330,20 +330,20 @@
       "servLabel": "Gewünschte Behandlung",
       "servPh": "Behandlung auswählen",
       "options": [
-        "INDIBA Radiofrequenz",
-        "Ultherapy Lifting",
-        "Botox & Filler",
-        "Gesichtsreinigung",
-        "Dermapen",
-        "Akupunktur-Lifting fürs Gesicht",
-        "Akupunktur bei Schmerzen und zur Regeneration",
-        "Akupunktur bei Migräne und Kopfschmerzen",
-        "Sonstiges / Allgemeine Anfrage"
+        { "value": "indiba", "label": "INDIBA Radiofrequenz" },
+        { "value": "ultherapy", "label": "Ultherapy Lifting" },
+        { "value": "botox", "label": "Botox & Filler" },
+        { "value": "limpieza-facial", "label": "Gesichtsreinigung" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "Akupunktur-Lifting fürs Gesicht" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "Akupunktur bei Schmerzen und zur Regeneration" },
+        { "value": "acupuntura-migranas", "label": "Akupunktur bei Migräne und Kopfschmerzen" },
+        { "value": "otro", "label": "Sonstiges / Allgemeine Anfrage" }
       ],
       "msgLabel": "Nachricht",
       "msgPh": "Erzählen Sie uns, wie wir Ihnen helfen können...",
       "submit": "Nachricht senden",
-      "successMsg_html": "Nachricht erhalten! Wir melden uns bald."
+      "successMsg_html": "Daten erhalten. Um Ihre Anfrage abzuschließen, tippen Sie in WhatsApp auf Senden."
     }
   },
   "cta": {
@@ -357,9 +357,6 @@
     "wa2Cta": "Schreiben Sie uns per WhatsApp"
   },
   "js": {
-    "leadComment": "── Lead form AJAX (Redirect zu Formspree vermeiden) ──",
-    "sending": "Wird gesendet...",
-    "send": "Nachricht senden",
-    "err": "Fehler beim Senden. Rufen Sie uns an: 656 306 167."
+    "sending": "Wird gesendet..."
   }
 }

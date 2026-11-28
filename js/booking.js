@@ -29,6 +29,19 @@
     success:   root.querySelector('[data-bind="success"]'),
   };
 
+  // Cada envio nuevo y cada hueco abierto invalidan las respuestas del envio anterior (un OK tardio de A no debe tocar el formulario de B).
+  let envioId = 0;
+  const submitBtn = els.form.querySelector('button[type="submit"]');
+  let enviando = false;
+  let yaRedirigido = false;
+  // Si wa.me abre la app y esta pestana sigue viva (o vuelve del bfcache), o se abre otro hueco tras redirigir, el
+  // formulario debe poder usarse otra vez. Solo si ya se redirigio: con el envio en curso no debe permitir un segundo POST.
+  function rehabilitar() {
+    if (!enviando || !yaRedirigido) return;
+    yaRedirigido = false;
+    enviando = false;
+    if (submitBtn) submitBtn.disabled = false;
+  }
   let state = {
     cursor: startOfMonth(new Date()),
     selectedDay: null,
@@ -187,6 +200,10 @@
   }
 
   function openModal(slot) {
+    // Con un envio en curso (sin redirigir) otro hueco se ignora: su respuesta sacaria a WhatsApp desde un formulario lleno.
+    if (enviando && !yaRedirigido) return;
+    envioId++;
+    rehabilitar();
     els.formSlot.value = slot.start;
     const t = new Date(slot.start);
     els.modalTtl.textContent = capFirst(t.toLocaleString(LOCALE, {
@@ -202,8 +219,16 @@
     root.querySelector('[data-action="cancel"]').addEventListener("click", () => {
       els.modal.close ? els.modal.close() : els.modal.removeAttribute("open");
     });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") rehabilitar(); });
+    window.addEventListener("pageshow", (e) => { if (e.persisted) rehabilitar(); });
     els.form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (enviando) return;
+      enviando = true;
+      yaRedirigido = false;
+      const miId = ++envioId;
+      let redirigidoEste = false;
+      if (submitBtn) submitBtn.disabled = true;
       const fd = new FormData(els.form);
       const payload = {
         slot: fd.get("slot"),
@@ -247,22 +272,44 @@
         });
         msg += `\n\n— Cita: ${fechaEs} a las ${horaEs} · ${treatmentEs}`;
       }
+      // Sin wellFormed como en wa-lead.js: aqui el texto sale de FormData, que ya sustituye los surrogates sueltos por U+FFFD.
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-      // Lead a Formspree (no bloquear si falla)
-      try {
-        await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-          method: "POST",
-          headers: { "content-type": "application/json", accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
+      // Lead a Formspree. keepalive: el envio sobrevive a la navegacion a WhatsApp, asi que la
+      // redireccion espera como mucho 5 s y un Formspree lento no cuelga la reserva ni pierde el correo.
+      // Analitica y aviso al Worker: solo error real de respuesta o de red (no el retraso de >5 s); tras redirigir (aunque
+      // se haya vuelto) un rechazo puede ser la propia descarga de la pagina y no se cuenta.
+      const avisarFallo = () => {
+        const url = root.getAttribute("data-fail");
+        if (window.waLead) window.waLead.reportEmailFailed("booking", url);
+        else {
+          if (typeof window.anylopezTrack === "function") window.anylopezTrack("form_email_failed", { location: "form-booking" });
+          if (url && navigator.sendBeacon) navigator.sendBeacon(url, JSON.stringify({ formulario: "booking" }));
+        }
+      };
+      // El bloque de exito solo si Formspree responde OK (aunque llegue tarde) y no hay un envio o hueco nuevo; si no, se
+      // redirige igual sin el.
+      const mostrarExito = () => {
+        if (miId !== envioId) return;
+        els.form.hidden = true;
+        els.success.hidden = false;
+        els.success.focus();
+      };
+      const envio = fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).then((r) => { if (r.ok) mostrarExito(); else avisarFallo(); }).catch((err) => {
         console.warn("[booking] formspree failed", err);
-      }
+        if (!redirigidoEste) avisarFallo();
+      });
+      await Promise.race([envio, new Promise((resolve) => setTimeout(resolve, 5000))]);
 
-      window.open(waUrl, "_blank", "noopener");
-      els.form.hidden = true;
-      els.success.hidden = false;
+      // Misma pestana: window.open tras un await lo bloquea Safari iOS (ya no es un gesto del usuario).
+      yaRedirigido = true;
+      redirigidoEste = true;
+      window.location.href = waUrl;
     });
   }
 

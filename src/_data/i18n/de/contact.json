@@ -62,8 +62,8 @@
     "consent_html": "<span>Ich habe die <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">Datenschutzerklärung</a> gelesen und akzeptiere sie</span>",
     "submit": "Anfrage senden",
     "note": "Wir antworten in weniger als 24 Stunden.",
-    "successH3": "Nachricht gesendet!",
-    "successP_html": "Wir melden uns innerhalb von 24 Stunden bei Ihnen."
+    "successH3": "Daten erhalten!",
+    "successP_html": "Um Ihre Anfrage abzuschließen, tippen Sie in WhatsApp auf Senden."
   },
   "ctaBottom": {
     "label": "Direkter Anruf",
@@ -76,8 +76,6 @@
 
     "consent": "Bitte akzeptieren Sie die Datenschutzerklärung, um das Formular zu senden.",
     "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "sending": "Wird gesendet...",
-    "serverError": "Serverfehler",
-    "sendError": "Beim Senden des Formulars ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder rufen Sie uns an: 656 306 167."
+    "sending": "Wird gesendet..."
   }
 }

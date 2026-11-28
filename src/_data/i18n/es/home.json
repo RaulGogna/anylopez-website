@@ -283,20 +283,20 @@
       "servLabel": "Tratamiento de interés",
       "servPh": "Selecciona un tratamiento",
       "options": [
-        "Radiofrecuencia INDIBA",
-        "Ultherapy Lifting",
-        "Botox & Rellenos",
-        "Limpieza Facial",
-        "Dermapen",
-        "Lifting Facial con Acupuntura",
-        "Acupuntura para Dolores y Recuperación",
-        "Acupuntura para Migrañas y Cefaleas",
-        "Otro / Consulta general"
+        { "value": "indiba", "label": "Radiofrecuencia INDIBA" },
+        { "value": "ultherapy", "label": "Ultherapy Lifting" },
+        { "value": "botox", "label": "Botox & Rellenos" },
+        { "value": "limpieza-facial", "label": "Limpieza Facial" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "Lifting Facial con Acupuntura" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "Acupuntura para Dolores y Recuperación" },
+        { "value": "acupuntura-migranas", "label": "Acupuntura para Migrañas y Cefaleas" },
+        { "value": "otro", "label": "Otro / Consulta general" }
       ],
       "msgLabel": "Mensaje",
       "msgPh": "Cuéntanos en qué podemos ayudarte...",
       "submit": "Enviar mensaje",
-      "successMsg_html": "¡Mensaje recibido! Te contactamos pronto."
+      "successMsg_html": "Datos recibidos. Para completar tu solicitud, pulsa Enviar en WhatsApp."
     }
   },
   "cta": {
@@ -310,9 +310,6 @@
     "wa2Cta": "Escríbenos por WhatsApp"
   },
   "js": {
-    "leadComment": "── Lead form AJAX (evitar redirect a Formspree) ──",
-    "sending": "Enviando...",
-    "send": "Enviar mensaje",
-    "err": "Error al enviar. Llámanos al 656 306 167."
+    "sending": "Enviando..."
   }
 }

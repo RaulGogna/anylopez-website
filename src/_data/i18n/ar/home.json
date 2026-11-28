@@ -330,20 +330,20 @@
       "servLabel": "العلاج الذي يهمك",
       "servPh": "اختاري علاجاً",
       "options": [
-        "الترددات الراديوية INDIBA",
-        "شد Ultherapy",
-        "حقن Botox والفيلر",
-        "تنظيف البشرة",
-        "Dermapen",
-        "شدّ الوجه بالوخز بالإبر",
-        "الوخز بالإبر للآلام والتعافي",
-        "الوخز بالإبر للصداع والصداع النصفي",
-        "أخرى / استفسار عام"
+        { "value": "indiba", "label": "الترددات الراديوية INDIBA" },
+        { "value": "ultherapy", "label": "شد Ultherapy" },
+        { "value": "botox", "label": "حقن Botox والفيلر" },
+        { "value": "limpieza-facial", "label": "تنظيف البشرة" },
+        { "value": "dermapen", "label": "Dermapen" },
+        { "value": "lifting-facial-acupuntura", "label": "شدّ الوجه بالوخز بالإبر" },
+        { "value": "acupuntura-dolores-recuperacion", "label": "الوخز بالإبر للآلام والتعافي" },
+        { "value": "acupuntura-migranas", "label": "الوخز بالإبر للصداع والصداع النصفي" },
+        { "value": "otro", "label": "أخرى / استفسار عام" }
       ],
       "msgLabel": "الرسالة",
       "msgPh": "أخبرينا كيف يمكننا مساعدتك...",
       "submit": "إرسال الرسالة",
-      "successMsg_html": "تم استلام رسالتك! سنتواصل معك قريباً."
+      "successMsg_html": "تم استلام بياناتك. لإكمال طلبك، اضغطي على «إرسال» في <span dir=\"ltr\">WhatsApp</span>."
     }
   },
   "cta": {
@@ -357,9 +357,6 @@
     "wa2Cta": "راسلينا عبر WhatsApp"
   },
   "js": {
-    "leadComment": "── نموذج العميل المحتمل عبر AJAX (لتفادي إعادة التوجيه إلى Formspree) ──",
-    "sending": "جارٍ الإرسال...",
-    "send": "إرسال الرسالة",
-    "err": "حدث خطأ أثناء الإرسال. اتصلي بنا على 656 306 167."
+    "sending": "جارٍ الإرسال..."
   }
 }

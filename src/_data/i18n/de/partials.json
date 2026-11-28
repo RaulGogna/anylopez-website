@@ -49,7 +49,7 @@
     "other": "Ich bin unsicher — beraten Sie mich"
   },
   "leadStrip": {
-    "label_html": "Außerhalb der WhatsApp-Zeiten?<br>Hinterlassen Sie Ihre Daten — wir rufen Sie innerhalb von 24 Std. zurück.",
+    "label_html": "Haben Sie Fragen?<br>Hinterlassen Sie Ihre Daten — wir machen auf WhatsApp weiter.",
     "subject": "Anfrage über Lead-Strip Homepage",
     "namePh": "Ihr Name",
     "nameAria": "Name",
@@ -69,7 +69,7 @@
       { "value": "Otro", "label": "Andere Behandlung" }
     ],
     "submit": "Termin anfragen",
-    "msg_html": "✓ Erhalten — wir melden uns bald."
+    "msg_html": "✓ Daten erhalten. Um Ihre Anfrage abzuschließen, tippen Sie in WhatsApp auf Senden."
   },
   "dolorSolucion": {
     "dolor": {

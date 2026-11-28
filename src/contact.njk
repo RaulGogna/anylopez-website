@@ -97,7 +97,8 @@ eleventyComputed:
             <h2 class="section-title" style="font-size:28px;">{{ tx.form.h2 }}</h2>
             <p style="color:var(--text-mid); margin-bottom:32px; font-size:15px;">{{ tx.form.p_html | safe }}</p>
 
-            <form id="contactForm" action="https://formspree.io/f/xrerbgdw" method="POST" novalidate data-form-name="contact">
+            <form id="contactForm" action="https://formspree.io/f/xrerbgdw" method="POST" novalidate data-form-name="contact"
+                  data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="formSuccess" data-wa-fail-url="{{ site.bookingWorker }}/booking/formulario-fallo">
               <div class="form-row">
                 <div class="form-group">
                   <label for="nombre">{{ tx.form.nombre }}</label>
@@ -123,14 +124,14 @@ eleventyComputed:
                 <label for="tratamiento">{{ tx.form.tratamiento }}</label>
                 <select id="tratamiento" name="tratamiento">
                   {%- for opt in tx.form.options %}
-                  <option value="{{ opt.value }}">{{ opt.label }}</option>
+                  <option value="{{ opt.value }}"{% if opt.value == 'otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.contact.form.options %}{% if e.value == opt.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ opt.label }}</option>
                   {%- endfor %}
                 </select>
               </div>
 
               <div class="form-group">
                 <label for="mensaje">{{ tx.form.mensaje }}</label>
-                <textarea id="mensaje" name="mensaje" placeholder="{{ tx.form.mensajePh }}"></textarea>
+                <textarea id="mensaje" name="mensaje" maxlength="2000" placeholder="{{ tx.form.mensajePh }}"></textarea>
               </div>
 
               <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
@@ -151,7 +152,7 @@ eleventyComputed:
               </p>
             </form>
 
-            <div id="formSuccess" style="display:none; text-align:center; padding:32px 0;">
+            <div id="formSuccess" role="status" tabindex="-1" style="display:none; text-align:center; padding:32px 0;">
               <div style="font-size:48px; margin-bottom:16px;">✅</div>
               <h3 style="color:var(--primary); margin-bottom:8px;">{{ tx.form.successH3 }}</h3>
               <p style="color:var(--text-mid);">{{ tx.form.successP_html | safe }}</p>
@@ -176,6 +177,7 @@ eleventyComputed:
   <script>
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      if (window.waLead && window.waLead.busy(this)) { e.stopPropagation(); return; }
       const form = this;
       const nombre = document.getElementById('nombre').value.trim();
       const apellidos = document.getElementById('apellidos').value.trim();
@@ -183,35 +185,20 @@ eleventyComputed:
       const telefono = document.getElementById('telefono').value.trim();
       if (!nombre || !apellidos || !email || !telefono) {
         alert({{ tx.js.required | dump | safe }});
+        e.stopPropagation();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         alert({{ tx.js.invalidEmail | dump | safe }});
+        e.stopPropagation();
         return;
       }
       if (!form.querySelector('input[name="_consent"]').checked) {
         alert({{ tx.js.consent | dump | safe }});
+        e.stopPropagation();
         return;
       }
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = {{ tx.js.sending | dump | safe }};
-
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      }).then(function(response) {
-        if (response.ok) {
-          form.style.display = 'none';
-          document.getElementById('formSuccess').style.display = 'block';
-        } else {
-          throw new Error({{ tx.js.serverError | dump | safe }});
-        }
-      }).catch(function() {
-        alert({{ tx.js.sendError | dump | safe }});
-        btn.disabled = false;
-        btn.textContent = {{ tx.form.submit | dump | safe }};
-      });
+      if (window.waLead) window.waLead.send(form);
+      else form.submit();
     });
   </script>

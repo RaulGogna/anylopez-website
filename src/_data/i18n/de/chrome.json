@@ -60,5 +60,9 @@
     "estetica-decorativa": "Dekorative Ästhetik",
     "depilacion": "IPL-Haarentfernung",
     "contact": "Kontakt"
+  },
+  "formWa": {
+    "hello": "Hallo, ich bin {name}.",
+    "treatment": "Ich interessiere mich für: {treatment}."
   }
 }

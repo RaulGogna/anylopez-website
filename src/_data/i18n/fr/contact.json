@@ -62,8 +62,8 @@
     "consent_html": "<span>J'ai lu et j'accepte la <a href=\"{privacyUrl}\" target=\"_blank\" rel=\"noopener noreferrer\">politique de confidentialité</a></span>",
     "submit": "Envoyer la Demande",
     "note": "Nous répondons en moins de 24 h.",
-    "successH3": "Message envoyé !",
-    "successP_html": "Nous vous contacterons dans un délai de 24 heures."
+    "successH3": "Coordonnées reçues !",
+    "successP_html": "Pour finaliser votre demande, appuyez sur Envoyer dans WhatsApp."
   },
   "ctaBottom": {
     "label": "Appel direct",
@@ -76,8 +76,6 @@
 
     "consent": "Veuillez accepter la politique de confidentialité pour envoyer le formulaire.",
     "invalidEmail": "Veuillez saisir un email valide.",
-    "sending": "Envoi en cours...",
-    "serverError": "Erreur du serveur",
-    "sendError": "Une erreur est survenue lors de l'envoi du formulaire. Veuillez réessayer ou nous appeler au 656 306 167."
+    "sending": "Envoi en cours..."
   }
 }

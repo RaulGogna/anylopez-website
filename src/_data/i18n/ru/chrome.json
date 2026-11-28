@@ -60,5 +60,9 @@
     "estetica-decorativa": "Декоративная эстетика",
     "depilacion": "Эпиляция IPL",
     "contact": "Контакты"
+  },
+  "formWa": {
+    "hello": "Здравствуйте, меня зовут {name}.",
+    "treatment": "Меня интересует: {treatment}."
   }
 }

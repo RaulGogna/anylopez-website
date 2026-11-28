@@ -49,7 +49,7 @@
     "other": "No estoy segura — recomiéndame"
   },
   "leadStrip": {
-    "label_html": "¿Fuera de horario de WhatsApp?<br>Déjanos tus datos y te llamamos en menos de 24h.",
+    "label_html": "¿Tienes dudas?<br>Déjanos tus datos y seguimos por WhatsApp.",
     "subject": "Consulta desde lead strip homepage",
     "namePh": "Tu nombre",
     "nameAria": "Nombre",
@@ -69,7 +69,7 @@
       { "value": "Otro", "label": "Otro tratamiento" }
     ],
     "submit": "Solicitar cita",
-    "msg_html": "✓ Recibido — te contactamos pronto."
+    "msg_html": "✓ Datos recibidos. Para completar tu solicitud, pulsa Enviar en WhatsApp."
   },
   "dolorSolucion": {
     "dolor": {

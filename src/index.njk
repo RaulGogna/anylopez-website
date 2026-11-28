@@ -454,7 +454,8 @@ eleventyComputed:
           </ul>
         </div>
         <div id="dondeFormWrap">
-          <form id="dondeForm" class="donde-form" action="https://formspree.io/f/xrerbgdw" method="POST">
+          <form id="dondeForm" class="donde-form" action="https://formspree.io/f/xrerbgdw" method="POST"
+            data-wa-phone="{{ site.phoneE164 }}" data-wa-hello="{{ i18n[l.code].chrome.formWa.hello }}" data-wa-treatment="{{ i18n[l.code].chrome.formWa.treatment }}" data-wa-sending="{{ tx.js.sending }}" data-wa-success="dondeFormSuccess" data-wa-fail-url="{{ site.bookingWorker }}/booking/formulario-fallo">
             <input type="hidden" name="_subject" value="{{ tx.donde.form.subject }}" />
             <div class="donde-form-row">
               <div class="form-field">
@@ -471,13 +472,13 @@ eleventyComputed:
               <select id="d-serv" name="tratamiento">
                 <option value="" disabled selected>{{ tx.donde.form.servPh }}</option>
                 {%- for o in tx.donde.form.options %}
-                <option>{{ o }}</option>
+                <option value="{{ o.label }}"{% if o.value == 'otro' %} data-generic{% endif %} data-es="{%- for e in i18n.es.home.donde.form.options %}{% if e.value == o.value %}{{ e.label }}{% endif %}{%- endfor %}">{{ o.label }}</option>
                 {%- endfor %}
               </select>
             </div>
             <div class="form-field">
               <label for="d-msg">{{ tx.donde.form.msgLabel }}</label>
-              <textarea id="d-msg" name="mensaje" rows="3" placeholder="{{ tx.donde.form.msgPh }}"></textarea>
+              <textarea id="d-msg" name="mensaje" rows="3" maxlength="2000" placeholder="{{ tx.donde.form.msgPh }}"></textarea>
             </div>
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
             <div class="form-consent">
@@ -491,7 +492,7 @@ eleventyComputed:
               {{ tx.donde.form.submit }}
             </button>
           </form>
-          <div id="dondeFormSuccess" class="donde-form-success">
+          <div id="dondeFormSuccess" class="donde-form-success" role="status" tabindex="-1">
             <div style="font-size:36px;">✅</div>
             <p>{{ tx.donde.form.successMsg_html | safe }}</p>
           </div>
@@ -548,65 +549,16 @@ eleventyComputed:
     ph.addEventListener('click', loadMap);
   })();
 
-  /* ── Donde form AJAX ── */
-  const dondeForm = document.getElementById('dondeForm');
-  if (dondeForm) {
-    dondeForm.addEventListener('submit', function(e) {
+  /* ── Donde y lead strip: Formspree y luego WhatsApp (wa-lead.js) ── */
+  ['dondeForm', 'leadForm'].forEach(function (id) {
+    var f = document.getElementById(id);
+    if (f) f.addEventListener('submit', function (e) {
+      if (!window.waLead) return; // sin wa-lead.js: envío nativo a Formspree
       e.preventDefault();
-      const btn = dondeForm.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      btn.textContent = {{ tx.js.sending | dump | safe }};
-      fetch(dondeForm.action, {
-        method: 'POST',
-        body: new FormData(dondeForm),
-        headers: { 'Accept': 'application/json' }
-      }).then(r => {
-        if (r.ok) {
-          dondeForm.style.display = 'none';
-          document.getElementById('dondeFormSuccess').style.display = 'block';
-        } else {
-          btn.disabled = false;
-          btn.textContent = {{ tx.js.send | dump | safe }};
-          alert({{ tx.js.err | dump | safe }});
-        }
-      }).catch(() => {
-        btn.disabled = false;
-        btn.textContent = {{ tx.js.send | dump | safe }};
-        alert({{ tx.js.err | dump | safe }});
-      });
+      // Doble envío o datos en blanco: no es un envío, y tracking.js (que escucha después) no debe contarlo como form_submitted.
+      if (window.waLead.busy(f) || !window.waLead.validate(f)) { e.stopPropagation(); return; }
+      window.waLead.send(f);
     });
-  }
-
-  /* {{ tx.js.leadComment }} */
-  const leadForm = document.getElementById('leadForm');
-  const leadMsg  = document.getElementById('leadFormMsg');
-  if (leadForm) {
-    leadForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = leadForm.querySelector('button[type="submit"]');
-      const originalLabel = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = {{ tx.js.sending | dump | safe }};
-      fetch(leadForm.action, {
-        method: 'POST',
-        body: new FormData(leadForm),
-        headers: { 'Accept': 'application/json' }
-      }).then(r => {
-        if (r.ok) {
-          leadForm.style.display = 'none';
-          leadMsg.style.display = 'block';
-        } else {
-          btn.disabled = false;
-          btn.textContent = originalLabel;
-          alert({{ tx.js.err | dump | safe }});
-        }
-      }).catch(() => {
-        btn.disabled = false;
-        btn.textContent = originalLabel;
-        alert({{ tx.js.err | dump | safe }});
-      });
-    });
-  }
-
+  });
 
 </script>
