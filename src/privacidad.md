@@ -22,7 +22,7 @@ El responsable no está obligado a designar Delegado de Protección de Datos con
 
 ## 2. Datos que tratamos y cómo los obtenemos
 
-Tratamos los datos que usted nos facilita voluntariamente a través de los formularios de esta web: nombre, apellidos, teléfono, correo electrónico, tratamiento de interés y contenido del mensaje, según el formulario.
+Tratamos los datos que usted nos facilita voluntariamente a través de los formularios de esta web: nombre, apellidos, teléfono, correo electrónico, tratamiento de interés y contenido del mensaje y, en las reservas, fecha y hora de la cita, según el formulario.
 
 Los formularios no piden datos de salud. Si el tratamiento que elige o su mensaje los revelan, los facilita usted de forma voluntaria y explícita al amparo del art. 9.2.a RGPD.
 
@@ -46,9 +46,9 @@ Sus datos podrán ser comunicados a los siguientes proveedores de servicios que 
 
 - **Umami Software, Inc.** (UE) — proveedor de analítica web sin cookies. Recoge métricas anónimas y agregadas de visitas (página vista, referrer, tipo de dispositivo, país) sin almacenar identificadores personales, sin cookies y sin dirección IP. Este tratamiento se realiza en interés legítimo del responsable (art. 6.1.f RGPD) para mejorar la calidad del sitio y no requiere consentimiento del usuario. Servidores ubicados en la UE.
 
-**WhatsApp Ireland Limited** (grupo Meta): al enviar un formulario, se abre WhatsApp con un mensaje ya escrito con su nombre, el tratamiento de interés y su mensaje. El enlace transmite ese texto a WhatsApp al abrirse; la clínica solo lo recibe si usted pulsa Enviar. WhatsApp trata esos datos como responsable independiente, según su propia política de privacidad.
+**WhatsApp Ireland Limited** (grupo Meta): al enviar un formulario, se abre WhatsApp con un mensaje ya escrito con su nombre, el tratamiento de interés, su mensaje y, en las reservas, la fecha y hora elegidas. El enlace transmite ese texto a WhatsApp al abrirse; la clínica solo lo recibe si usted pulsa Enviar. WhatsApp trata esos datos como responsable independiente, según su propia política de privacidad.
 
-No cedemos ni vendemos sus datos a terceros.
+No vendemos sus datos ni los cedemos a terceros, salvo lo indicado sobre WhatsApp.
 
 ## 5. Plazos de conservación
 

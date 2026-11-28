@@ -24,7 +24,7 @@ Le responsable n'est pas tenu de désigner un Délégué à la Protection des Do
 
 ## 2. Données que nous traitons et comment nous les obtenons
 
-Nous traitons les données que vous nous fournissez volontairement via les formulaires de ce site : nom, prénom, numéro de téléphone, adresse électronique, soin d'intérêt et contenu du message, selon le formulaire.
+Nous traitons les données que vous nous fournissez volontairement via les formulaires de ce site : nom, prénom, numéro de téléphone, adresse électronique, soin d'intérêt, contenu du message et, pour les réservations, date et heure du rendez-vous, selon le formulaire.
 
 Les formulaires ne demandent pas de données de santé. Si le soin que vous choisissez ou votre message en révèlent, vous les fournissez de manière volontaire et explicite au titre de l'art. 9.2.a du RGPD.
 
@@ -48,9 +48,9 @@ Vos données pourront être communiquées aux prestataires de services suivants,
 
 - **Umami Software, Inc.** (UE) — fournisseur d'analyse d'audience sans cookies. Il recueille des statistiques de visites anonymes et agrégées (page vue, référent, type d'appareil, pays) sans stocker d'identifiants personnels, sans cookies et sans adresse IP. Ce traitement est fondé sur l'intérêt légitime du responsable (art. 6.1.f RGPD) afin d'améliorer la qualité du site et ne requiert pas le consentement de l'utilisateur. Serveurs situés dans l'UE.
 
-**WhatsApp Ireland Limited** (groupe Meta) : lorsque vous envoyez un formulaire, WhatsApp s'ouvre avec un message déjà rédigé contenant votre nom, le soin qui vous intéresse et votre message. Le lien transmet ce texte à WhatsApp à son ouverture ; la clinique ne le reçoit que si vous appuyez sur Envoyer. WhatsApp traite ces données en tant que responsable de traitement indépendant, conformément à sa propre politique de confidentialité.
+**WhatsApp Ireland Limited** (groupe Meta) : lorsque vous envoyez un formulaire, WhatsApp s'ouvre avec un message déjà rédigé contenant votre nom, le soin qui vous intéresse, votre message et, pour les réservations, la date et l'heure choisies. Le lien transmet ce texte à WhatsApp à son ouverture ; la clinique ne le reçoit que si vous appuyez sur Envoyer. WhatsApp traite ces données en tant que responsable de traitement indépendant, conformément à sa propre politique de confidentialité.
 
-Nous ne cédons ni ne vendons vos données à des tiers.
+Nous ne vendons pas vos données et ne les cédons pas à des tiers, sauf ce qui est indiqué concernant WhatsApp.
 
 ## 5. Durées de conservation
 

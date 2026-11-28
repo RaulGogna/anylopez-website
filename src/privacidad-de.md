@@ -24,7 +24,7 @@ Der Verantwortliche ist nicht verpflichtet, einen Datenschutzbeauftragten gemä�
 
 ## 2. Welche Daten wir verarbeiten und wie wir sie erhalten
 
-Wir verarbeiten die Daten, die Sie uns freiwillig über die Formulare dieser Website mitteilen: Vorname, Nachname, Telefonnummer, E-Mail-Adresse, gewünschte Behandlung und Inhalt der Nachricht, je nach Formular.
+Wir verarbeiten die Daten, die Sie uns freiwillig über die Formulare dieser Website mitteilen: Vorname, Nachname, Telefonnummer, E-Mail-Adresse, gewünschte Behandlung, Inhalt der Nachricht und, bei Terminbuchungen, Datum und Uhrzeit des Termins, je nach Formular.
 
 Die Formulare fragen keine Gesundheitsdaten ab. Wenn die von Ihnen gewählte Behandlung oder Ihre Nachricht solche Daten offenbaren, teilen Sie sie freiwillig und ausdrücklich auf Grundlage von Art. 9 Abs. 2 lit. a DSGVO mit.
 
@@ -48,9 +48,9 @@ Ihre Daten können an folgende Dienstleister übermittelt werden, die als **Auft
 
 - **Umami Software, Inc.** (EU) — Anbieter einer cookielosen Webanalyse. Erhebt anonyme, aggregierte Besuchsmetriken (Seitenaufruf, Referrer, Gerätetyp, Land) ohne Speicherung persönlicher Kennungen, ohne Cookies und ohne IP-Adresse. Diese Verarbeitung erfolgt auf Grundlage des berechtigten Interesses des Verantwortlichen (Art. 6 Abs. 1 lit. f DSGVO) zur Verbesserung der Qualität der Website und bedarf keiner Einwilligung des Nutzers. Server in der EU.
 
-**WhatsApp Ireland Limited** (Meta-Gruppe): Wenn Sie ein Formular absenden, öffnet sich WhatsApp mit einer vorformulierten Nachricht, die Ihren Namen, die gewünschte Behandlung und Ihre Nachricht enthält. Der Link übermittelt diesen Text beim Öffnen an WhatsApp; die Klinik erhält ihn nur, wenn Sie auf Senden tippen. WhatsApp verarbeitet diese Daten als eigenständig Verantwortlicher nach seiner eigenen Datenschutzerklärung.
+**WhatsApp Ireland Limited** (Meta-Gruppe): Wenn Sie ein Formular absenden, öffnet sich WhatsApp mit einer vorformulierten Nachricht, die Ihren Namen, die gewünschte Behandlung, Ihre Nachricht und, bei Terminbuchungen, das gewählte Datum und die gewählte Uhrzeit enthält. Der Link übermittelt diesen Text beim Öffnen an WhatsApp; die Klinik erhält ihn nur, wenn Sie auf Senden tippen. WhatsApp verarbeitet diese Daten als eigenständig Verantwortlicher nach seiner eigenen Datenschutzerklärung.
 
-Wir geben Ihre Daten nicht an Dritte weiter und verkaufen sie nicht.
+Wir verkaufen Ihre Daten nicht und geben sie nicht an Dritte weiter, mit Ausnahme der Angaben zu WhatsApp.
 
 ## 5. Speicherfristen
 

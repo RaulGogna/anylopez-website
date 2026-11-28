@@ -24,7 +24,7 @@ The controller is not required to appoint a Data Protection Officer under art. 3
 
 ## 2. What data we process and how we obtain it
 
-We process the data you voluntarily provide through the forms on this website: first name, surname, phone number, email address, treatment of interest and the content of your message, depending on the form.
+We process the data you voluntarily provide through the forms on this website: first name, surname, phone number, email address, treatment of interest, the content of your message and, for bookings, the date and time of the appointment, depending on the form.
 
 The forms do not ask for health data. If the treatment you choose or your message reveals such data, you provide it voluntarily and explicitly under art. 9.2.a GDPR.
 
@@ -48,9 +48,9 @@ Your data may be shared with the following service providers acting as **data pr
 
 - **Umami Software, Inc.** (EU) — cookieless web analytics provider. It collects anonymous, aggregated visit metrics (page views, referrer, device type, country) without storing personal identifiers, without cookies and without IP addresses. This processing is carried out under the controller's legitimate interest (art. 6.1.f GDPR) to improve the quality of the site and does not require user consent. Servers located in the EU.
 
-**WhatsApp Ireland Limited** (Meta group): when you submit a form, WhatsApp opens with a pre-written message containing your name, the treatment you are interested in and your message. The link transmits that text to WhatsApp when it is opened; the clinic only receives it if you press Send. WhatsApp processes that data as an independent controller, under its own privacy policy.
+**WhatsApp Ireland Limited** (Meta group): when you submit a form, WhatsApp opens with a pre-written message containing your name, the treatment you are interested in, your message and, for bookings, the date and time you have chosen. The link transmits that text to WhatsApp when it is opened; the clinic only receives it if you press Send. WhatsApp processes that data as an independent controller, under its own privacy policy.
 
-We do not transfer or sell your data to third parties.
+We do not sell your data or transfer it to third parties, except as stated above regarding WhatsApp.
 
 ## 5. Retention periods
 
