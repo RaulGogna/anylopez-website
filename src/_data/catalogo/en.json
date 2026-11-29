@@ -1296,8 +1296,11 @@
         "May help relax the muscles"
       ],
       "idealPara": "People who want to care for their skin's firmness and radiance with a natural approach.",
-      "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "From, per session", "precio": "150 €" }],
+      "duracion": "60 or 90 minutes",
+      "precios": [
+        { "concepto": "Session 60 min", "precio": "100 €" },
+        { "concepto": "Session 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1305,12 +1308,12 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Acupuncture for Pain and Recovery",
-      "descripcion": "Acupuncture sessions per area (back, lower back, shoulders, legs and knees) that may help ease certain discomforts, relax muscles and support recovery.",
+      "descripcion": "Acupuncture sessions for the back, lower back, shoulders, legs and knees that may help ease certain discomforts, relax muscles and support recovery.",
       "paraQuien": "For those with discomfort in the back, lower back, shoulders, legs or knees.",
       "comoFunciona": [
         "We assess the area that bothers you and place very fine needles on the points chosen for it.",
         "The stimulation may help relax the muscles and reduce tension in the area.",
-        "We work area by area: you can start with the one that worries you most and add others later."
+        "You choose a 60 or 90-minute session: the price depends on the time, whatever the area."
       ],
       "beneficios": [
         "May help ease certain discomforts and pain",
@@ -1325,8 +1328,11 @@
         "Possible reduction in tension"
       ],
       "idealPara": "People with muscle or joint discomfort looking for complementary wellbeing support.",
-      "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "From, per session and per area", "precio": "150 €" }],
+      "duracion": "60 or 90 minutes",
+      "precios": [
+        { "concepto": "Session 60 min", "precio": "100 €" },
+        { "concepto": "Session 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1353,8 +1359,11 @@
         "May ease tension"
       ],
       "idealPara": "People with frequent migraines or headaches looking for complementary support.",
-      "duracion": "Depends on assessment",
-      "precios": [{ "concepto": "Session per area", "precio": "150 €" }],
+      "duracion": "60 or 90 minutes",
+      "precios": [
+        { "concepto": "Session 60 min", "precio": "100 €" },
+        { "concepto": "Session 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     }
   ]

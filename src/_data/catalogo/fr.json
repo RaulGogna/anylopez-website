@@ -1364,8 +1364,11 @@
         "Peut aider à détendre les muscles"
       ],
       "idealPara": "Personnes souhaitant prendre soin de la fermeté et de l'éclat de leur peau avec une approche naturelle.",
-      "duracion": "Selon le bilan",
-      "precios": [{ "concepto": "À partir de, par séance", "precio": "150 €" }],
+      "duracion": "60 ou 90 minutes",
+      "precios": [
+        { "concepto": "Séance 60 min", "precio": "100 €" },
+        { "concepto": "Séance 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1373,12 +1376,12 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Acupuncture pour Douleurs et Récupération",
-      "descripcion": "Séances d'acupuncture par zone (dos, lombaires, épaules, jambes et genoux) qui peuvent aider à soulager certaines gênes, détendre les muscles et favoriser la récupération.",
+      "descripcion": "Séances d'acupuncture pour le dos, les lombaires, les épaules, les jambes et les genoux, qui peuvent aider à soulager certaines gênes, détendre les muscles et favoriser la récupération.",
       "paraQuien": "Pour celles et ceux qui ressentent des gênes au dos, aux lombaires, aux épaules, aux jambes ou aux genoux.",
       "comoFunciona": [
         "Nous évaluons la zone qui vous gêne et plaçons des aiguilles très fines sur les points choisis pour elle.",
         "La stimulation peut aider à détendre les muscles et à réduire la tension de la zone.",
-        "On travaille zone par zone : vous pouvez commencer par celle qui vous préoccupe le plus et en ajouter d'autres ensuite."
+        "Vous choisissez une séance de 60 ou 90 minutes : le prix dépend du temps, quelle que soit la zone."
       ],
       "beneficios": [
         "Peut aider à soulager certaines gênes et douleurs",
@@ -1393,8 +1396,11 @@
         "Réduction possible des tensions"
       ],
       "idealPara": "Personnes ayant des gênes musculaires ou articulaires et cherchant un soutien complémentaire de bien-être.",
-      "duracion": "Selon le bilan",
-      "precios": [{ "concepto": "À partir de, par séance et par zone", "precio": "150 €" }],
+      "duracion": "60 ou 90 minutes",
+      "precios": [
+        { "concepto": "Séance 60 min", "precio": "100 €" },
+        { "concepto": "Séance 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1421,8 +1427,11 @@
         "Peut soulager les tensions"
       ],
       "idealPara": "Personnes sujettes aux migraines ou aux céphalées fréquentes et cherchant un soutien complémentaire.",
-      "duracion": "Selon le bilan",
-      "precios": [{ "concepto": "Séance par zone", "precio": "150 €" }],
+      "duracion": "60 ou 90 minutes",
+      "precios": [
+        { "concepto": "Séance 60 min", "precio": "100 €" },
+        { "concepto": "Séance 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     }
   ]

@@ -1,10 +1,10 @@
 {
   "title": "Akupunktur in Benidorm — Gesichts-Lifting, Schmerzen und Migräne · AnyLopez",
-  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne. Sitzung ab 150 €. Persönliche, unverbindliche Beurteilung.",
+  "description": "Akupunktur bei AnyLopez in Benidorm: Gesichts-Lifting, Schmerzen und Regeneration sowie Migräne. Sitzung 60 Min. 100 €, 90 Min. 150 €. Persönliche, unverbindliche Beurteilung.",
   "jsonld": {
     "name": "AnyLopez Akupunktur",
     "alternateName": "Akupunktur für Gesicht und Körper",
-    "description": "Drei Akupunktur-Behandlungen in der AnyLopez Ästhetikklinik Benidorm: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne und Kopfschmerzen.",
+    "description": "Drei Akupunktur-Behandlungen in der AnyLopez Ästhetikklinik Benidorm: Gesichts-Lifting, Schmerzen und Regeneration sowie Migräne und Kopfschmerzen.",
     "specialties": [
       "Akupunktur-Lifting fürs Gesicht",
       "Akupunktur bei Schmerzen und zur Regeneration",
@@ -13,7 +13,7 @@
     "faq": [
       {
         "q": "Was ist Akupunktur?",
-        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration sowie Migräne."
       },
       {
         "q": "Tut das weh?",
@@ -29,7 +29,7 @@
       },
       {
         "q": "Was kostet es?",
-        "a": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen und Regeneration: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone."
+        "a": "Alle drei Behandlungen kosten gleich viel: 100 € für die Sitzung von 60 Minuten und 150 € für die von 90 Minuten. Der Preis richtet sich nach der Zeit, unabhängig von der Zone."
       }
     ]
   },
@@ -73,7 +73,7 @@
     "items": [
       {
         "h3": "Drei Ansätze, eine Technik",
-        "p_html": "Gesichts-Lifting, Schmerzen nach Körperzone oder Migräne: Sie wählen, was zu Ihrem Bedarf passt."
+        "p_html": "Gesichts-Lifting, Schmerzen oder Migräne: Sie wählen, was zu Ihrem Bedarf passt."
       },
       {
         "h3": "Sehr feine Nadeln",
@@ -85,11 +85,11 @@
       },
       {
         "h3": "Passt sich Ihnen an",
-        "p_html": "Bei Schmerzen und Regeneration arbeiten wir Zone für Zone: Sie beginnen mit der, die Sie am meisten beschäftigt."
+        "p_html": "Sie wählen eine Sitzung von 60 oder 90 Minuten, und wir beginnen mit der Zone, die Sie am meisten beschäftigt."
       },
       {
         "h3": "Klarer Preis",
-        "p_html": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone. Sie wissen es, bevor Sie beginnen."
+        "p_html": "Alle drei Behandlungen: 100 € für die Sitzung von 60 Minuten und 150 € für die von 90 Minuten. Sie wissen es, bevor Sie beginnen."
       },
       {
         "h3": "Kombinierbar mit anderer Pflege",
@@ -140,7 +140,7 @@
     "items": [
       {
         "q": "Was ist Akupunktur?",
-        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration nach Körperzone sowie Migräne."
+        "a": "Eine jahrtausendealte Technik, bei der sehr feine Nadeln an bestimmten Punkten des Körpers gesetzt werden. Bei AnyLopez bieten wir sie mit drei Ansätzen an: Gesichts-Lifting, Schmerzen und Regeneration sowie Migräne."
       },
       {
         "q": "Tut das weh?",
@@ -156,7 +156,7 @@
       },
       {
         "q": "Was kostet es?",
-        "a": "Gesichts-Lifting: ab 150 € pro Sitzung. Schmerzen und Regeneration: ab 150 € pro Sitzung und Zone. Migräne: 150 € pro Sitzung und Zone."
+        "a": "Alle drei Behandlungen kosten gleich viel: 100 € für die Sitzung von 60 Minuten und 150 € für die von 90 Minuten. Der Preis richtet sich nach der Zeit, unabhängig von der Zone."
       }
     ]
   },
