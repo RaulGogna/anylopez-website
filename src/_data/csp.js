@@ -15,7 +15,7 @@ const csp = [
   "form-action 'self' https://formspree.io",
 ].join("; ") + ";";
 
-// Cualquiera de estos caracteres da un 500 en toda la web al leer Apache el .htaccess.
+// Rompen el .htaccess (500 en toda la web) o alteran la cabecera.
 if (/["%\\\r\n]/.test(csp)) throw new Error(`CSP con un carácter no válido para .htaccess: ${csp}`);
 
 module.exports = csp;
