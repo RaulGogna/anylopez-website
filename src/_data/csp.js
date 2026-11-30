@@ -1,6 +1,9 @@
 const site = require("./site.json");
 
 // Una sola política para el <meta> de base.njk y la cabecera de htaccess.njk.
+// El HTML no pasa por .htaccess: copia el valor en la regla «CSP anylopez.com» de Cloudflare. El navegador aplica las dos,
+// así que al AÑADIR un origen va antes de subir y al QUITARLO, después (entre medias verify:csp sale rojo). Cambiar
+// uno por otro son los dos pasos: primero Cloudflare con ambos. Lo comprueba check-csp-vivo.mjs tras cada despliegue.
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://anylopez-chat.anylopez.workers.dev https://cloud.umami.is",
