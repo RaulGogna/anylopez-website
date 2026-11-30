@@ -3,15 +3,15 @@
  *
  * Inventario: cada fichero de _site (salvo _headers, _redirects, .htaccess, .assetsignore y 404.html, que va en los
  * casos especiales), con cada index.html como URL con barra final. Exige que _site exista y tenga ficheros en css/,
- * js/, images/ y assets/, que cada <loc> de sitemap.xml esté en el inventario y que todo src/href local de cualquier
- * HTML de _site apunte a algo del inventario.
+ * js/, images/ y assets/, los ficheros de ESENCIALES, que cada <loc> de sitemap.xml esté en el inventario y que todo
+ * src/href/srcset/url() local de los HTML y CSS de _site apunte a algo del inventario.
  * Por URL, en los dos lados: estado 200, tipo de content-type (con equivalencias acotadas) y cuerpo contra el fichero
  * de _site (byte a byte; el HTML tras deshacer solo la ofuscación de correo de Cloudflare, exigiendo entre 1 y tantos
  * scripts email-decode como correos ofuscados (Cloudflare pone uno por correo, hasta 2 en la home) y ninguno si no hay
  * correo; sitemap.xml tras igualar solo los <lastmod>AAAA-MM-DD</lastmod>).
  * robots.txt solo se compara en el candidato, que puede traer delante el bloque «# BEGIN Cloudflare Managed content» …
- * «# END Cloudflare Managed Content» (con aviso del número de Disallow) y nada más.
- * En el candidato, además: las seis cabeceras de seguridad con su valor exacto (CSP desde src/_data/csp.js), el
+ * «# END Cloudflare Managed Content» (aviso con el número de Disallow; fallo si cierra la web a *, Googlebot o Bingbot).
+ * En el candidato, además: el content-type de TIPO_POR_EXT, las seis cabeceras de seguridad con su valor exacto (CSP desde src/_data/csp.js), el
  * Cache-Control esperado por extensión (el resto, el de Cloudflare por defecto: sin concatenaciones), charset utf-8
  * si lo hay en text/*, y que no aparezcan x-robots-tag, set-cookie, refresh ni link. Si el candidato es *.workers.dev,
  * x-robots-tag: noindex es obligatorio (en el inventario y en los 404; las redirecciones no pasan por _headers).
@@ -23,7 +23,7 @@
  * es un fallo aparte en cualquiera de los dos lados (en los casos especiales, solo en el candidato).
  * Un fetch que falla (red, timeout) es un fallo, tras un reintento. Concurrencia 4, solo GET.
  *
- * No detecta: el correo (MX, SPF, buzones), bloqueos por IP o por país, ficheros de Hostalia que no estén en _site
+ * No detecta: assets que solo carga el JS o que nadie enlaza y faltan en _site; el correo (MX, SPF, buzones), bloqueos por IP o por país, ficheros de Hostalia que no estén en _site
  * (restos de WordPress, subidas a mano), cómo se ve en un navegador, ni las reglas de zona de Cloudflare (la CSP de
  * HTML en producción, redirecciones de www): contra `wrangler dev` las cabeceras salen de _headers, no de la zona.
  *
@@ -54,6 +54,7 @@ const CAND_ES_PRODUCCION = HOST_CAND === "anylopez.com";
 const CAND_ES_WORKERS_DEV = HOST_CAND.endsWith(".workers.dev");
 
 const NO_SERVIDOS = new Set(["_headers", "_redirects", ".htaccess", ".assetsignore"]);
+const ESENCIALES = ["/", "/robots.txt", "/sitemap.xml", "/llms.txt", "/BingSiteAuth.xml", "/catalogo-huella.json"];
 const CARPETAS_OBLIGATORIAS = ["css", "js", "images", "assets"];
 const CABECERAS_PROHIBIDAS = ["x-robots-tag", "set-cookie", "refresh", "link"];
 const MAX_AGE_404 = 14400;
@@ -85,6 +86,22 @@ const EQUIVALENTES = {
   "application/x-javascript": "text/javascript",
   "text/xml": "application/xml",
 };
+
+const TIPO_POR_EXT = {
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".woff2": "font/woff2",
+  ".json": "application/json",
+  ".xml": "application/xml",
+  ".txt": "text/plain",
+  ".mp4": "video/mp4",
+};
+
+const BUSCADORES = new Set(["*", "googlebot", "bingbot"]);
 
 const BLOQUE_INICIO = "# BEGIN Cloudflare Managed content";
 const BLOQUE_FIN = "# END Cloudflare Managed Content";
@@ -126,15 +143,28 @@ function enlacesLocales(html) {
     if (!valor || valor.startsWith("#") || valor.startsWith("//") || /^[a-z][a-z0-9+.-]*:/i.test(valor)) continue;
     salida.push(valor);
   }
-  return salida;
+  for (const m of html.matchAll(/\s(?:image)?srcset\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    for (const trozo of (m[1] ?? m[2]).split(",")) {
+      const valor = trozo.trim().split(/\s+/)[0];
+      if (valor && !valor.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(valor)) salida.push(valor);
+    }
+  }
+  return [...salida, ...enlacesCss(html)];
+}
+
+function enlacesCss(css) {
+  return [...css.matchAll(/url\(\s*(?:&quot;|["'])?([^"')&#][^"')&]*)/gi)]
+    .map((m) => m[1].trim())
+    .filter((v) => v && !v.startsWith("//") && !v.startsWith("%23") && !/^[a-z][a-z0-9+.-]*:/i.test(v));
 }
 
 function enlacesRotos(inv) {
   const rotos = new Map();
-  for (const f of listar(SITE).filter((x) => x.endsWith(".html"))) {
+  for (const f of listar(SITE).filter((x) => /\.(html|css)$/.test(x))) {
     const rel = relative(SITE, f).split(sep).join("/");
     const pagina = "/" + rel.replace(/(^|\/)index\.html$/, "$1");
-    for (const valor of enlacesLocales(readFileSync(f, "utf8"))) {
+    const fuente = readFileSync(f, "utf8");
+    for (const valor of f.endsWith(".css") ? enlacesCss(fuente) : enlacesLocales(fuente)) {
       let destino;
       try {
         destino = new URL(valor, `http://x${pagina}`);
@@ -274,10 +304,26 @@ function compararRobots(cuerpo, esperado) {
   let dentro = false;
   let bloques = 0;
   let disallow = 0;
+  let agentes = [];
+  let enAgentes = false;
   for (const linea of delante) {
     if (dentro) {
-      if (linea.trim() === BLOQUE_FIN) dentro = false;
-      else if (/^\s*Disallow\s*:/i.test(linea)) disallow++;
+      if (linea.trim() === BLOQUE_FIN) {
+        dentro = false;
+        continue;
+      }
+      const [, campo, valor] = /^\s*(user-agent|disallow)\s*:\s*([^#]*)/i.exec(linea) ?? [];
+      if (campo?.toLowerCase() === "user-agent") {
+        agentes = [...(enAgentes ? agentes : []), valor.trim().toLowerCase()];
+        enAgentes = true;
+      } else if (linea.trim() && !linea.trim().startsWith("#")) {
+        enAgentes = false;
+      }
+      if (campo?.toLowerCase() === "disallow" && valor.trim()) {
+        disallow++;
+        const bloqueado = agentes.find((a) => BUSCADORES.has(a));
+        if (bloqueado) return { fallo: `el bloque gestionado de Cloudflare cierra la web a ${bloqueado}: «${linea.trim()}»`, aviso: null };
+      }
     } else if (linea.trim() === BLOQUE_INICIO) {
       dentro = true;
       bloques++;
@@ -342,6 +388,11 @@ async function comprobarUrl(ruta, fichero) {
   if (cand) {
     for (const f of cabecerasSeguridad(cand.respuesta.headers)) fallos.push(`[cand] ${f}`);
     for (const f of cabecerasDeMas(cand.respuesta, { exigeNoindex: true })) fallos.push(`[cand] ${f}`);
+    const tipoDeseado = esPagina ? "text/html" : TIPO_POR_EXT[extname(ruta).toLowerCase()];
+    if (!tipoDeseado) fallos.push(`[cand] extensión sin tipo en TIPO_POR_EXT: ${extname(ruta)}`);
+    else if (cand.respuesta.status === 200 && tipo(cand.respuesta) !== tipoDeseado) {
+      fallos.push(`[cand] content-type ${cand.respuesta.headers.get("content-type") ?? "no hay"} (esperado ${tipoDeseado})`);
+    }
     const cache = cand.respuesta.headers.get("cache-control");
     const cacheDeseado = cacheEsperado(ruta);
     if (cache !== cacheDeseado) fallos.push(`[cand] cache-control: ${cache ?? "no hay"} (esperado ${cacheDeseado})`);
@@ -421,6 +472,9 @@ const inv = inventario();
 const diferencias = [];
 const avisos = [];
 
+for (const ruta of ESENCIALES) {
+  if (!inv.has(ruta)) diferencias.push(`_site: falta ${ruta}`);
+}
 for (const carpeta of CARPETAS_OBLIGATORIAS) {
   if (![...inv.keys()].some((k) => k.startsWith(`/${carpeta}/`))) diferencias.push(`_site: no tiene ningún fichero en ${carpeta}/`);
 }
