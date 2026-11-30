@@ -20,7 +20,7 @@ URL live: https://anylopez.com — GitHub Pages (`deploy.yml`) solo sirve redire
    <link rel="stylesheet" href="{{ '/css/styles.css' | url | bust }}" />
    <script src="{{ '/assets/js/base.js' | url | bust }}" defer></script>
    ```
-   Añade `?v=<md5 corto>` del contenido. Sin él, `src/.htaccess` cachea el asset **1 mes** y
+   Añade `?v=<md5 corto>` del contenido. Sin él, `src/htaccess.njk` cachea el asset **1 mes** y
    el cambio no llega a quien ya visitó la web (incidente ago-2026: el fix del chat widget se
    quedó atrapado en la caché de Cloudflare 5 días). Solo para CSS/JS; las imágenes no lo
    necesitan porque se sustituyen creando archivos nuevos. Si el filtro no encuentra el asset,
