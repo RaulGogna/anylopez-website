@@ -47,4 +47,5 @@ jobs:
           git push
           gh workflow run deploy.yml --ref master
           gh workflow run deploy-hostalia.yml --ref master
+          gh workflow run deploy-cloudflare.yml --ref master
           echo "Deploys disparados."

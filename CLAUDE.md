@@ -110,7 +110,7 @@ delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobr
 
 **CSP: `src/_data/csp.js` y la regla «CSP anylopez.com» de Cloudflare van juntas** (el HTML no pasa por `.htaccess`).
 Al añadir un origen, Cloudflare antes de subir; al quitarlo, después. `npm run verify:csp` compara la web en vivo con
-`csp.js` y corre al final de `deploy-hostalia.yml`: un rojo ahí no deshace el despliegue.
+`csp.js` y corre al final de `deploy-cloudflare.yml`: un rojo ahí no deshace el despliegue.
 
 **Gate de formularios → WhatsApp: `npm run verify:forms`** (`eleventy && node scripts/check-form-wa.mjs`, Chromium real,
 no apto para CI sin él; `FORM_WA_FILTER=<regex>` filtra casos y sale en rojo si no casa ninguno). Los 3 formularios

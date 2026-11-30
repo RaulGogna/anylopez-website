@@ -1,8 +1,8 @@
 /**
  * ¿La cabecera Content-Security-Policy que sirve anylopez.com es la de src/_data/csp.js, y el <meta> también?
  *
- * El HTML no pasa por .htaccess: su cabecera la pone a mano la regla «CSP anylopez.com» de Cloudflare
- * (Rules > Response Header Transform Rules), así que puede quedarse vieja. Lo lanza deploy-hostalia.yml tras subir.
+ * La cabecera la pone la regla «CSP anylopez.com» de Cloudflare (Rules > Response Header Transform Rules), que al ser Set
+ * manda sobre la de _headers.njk y se copia a mano, así que puede quedarse vieja. Lo lanza deploy-cloudflare.yml tras desplegar.
  * La cabecera se mira con cualquier estado: si el origen respondiera 403 al runner, Cloudflare la pone igual. El <meta>
  * solo con 200; si no se pudo mirar, la línea OK lo dice.
  * No detecta: rutas que no sean las de RUTAS, ni si la política rompe algo en el navegador.
