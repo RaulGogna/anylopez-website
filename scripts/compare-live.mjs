@@ -10,7 +10,7 @@
  * scripts email-decode como correos ofuscados (Cloudflare pone uno por correo, hasta 2 en la home) y ninguno si no hay
  * correo; sitemap.xml tras igualar solo los <lastmod>AAAA-MM-DD</lastmod>).
  * robots.txt solo se compara en el candidato, que puede traer delante el bloque «# BEGIN Cloudflare Managed content» …
- * «# END Cloudflare Managed Content» (aviso con el número de Disallow; fallo si cierra la web a *, Googlebot o Bingbot).
+ * «# END Cloudflare Managed Content» (aviso con el número de Disallow; fallo si cierra la web a un agente de BUSCADORES).
  * En el candidato, además: el content-type de TIPO_POR_EXT, las seis cabeceras de seguridad con su valor exacto (CSP desde src/_data/csp.js), el
  * Cache-Control esperado por extensión (el resto, el de Cloudflare por defecto: sin concatenaciones), charset utf-8
  * si lo hay en text/*, y que no aparezcan x-robots-tag, set-cookie, refresh ni link. Si el candidato es *.workers.dev,
@@ -101,7 +101,7 @@ const TIPO_POR_EXT = {
   ".mp4": "video/mp4",
 };
 
-const BUSCADORES = new Set(["*", "googlebot", "bingbot"]);
+const BUSCADORES = new Set(["*", "googlebot", "googlebot-image", "googlebot-video", "googlebot-news", "storebot-google", "bingbot", "msnbot", "applebot", "duckduckbot"]);
 
 const BLOQUE_INICIO = "# BEGIN Cloudflare Managed content";
 const BLOQUE_FIN = "# END Cloudflare Managed Content";
@@ -283,10 +283,10 @@ function cabecerasDeMas(respuesta, { exigeNoindex }) {
   for (const nombre of CABECERAS_PROHIBIDAS) {
     const valor = cabeceras.get(nombre);
     if (valor === null) continue;
-    if (nombre === "x-robots-tag" && CAND_ES_WORKERS_DEV && /noindex/i.test(valor)) continue;
+    if (nombre === "x-robots-tag" && CAND_ES_WORKERS_DEV && valor === "noindex") continue;
     fallos.push(`cabecera que no debe salir, ${nombre}: ${valor}`);
   }
-  if (exigeNoindex && CAND_ES_WORKERS_DEV && !/noindex/i.test(cabeceras.get("x-robots-tag") ?? "")) {
+  if (exigeNoindex && CAND_ES_WORKERS_DEV && cabeceras.get("x-robots-tag") !== "noindex") {
     fallos.push("x-robots-tag: noindex es obligatorio en workers.dev y no hay");
   }
   const contentType = cabeceras.get("content-type") ?? "";
