@@ -108,6 +108,10 @@ no es apto para CI sin esas dos cosas. Ejecutar manualmente tras tocar `booking.
 `npm run verify:booking` (que hace `eleventy && node scripts/check-booking-locale.mjs` — el build
 delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobre fuente rota).
 
+**CSP: `src/_data/csp.js` y la regla «CSP anylopez.com» de Cloudflare van juntas** (el HTML no pasa por `.htaccess`).
+Al añadir un origen, Cloudflare antes de subir; al quitarlo, después. `npm run verify:csp` compara la web en vivo con
+`csp.js` y corre al final de `deploy-hostalia.yml`: un rojo ahí no deshace el despliegue.
+
 **Gate de formularios → WhatsApp: `npm run verify:forms`** (`eleventy && node scripts/check-form-wa.mjs`, Chromium real,
 no apto para CI sin él; `FORM_WA_FILTER=<regex>` filtra casos y sale en rojo si no casa ninguno). Los 3 formularios
 (`#contactForm`, `#leadForm`, `#dondeForm`) × 7 idiomas, con Formspree interceptado en 200 / 500 / abortado: POST y después
