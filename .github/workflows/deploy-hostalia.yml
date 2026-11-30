@@ -44,3 +44,6 @@ jobs:
             **/.git*
             **/.git*/**
             **/node_modules/**
+
+      - name: Check live CSP header
+        run: npm run verify:csp
