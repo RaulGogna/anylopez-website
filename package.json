@@ -9,7 +9,8 @@
     "verify:booking": "eleventy && node scripts/check-booking-locale.mjs",
     "verify:hub": "eleventy && node scripts/check-hub.mjs",
     "verify:forms": "eleventy && node scripts/check-form-wa.mjs",
-    "verify:csp": "node scripts/check-csp-vivo.mjs"
+    "verify:csp": "node scripts/check-csp-vivo.mjs",
+    "compare:live": "npm run build && node scripts/compare-live.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
