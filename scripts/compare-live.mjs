@@ -125,7 +125,7 @@ async function pedir(base, ruta) {
       ultimo = e;
     }
   }
-  throw new Error(`no responde: ${ultimo.message}${ultimo.cause ? ` (${ultimo.cause.message ?? ultimo.cause.code})` : ""}`);
+  throw new Error(`no responde: ${ultimo.message}${ultimo.cause ? ` (${ultimo.cause.code ?? ultimo.cause.message})` : ""}`);
 }
 
 function esHtml(r, cuerpo) {
@@ -149,6 +149,9 @@ function primeraDiferencia(a, b) {
 
 function describirDiferencia(vista, esperado) {
   const i = primeraDiferencia(vista, esperado);
+  if (vista.includes(0) || esperado.includes(0)) {
+    return `${vista.length} B frente a ${esperado.length} B, primera diferencia en el byte ${i} (binario)`;
+  }
   const linea = (buf) => {
     const ini = buf.lastIndexOf(10, i - 1) + 1;
     let fin = buf.indexOf(10, i);
