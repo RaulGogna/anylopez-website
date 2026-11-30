@@ -2,14 +2,23 @@
  * ¿Sirve el candidato (p. ej. el Worker de static assets) lo mismo que la referencia (anylopez.com en Hostalia)?
  *
  * Inventario: cada fichero de _site (salvo _headers, _redirects, .htaccess, .assetsignore y 404.html, que va en los
- * casos especiales), con cada index.html como URL con barra final. Exige que _site exista y que cada <loc> de
- * sitemap.xml esté en el inventario.
+ * casos especiales), con cada index.html como URL con barra final. Exige que _site exista y tenga ficheros en css/,
+ * js/, images/ y assets/, que cada <loc> de sitemap.xml esté en el inventario y que todo src/href local de cualquier
+ * HTML de _site apunte a algo del inventario.
  * Por URL, en los dos lados: estado 200, tipo de content-type (con equivalencias acotadas) y cuerpo contra el fichero
- * de _site (byte a byte; el HTML tras deshacer solo la ofuscación de correo de Cloudflare, en los dos lados).
- * robots.txt solo se compara en el candidato (Cloudflare puede anteponer un bloque en la referencia).
- * En el candidato, además, las seis cabeceras de seguridad con su valor exacto (CSP desde src/_data/csp.js) y el
- * Cache-Control esperado por extensión (el resto, el de Cloudflare por defecto: sin concatenaciones).
- * Casos especiales (redirecciones y 404) con el valor esperado en el candidato escrito a mano en ESPERADOS.
+ * de _site (byte a byte; el HTML tras deshacer solo la ofuscación de correo de Cloudflare, exigiendo entre 1 y tantos
+ * scripts email-decode como correos ofuscados (Cloudflare pone uno por correo, hasta 2 en la home) y ninguno si no hay
+ * correo; sitemap.xml tras igualar solo los <lastmod>AAAA-MM-DD</lastmod>).
+ * robots.txt solo se compara en el candidato, que puede traer delante el bloque «# BEGIN Cloudflare Managed content» …
+ * «# END Cloudflare Managed Content» (con aviso del número de Disallow) y nada más.
+ * En el candidato, además: las seis cabeceras de seguridad con su valor exacto (CSP desde src/_data/csp.js), el
+ * Cache-Control esperado por extensión (el resto, el de Cloudflare por defecto: sin concatenaciones), charset utf-8
+ * si lo hay en text/*, y que no aparezcan x-robots-tag, set-cookie, refresh ni link. Si el candidato es *.workers.dev,
+ * x-robots-tag: noindex es obligatorio (en el inventario y en los 404; las redirecciones no pasan por _headers).
+ * Casos especiales (redirecciones y 404) con el valor esperado en el candidato escrito a mano en ESPERADOS: estado,
+ * URL completa de Location (origen, ruta, query y hash) y, en los 404, text/html, cabeceras de seguridad y el cuerpo
+ * de _site/404.html. En los 404 de .css/.webp/.woff2, un Cache-Control con max-age > 14400 es fallo si el candidato es
+ * anylopez.com (lo arregla una regla de zona) y solo aviso en otros hosts.
  * Un cuerpo «One moment, please» / «being verified», o un HTML sin el <meta http-equiv="Content-Security-Policy">,
  * es un fallo aparte en cualquiera de los dos lados (en los casos especiales, solo en el candidato).
  * Un fetch que falla (red, timeout) es un fallo, tras un reintento. Concurrencia 4, solo GET.
@@ -40,7 +49,14 @@ if (!existsSync(SITE) || !statSync(SITE).isDirectory()) {
   process.exit(2);
 }
 
+const HOST_CAND = new URL(CAND).hostname;
+const CAND_ES_PRODUCCION = HOST_CAND === "anylopez.com";
+const CAND_ES_WORKERS_DEV = HOST_CAND.endsWith(".workers.dev");
+
 const NO_SERVIDOS = new Set(["_headers", "_redirects", ".htaccess", ".assetsignore"]);
+const CARPETAS_OBLIGATORIAS = ["css", "js", "images", "assets"];
+const CABECERAS_PROHIBIDAS = ["x-robots-tag", "set-cookie", "refresh", "link"];
+const MAX_AGE_404 = 14400;
 
 const SEGURIDAD = {
   "x-content-type-options": "nosniff",
@@ -70,14 +86,21 @@ const EQUIVALENTES = {
   "text/xml": "application/xml",
 };
 
+const BLOQUE_INICIO = "# BEGIN Cloudflare Managed content";
+const BLOQUE_FIN = "# END Cloudflare Managed Content";
+
 const ESPERADOS = [
   { ruta: "/es", estado: 301, location: "/" },
   { ruta: "/es/", estado: 301, location: "/" },
+  { ruta: "/es/?utm_source=x", estado: 301, location: "/?utm_source=x" },
   { ruta: "/about", estado: 307, location: "/about/" },
+  { ruta: "/about?utm_source=x", estado: 307, location: "/about/?utm_source=x" },
   { ruta: "/about/index.html", estado: 307, location: "/about/" },
   { ruta: "/404.html", estado: 307, location: "/404" },
   ...["/no-existe-xyz/", "/en/no-existe-xyz", "/.env", "/.git/config", "/.htaccess", "/.assetsignore",
     "/_headers", "/_redirects", "/wp-login.php", "/images/"].map((ruta) => ({ ruta, estado: 404, cuerpo404: true })),
+  ...["/no-existe.css", "/images/no-existe.webp", "/assets/fonts/no-existe.woff2"]
+    .map((ruta) => ({ ruta, estado: 404, cuerpo404: true, cache404: true })),
 ];
 
 function listar(dir) {
@@ -96,22 +119,71 @@ function inventario() {
   return mapa;
 }
 
-function sinOfuscar(html) {
-  const decodificar = (hex) => {
-    const clave = parseInt(hex.slice(0, 2), 16);
-    const bytes = [];
-    for (let i = 2; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16) ^ clave);
-    return Buffer.from(bytes).toString("utf8");
-  };
-  return html
-    .replace(/<script data-cfasync="false" src="\/cdn-cgi\/scripts\/[0-9a-f]+\/cloudflare-static\/email-decode\.min\.js"><\/script>/g, "")
-    .replace(/<a href="\/cdn-cgi\/l\/email-protection#([0-9a-f]+)"/g, (_, h) => `<a href="mailto:${decodificar(h)}"`)
-    .replace(/<span class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]<\/span>/g, (_, h) => decodificar(h))
-    .replace(/<a href="\/cdn-cgi\/l\/email-protection" class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]<\/a>/g, (_, h) => decodificar(h));
+function enlacesLocales(html) {
+  const salida = [];
+  for (const m of html.matchAll(/\s(?:src|href)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const valor = (m[1] ?? m[2]).trim();
+    if (!valor || valor.startsWith("#") || valor.startsWith("//") || /^[a-z][a-z0-9+.-]*:/i.test(valor)) continue;
+    salida.push(valor);
+  }
+  return salida;
 }
 
-function tipo(r) {
-  const t = (r.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+function enlacesRotos(inv) {
+  const rotos = new Map();
+  for (const f of listar(SITE).filter((x) => x.endsWith(".html"))) {
+    const rel = relative(SITE, f).split(sep).join("/");
+    const pagina = "/" + rel.replace(/(^|\/)index\.html$/, "$1");
+    for (const valor of enlacesLocales(readFileSync(f, "utf8"))) {
+      let destino;
+      try {
+        destino = new URL(valor, `http://x${pagina}`);
+      } catch {
+        rotos.set(valor, [...(rotos.get(valor) ?? []), pagina]);
+        continue;
+      }
+      const ruta = destino.pathname;
+      if (valor.startsWith("?")) continue;
+      let decodificada = ruta;
+      try { decodificada = encodeURI(decodeURI(ruta)); } catch { /* ruta mal codificada: se busca tal cual */ }
+      const existe = inv.has(ruta) || inv.has(decodificada) || (!ruta.endsWith("/") && inv.has(ruta + "/"));
+      if (!existe) rotos.set(ruta, [...(rotos.get(ruta) ?? []), pagina]);
+    }
+  }
+  return rotos;
+}
+
+function decodificarCorreo(hex) {
+  const clave = parseInt(hex.slice(0, 2), 16);
+  const bytes = [];
+  for (let i = 2; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16) ^ clave);
+  return Buffer.from(bytes).toString("utf8");
+}
+
+const SCRIPT_EMAIL_DECODE = /<script data-cfasync="false" src="\/cdn-cgi\/scripts\/[0-9a-f]+\/cloudflare-static\/email-decode\.min\.js"><\/script>/g;
+
+function sinOfuscar(html) {
+  const cuenta = { href: 0, span: 0, suelto: 0 };
+  const contar = (clave, f) => (...a) => { cuenta[clave]++; return f(...a); };
+  const scripts = (html.match(SCRIPT_EMAIL_DECODE) ?? []).length;
+  const texto = html
+    .replace(SCRIPT_EMAIL_DECODE, "")
+    .replace(/<a href="\/cdn-cgi\/l\/email-protection#([0-9a-f]+)"/g, contar("href", (_, h) => `<a href="mailto:${decodificarCorreo(h)}"`))
+    .replace(/<span class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]<\/span>/g, contar("span", (_, h) => decodificarCorreo(h)))
+    .replace(/<a href="\/cdn-cgi\/l\/email-protection" class="__cf_email__" data-cfemail="([0-9a-f]+)">\[email&#160;protected\]<\/a>/g, contar("suelto", (_, h) => decodificarCorreo(h)));
+  const correos = Math.max(cuenta.href, cuenta.span) + cuenta.suelto;
+  let fallo = null;
+  if (correos && (scripts < 1 || scripts > correos)) fallo = `hay ${correos} correos ofuscados y ${scripts} scripts email-decode (Cloudflare pone uno por correo como máximo, y al menos uno)`;
+  else if (!correos && scripts) fallo = `hay ${scripts} scripts email-decode sin ningún correo ofuscado`;
+  return { texto, fallo };
+}
+
+function sitemapSinFechas(xml) {
+  return xml.replace(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g, "<lastmod>FECHA</lastmod>");
+}
+
+function tipo(respuesta) {
+  const t = (respuesta.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
   return EQUIVALENTES[t] ?? t;
 }
 
@@ -119,8 +191,8 @@ async function pedir(base, ruta) {
   let ultimo;
   for (let intento = 0; intento < 2; intento++) {
     try {
-      const r = await fetch(base + ruta, { redirect: "manual", signal: AbortSignal.timeout(TIMEOUT) });
-      return { r, cuerpo: Buffer.from(await r.arrayBuffer()) };
+      const respuesta = await fetch(base + ruta, { redirect: "manual", signal: AbortSignal.timeout(TIMEOUT) });
+      return { respuesta, cuerpo: Buffer.from(await respuesta.arrayBuffer()) };
     } catch (e) {
       ultimo = e;
     }
@@ -128,12 +200,12 @@ async function pedir(base, ruta) {
   throw new Error(`no responde: ${ultimo.message}${ultimo.cause ? ` (${ultimo.cause.code ?? ultimo.cause.message})` : ""}`);
 }
 
-function esHtml(r, cuerpo) {
-  return tipo(r) === "text/html" || /^\s*<(!doctype html|html)/i.test(cuerpo.subarray(0, 200).toString("utf8"));
+function esHtml(respuesta, cuerpo) {
+  return tipo(respuesta) === "text/html" || /^\s*<(!doctype html|html)/i.test(cuerpo.subarray(0, 200).toString("utf8"));
 }
 
-function interstitial(r, cuerpo) {
-  if (!esHtml(r, cuerpo)) return null;
+function motivoIntersticial(respuesta, cuerpo) {
+  if (!esHtml(respuesta, cuerpo)) return null;
   const texto = cuerpo.toString("utf8");
   if (/One moment, please|being verified/i.test(texto)) return "página intermedia de verificación (Cloudflare), no la web";
   if (!texto.includes('<meta http-equiv="Content-Security-Policy"')) return 'HTML sin <meta http-equiv="Content-Security-Policy">: no es una página de la web';
@@ -147,10 +219,10 @@ function primeraDiferencia(a, b) {
   return i;
 }
 
-function describirDiferencia(vista, esperado) {
-  const i = primeraDiferencia(vista, esperado);
-  if (vista.includes(0) || esperado.includes(0)) {
-    return `${vista.length} B frente a ${esperado.length} B, primera diferencia en el byte ${i} (binario)`;
+function describirDiferencia(servido, esperado) {
+  const i = primeraDiferencia(servido, esperado);
+  if (servido.includes(0) || esperado.includes(0)) {
+    return `${servido.length} B frente a ${esperado.length} B, primera diferencia en el byte ${i} (binario)`;
   }
   const linea = (buf) => {
     const ini = buf.lastIndexOf(10, i - 1) + 1;
@@ -158,7 +230,7 @@ function describirDiferencia(vista, esperado) {
     if (fin < 0) fin = buf.length;
     return buf.subarray(ini, Math.min(fin, ini + 160)).toString("utf8");
   };
-  return `${vista.length} B frente a ${esperado.length} B, primera diferencia en el byte ${i}: «${linea(vista)}» frente a «${linea(esperado)}»`;
+  return `${servido.length} B frente a ${esperado.length} B, primera diferencia en el byte ${i}: «${linea(servido)}» frente a «${linea(esperado)}»`;
 }
 
 function cacheEsperado(ruta) {
@@ -166,75 +238,171 @@ function cacheEsperado(ruta) {
   return CACHE_POR_EXT[extname(ruta.split("?")[0]).toLowerCase()] ?? CACHE_DEFECTO;
 }
 
-async function comprobarUrl(ruta, fichero) {
+function cabecerasSeguridad(cabeceras) {
   const fallos = [];
-  const esperado = readFileSync(fichero);
-  const html = ruta.endsWith("/");
-  const lados = [["ref", REF], ["cand", CAND]];
-  const vistos = {};
-  for (const [lado, base] of lados) {
-    try {
-      vistos[lado] = await pedir(base, ruta);
-    } catch (e) {
-      fallos.push(`[${lado}] ${e.message}`);
-    }
-  }
-  for (const [lado, v] of Object.entries(vistos)) {
-    const { r, cuerpo } = v;
-    if (r.status !== 200) {
-      fallos.push(`[${lado}] estado ${r.status}, se esperaba 200`);
-      continue;
-    }
-    const inter = interstitial(r, cuerpo);
-    if (inter) {
-      fallos.push(`[${lado}] ${inter}`);
-      continue;
-    }
-    if (ruta === "/robots.txt" && lado === "ref") continue;
-    const visto = html ? Buffer.from(sinOfuscar(cuerpo.toString("utf8"))) : cuerpo;
-    const ref = html ? Buffer.from(sinOfuscar(esperado.toString("utf8"))) : esperado;
-    if (!visto.equals(ref)) fallos.push(`[${lado}] cuerpo distinto de _site: ${describirDiferencia(visto, ref)}`);
-  }
-  if (vistos.ref && vistos.cand && vistos.ref.r.status === 200 && vistos.cand.r.status === 200) {
-    const [tr, tc] = [tipo(vistos.ref.r), tipo(vistos.cand.r)];
-    if (tr !== tc) fallos.push(`content-type distinto: ref ${tr}, cand ${tc}`);
-  }
-  if (vistos.cand) {
-    const h = vistos.cand.r.headers;
-    for (const [nombre, valor] of Object.entries(SEGURIDAD)) {
-      const visto = h.get(nombre);
-      if (visto !== valor) fallos.push(`[cand] ${nombre}: ${visto ?? "no hay"} (esperado ${valor})`);
-    }
-    const cache = h.get("cache-control");
-    const exp = cacheEsperado(ruta);
-    if (cache !== exp) fallos.push(`[cand] cache-control: ${cache ?? "no hay"} (esperado ${exp})`);
+  for (const [nombre, valor] of Object.entries(SEGURIDAD)) {
+    const servido = cabeceras.get(nombre);
+    if (servido !== valor) fallos.push(`${nombre}: ${servido ?? "no hay"} (esperado ${valor})`);
   }
   return fallos;
 }
 
-async function comprobarEspecial({ ruta, estado, location, cuerpo404 }) {
+function cabecerasDeMas(respuesta, { exigeNoindex }) {
   const fallos = [];
-  let v;
-  try {
-    v = await pedir(CAND, ruta);
-  } catch (e) {
-    return [`[cand] ${e.message}`];
+  const cabeceras = respuesta.headers;
+  for (const nombre of CABECERAS_PROHIBIDAS) {
+    const valor = cabeceras.get(nombre);
+    if (valor === null) continue;
+    if (nombre === "x-robots-tag" && CAND_ES_WORKERS_DEV && /noindex/i.test(valor)) continue;
+    fallos.push(`cabecera que no debe salir, ${nombre}: ${valor}`);
   }
-  const { r, cuerpo } = v;
-  if (r.status !== estado) fallos.push(`[cand] estado ${r.status}, se esperaba ${estado}`);
-  if (location) {
-    const visto = r.headers.get("location");
-    const ruta2 = visto ? new URL(visto, CAND).pathname : null;
-    if (ruta2 !== location) fallos.push(`[cand] location ${visto ?? "no hay"}, se esperaba ${location}`);
+  if (exigeNoindex && CAND_ES_WORKERS_DEV && !/noindex/i.test(cabeceras.get("x-robots-tag") ?? "")) {
+    fallos.push("x-robots-tag: noindex es obligatorio en workers.dev y no hay");
   }
-  if (cuerpo404) {
-    const inter = interstitial(r, cuerpo);
-    if (inter) fallos.push(`[cand] ${inter}`);
-    else if (!cuerpo.equals(readFileSync(join(SITE, "404.html")))) {
-      fallos.push(`[cand] el cuerpo no es _site/404.html: ${describirDiferencia(cuerpo, readFileSync(join(SITE, "404.html")))}`);
+  const contentType = cabeceras.get("content-type") ?? "";
+  const charset = /^text\/[^;]+;.*charset=([^;\s]+)/i.exec(contentType)?.[1];
+  if (charset && charset.replace(/"/g, "").toLowerCase() !== "utf-8") fallos.push(`charset ${charset} (debe ser utf-8): ${contentType}`);
+  return fallos;
+}
+
+function compararRobots(cuerpo, esperado) {
+  if (cuerpo.equals(esperado)) return { fallo: null, aviso: null };
+  if (cuerpo.length < esperado.length || !cuerpo.subarray(cuerpo.length - esperado.length).equals(esperado)) {
+    return { fallo: `cuerpo distinto de _site: ${describirDiferencia(cuerpo, esperado)}`, aviso: null };
+  }
+  const delante = cuerpo.subarray(0, cuerpo.length - esperado.length).toString("utf8").split(/\r?\n/);
+  let dentro = false;
+  let bloques = 0;
+  let disallow = 0;
+  for (const linea of delante) {
+    if (dentro) {
+      if (linea.trim() === BLOQUE_FIN) dentro = false;
+      else if (/^\s*Disallow\s*:/i.test(linea)) disallow++;
+    } else if (linea.trim() === BLOQUE_INICIO) {
+      dentro = true;
+      bloques++;
+    } else if (linea.trim() !== "" && !linea.trim().startsWith("#")) {
+      return { fallo: `línea fuera del bloque gestionado de Cloudflare antes del robots.txt de _site: «${linea.slice(0, 120)}»`, aviso: null };
     }
   }
-  return fallos;
+  if (dentro) return { fallo: `el bloque «${BLOQUE_INICIO}» no se cierra con «${BLOQUE_FIN}»`, aviso: null };
+  if (bloques !== 1) return { fallo: `se esperaba un único bloque gestionado de Cloudflare y hay ${bloques}`, aviso: null };
+  return { fallo: null, aviso: `Cloudflare antepone su bloque gestionado al robots.txt del candidato (${disallow} líneas Disallow)` };
+}
+
+async function comprobarUrl(ruta, fichero) {
+  const fallos = [];
+  const avisos = [];
+  const esperado = readFileSync(fichero);
+  const esPagina = ruta.endsWith("/");
+  const respuestas = {};
+  for (const [lado, base] of [["ref", REF], ["cand", CAND]]) {
+    try {
+      respuestas[lado] = await pedir(base, ruta);
+    } catch (e) {
+      fallos.push(`[${lado}] ${e.message}`);
+    }
+  }
+  for (const [lado, { respuesta, cuerpo }] of Object.entries(respuestas)) {
+    if (respuesta.status !== 200) {
+      fallos.push(`[${lado}] estado ${respuesta.status}, se esperaba 200`);
+      continue;
+    }
+    const intersticial = motivoIntersticial(respuesta, cuerpo);
+    if (intersticial) {
+      fallos.push(`[${lado}] ${intersticial}`);
+      continue;
+    }
+    if (ruta === "/robots.txt") {
+      if (lado === "cand") {
+        const { fallo, aviso } = compararRobots(cuerpo, esperado);
+        if (fallo) fallos.push(`[cand] ${fallo}`);
+        if (aviso) avisos.push(aviso);
+      }
+      continue;
+    }
+    let servido = cuerpo;
+    let deseado = esperado;
+    if (esPagina) {
+      const sinCorreo = sinOfuscar(cuerpo.toString("utf8"));
+      if (sinCorreo.fallo) fallos.push(`[${lado}] ${sinCorreo.fallo}`);
+      servido = Buffer.from(sinCorreo.texto);
+      deseado = Buffer.from(sinOfuscar(esperado.toString("utf8")).texto);
+    } else if (ruta === "/sitemap.xml") {
+      servido = Buffer.from(sitemapSinFechas(cuerpo.toString("utf8")));
+      deseado = Buffer.from(sitemapSinFechas(esperado.toString("utf8")));
+    }
+    if (!servido.equals(deseado)) fallos.push(`[${lado}] cuerpo distinto de _site: ${describirDiferencia(servido, deseado)}`);
+  }
+  const { ref, cand } = respuestas;
+  if (ref && cand && ref.respuesta.status === 200 && cand.respuesta.status === 200) {
+    const [tipoRef, tipoCand] = [tipo(ref.respuesta), tipo(cand.respuesta)];
+    if (tipoRef !== tipoCand) fallos.push(`content-type distinto: ref ${tipoRef}, cand ${tipoCand}`);
+  }
+  if (cand) {
+    for (const f of cabecerasSeguridad(cand.respuesta.headers)) fallos.push(`[cand] ${f}`);
+    for (const f of cabecerasDeMas(cand.respuesta, { exigeNoindex: true })) fallos.push(`[cand] ${f}`);
+    const cache = cand.respuesta.headers.get("cache-control");
+    const cacheDeseado = cacheEsperado(ruta);
+    if (cache !== cacheDeseado) fallos.push(`[cand] cache-control: ${cache ?? "no hay"} (esperado ${cacheDeseado})`);
+  }
+  return { fallos, avisos };
+}
+
+function maxAge(cacheControl) {
+  const m = /(?:^|[\s,])max-age=(\d+)/i.exec(cacheControl ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+async function comprobarEspecial({ ruta, estado, location, cuerpo404, cache404 }) {
+  const fallos = [];
+  const avisos = [];
+  let visto;
+  try {
+    visto = await pedir(CAND, ruta);
+  } catch (e) {
+    return { fallos: [`[cand] ${e.message}`], avisos };
+  }
+  const { respuesta, cuerpo } = visto;
+  if (respuesta.status !== estado) fallos.push(`[cand] estado ${respuesta.status}, se esperaba ${estado}`);
+  for (const f of cabecerasDeMas(respuesta, { exigeNoindex: cuerpo404 })) fallos.push(`[cand] ${f}`);
+  if (location) {
+    const servida = respuesta.headers.get("location");
+    const deseada = new URL(location, CAND).href;
+    if (servida === null) fallos.push(`[cand] no hay location, se esperaba ${deseada}`);
+    else {
+      let resuelta;
+      try {
+        resuelta = new URL(servida, CAND).href;
+      } catch {
+        fallos.push(`[cand] location inválida: «${servida}» (se esperaba ${deseada})`);
+      }
+      if (resuelta !== undefined && resuelta !== deseada) fallos.push(`[cand] location ${resuelta}, se esperaba ${deseada}`);
+    }
+  }
+  if (cuerpo404) {
+    for (const f of cabecerasSeguridad(respuesta.headers)) fallos.push(`[cand] ${f}`);
+    if (tipo(respuesta) !== "text/html") fallos.push(`[cand] content-type ${respuesta.headers.get("content-type") ?? "no hay"}, se esperaba text/html`);
+    const intersticial = motivoIntersticial(respuesta, cuerpo);
+    if (intersticial) fallos.push(`[cand] ${intersticial}`);
+    else {
+      const sinCorreo = sinOfuscar(cuerpo.toString("utf8"));
+      if (sinCorreo.fallo) fallos.push(`[cand] ${sinCorreo.fallo}`);
+      const pagina404 = readFileSync(join(SITE, "404.html"));
+      const servido = Buffer.from(sinCorreo.texto);
+      const deseado = Buffer.from(sinOfuscar(pagina404.toString("utf8")).texto);
+      if (!servido.equals(deseado)) fallos.push(`[cand] el cuerpo no es _site/404.html: ${describirDiferencia(servido, deseado)}`);
+    }
+  }
+  if (cache404) {
+    const edad = maxAge(respuesta.headers.get("cache-control"));
+    if (edad !== null && edad > MAX_AGE_404) {
+      const mensaje = `cache-control de un 404 con max-age=${edad} (> ${MAX_AGE_404}): ${respuesta.headers.get("cache-control")}`;
+      if (CAND_ES_PRODUCCION) fallos.push(`[cand] ${mensaje}`);
+      else avisos.push(`${ruta}: ${mensaje}; en producción lo arregla una regla de zona`);
+    }
+  }
+  return { fallos, avisos };
 }
 
 async function enParalelo(tareas) {
@@ -251,6 +419,14 @@ async function enParalelo(tareas) {
 
 const inv = inventario();
 const diferencias = [];
+const avisos = [];
+
+for (const carpeta of CARPETAS_OBLIGATORIAS) {
+  if (![...inv.keys()].some((k) => k.startsWith(`/${carpeta}/`))) diferencias.push(`_site: no tiene ningún fichero en ${carpeta}/`);
+}
+for (const [destino, paginas] of enlacesRotos(inv)) {
+  diferencias.push(`_site: enlace local roto ${destino} (desde ${paginas.length} páginas, p. ej. ${paginas[0]})`);
+}
 
 const sitemap = readFileSync(join(SITE, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
@@ -261,16 +437,23 @@ for (const loc of locs) {
 }
 
 const entradas = [...inv];
-const resUrls = await enParalelo(entradas.map(([ruta, f]) => () => comprobarUrl(ruta, f)));
-resUrls.forEach((fallos, i) => fallos.forEach((f) => diferencias.push(`${entradas[i][0]}  ${f}`)));
-const resEsp = await enParalelo(ESPERADOS.map((e) => () => comprobarEspecial(e)));
-resEsp.forEach((fallos, i) => fallos.forEach((f) => diferencias.push(`${ESPERADOS[i].ruta}  ${f}`)));
+const resultadosUrls = await enParalelo(entradas.map(([ruta, f]) => () => comprobarUrl(ruta, f)));
+resultadosUrls.forEach(({ fallos, avisos: a }, i) => {
+  fallos.forEach((f) => diferencias.push(`${entradas[i][0]}  ${f}`));
+  a.forEach((x) => avisos.push(`${entradas[i][0]}  ${x}`));
+});
+const resultadosEspeciales = await enParalelo(ESPERADOS.map((e) => () => comprobarEspecial(e)));
+resultadosEspeciales.forEach(({ fallos, avisos: a }, i) => {
+  fallos.forEach((f) => diferencias.push(`${ESPERADOS[i].ruta}  ${f}`));
+  a.forEach((x) => avisos.push(x));
+});
 
 const resumen = `${entradas.length} URLs del inventario, ${ESPERADOS.length} casos especiales, ${locs.length} <loc> del sitemap`;
+for (const a of avisos) console.error(`AVISO: ${a}`);
 if (diferencias.length) {
   console.error(`compare-live: FALLA (ref ${REF}, cand ${CAND})\n- ${diferencias.join("\n- ")}`);
   const conFallo = new Set(diferencias.map((d) => d.split("  ")[0])).size;
-  console.error(`\nResumen: ${resumen}; ${diferencias.length} diferencias en ${conFallo} rutas`);
+  console.error(`\nResumen: ${resumen}; ${diferencias.length} diferencias en ${conFallo} rutas; ${avisos.length} avisos`);
   process.exit(1);
 }
-console.log(`compare-live: OK (ref ${REF}, cand ${CAND}): ${resumen}, 0 diferencias`);
+console.log(`compare-live: OK (ref ${REF}, cand ${CAND}): ${resumen}, 0 diferencias, ${avisos.length} avisos`);
