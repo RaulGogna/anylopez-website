@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 
-// Los assets se sirven con Cache-Control de 1 mes (ver src/.htaccess) y no llevan
+// Los assets se sirven con Cache-Control de 1 mes (ver src/htaccess.njk) y no llevan
 // hash en el nombre: sin este sufijo, un cambio de CSS o JS tarda hasta 30 dias en
 // llegar a quien ya visito la web.
 const hashCache = new Map();
@@ -46,7 +46,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/BingSiteAuth.xml": "BingSiteAuth.xml" });
-  eleventyConfig.addPassthroughCopy({ "src/.htaccess": ".htaccess" });
 
   eleventyConfig.addFilter("byCategory", (treatments, categoryId) =>
     treatments.filter((t) => t.categoria === categoryId)
