@@ -70,9 +70,9 @@ const PRECIO_ESPERADO = new Map(Object.entries({
   "pestanas-pelo-a-pelo": ["70 €", DESDE],
   "micropigmentacion": ["300 €"],
   "depilacion-ipl": ["12 €", DESDE],
-  "lifting-facial-acupuntura": ["150 €", DESDE],
-  "acupuntura-dolores-recuperacion": ["150 €", DESDE],
-  "acupuntura-migranas": ["150 €"],
+  "lifting-facial-acupuntura": ["100 €", DESDE],
+  "acupuntura-dolores-recuperacion": ["100 €", DESDE],
+  "acupuntura-migranas": ["100 €", DESDE],
 }).map(([slug, [precio, esDesde = false]]) => [slug, { precio, esDesde }]));
 
 const AVISO_TABLA = "revisa el catálogo y actualiza PRECIO_ESPERADO en scripts/check-hub.mjs a mano";

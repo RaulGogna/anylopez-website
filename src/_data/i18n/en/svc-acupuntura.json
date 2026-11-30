@@ -1,10 +1,10 @@
 {
   "title": "Acupuncture in Benidorm — facial lift, pain and migraines · AnyLopez",
-  "description": "Acupuncture at AnyLopez Benidorm: facial lift, pain and recovery by area, and migraines. Sessions from €150. Personalised assessment with no commitment.",
+  "description": "Acupuncture at AnyLopez Benidorm: facial lift, pain and recovery, and migraines. 60-min session €100, 90-min session €150. Personalised assessment with no commitment.",
   "jsonld": {
     "name": "AnyLopez Acupuncture",
     "alternateName": "Facial and body acupuncture",
-    "description": "Three acupuncture treatments at AnyLopez Aesthetic Clinic Benidorm: facial lift, pain and recovery by area, and migraines and headaches.",
+    "description": "Three acupuncture treatments at AnyLopez Aesthetic Clinic Benidorm: facial lift, pain and recovery, and migraines and headaches.",
     "specialties": [
       "Acupuncture Facial Lift",
       "Acupuncture for Pain and Recovery",
@@ -13,7 +13,7 @@
     "faq": [
       {
         "q": "What is acupuncture?",
-        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery by area, and migraines."
+        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery, and migraines."
       },
       {
         "q": "Does it hurt?",
@@ -29,7 +29,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
+        "a": "All three treatments cost the same: €100 for a 60-minute session and €150 for a 90-minute session. The price depends on the time, whatever the area."
       }
     ]
   },
@@ -43,7 +43,7 @@
     "eyebrow": "Acupuncture · Facial lift, pain and migraines",
     "h1_html": "Wellbeing and radiance, <em>point by point.</em>",
     "lead": "For the face you want to see rested and the body that carries tension. Acupuncture with very fine needles, personalised and in a calm setting.",
-    "ctaPrimary": "Book your assessment →",
+    "ctaPrimary": "Book your session →",
     "reviews": "Google reviews",
     "free": "Personalised assessment with no commitment"
   },
@@ -73,7 +73,7 @@
     "items": [
       {
         "h3": "Three approaches, one technique",
-        "p_html": "Facial lift, pain by area or migraines: you choose what fits what you need."
+        "p_html": "Facial lift, pain or migraines: you choose what fits what you need."
       },
       {
         "h3": "Very fine needles",
@@ -85,11 +85,11 @@
       },
       {
         "h3": "Adapts to you",
-        "p_html": "For pain and recovery we work area by area: you start with the one that worries you most."
+        "p_html": "You choose a 60 or 90-minute session and we adapt the points to what you need."
       },
       {
         "h3": "Clear pricing",
-        "p_html": "Facial lift: from €150 per session. Pain: from €150 per session and per area. Migraines: €150 per session and per area. You know it before you start."
+        "p_html": "All three treatments: €100 for a 60-minute session and €150 for a 90-minute session. You know it before you start."
       },
       {
         "h3": "Easy to combine with other care",
@@ -140,7 +140,7 @@
     "items": [
       {
         "q": "What is acupuncture?",
-        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery by area, and migraines."
+        "a": "An age-old technique that uses very fine needles placed on specific points of the body. At AnyLopez we offer it with three approaches: facial lift, pain and recovery, and migraines."
       },
       {
         "q": "Does it hurt?",
@@ -156,7 +156,7 @@
       },
       {
         "q": "How much does it cost?",
-        "a": "Facial lift: from €150 per session. Pain and recovery: from €150 per session and per area. Migraines: €150 per session and per area."
+        "a": "All three treatments cost the same: €100 for a 60-minute session and €150 for a 90-minute session. The price depends on the time, whatever the area."
       }
     ]
   },
@@ -164,6 +164,6 @@
     "eyebrow": "No commitment",
     "h2_html": "Book your first session. <em>Start with the assessment.</em>",
     "p": "We listen, choose the approach that suits you best and explain what the pace of sessions would look like.",
-    "cta": "Book your assessment →"
+    "cta": "Book your session →"
   }
 }

@@ -1,10 +1,10 @@
 {
   "title": "Acupuntura en Benidorm — lifting facial, dolores y migrañas · AnyLopez",
-  "description": "Acupuntura en AnyLopez Benidorm: lifting facial, dolores y recuperación por zonas y migrañas. Sesión desde 150 €. Valoración personalizada sin compromiso.",
+  "description": "Acupuntura en AnyLopez Benidorm: lifting facial, dolores y recuperación, y migrañas. Sesión de 60 min 100 €, de 90 min 150 €. Valoración personalizada sin compromiso.",
   "jsonld": {
     "name": "Acupuntura AnyLopez",
     "alternateName": "Acupuntura facial y corporal",
-    "description": "Tres tratamientos de acupuntura en AnyLopez Clínica Estética Benidorm: lifting facial, dolores y recuperación por zonas, y migrañas y cefaleas.",
+    "description": "Tres tratamientos de acupuntura en AnyLopez Clínica Estética Benidorm: lifting facial, dolores y recuperación, y migrañas y cefaleas.",
     "specialties": [
       "Lifting Facial con Acupuntura",
       "Acupuntura para Dolores y Recuperación",
@@ -13,7 +13,7 @@
     "faq": [
       {
         "q": "¿Qué es la acupuntura?",
-        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación por zonas, y migrañas."
+        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación, y migrañas."
       },
       {
         "q": "¿Duele?",
@@ -29,7 +29,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
+        "a": "Los tres tratamientos cuestan lo mismo: 100 € la sesión de 60 minutos y 150 € la de 90 minutos. El precio depende del tiempo, sea cual sea la zona."
       }
     ]
   },
@@ -43,7 +43,7 @@
     "eyebrow": "Acupuntura · Lifting facial, dolores y migrañas",
     "h1_html": "Bienestar y luminosidad, <em>punto a punto.</em>",
     "lead": "Para el rostro que quieres ver descansado y para el cuerpo que arrastra tensión. Acupuntura con agujas muy finas, personalizada y en un ambiente tranquilo.",
-    "ctaPrimary": "Reservar valoración →",
+    "ctaPrimary": "Reservar sesión →",
     "reviews": "reseñas Google",
     "free": "Valoración personalizada sin compromiso"
   },
@@ -73,7 +73,7 @@
     "items": [
       {
         "h3": "Tres enfoques, una misma técnica",
-        "p_html": "Lifting facial, dolores por zona o migrañas: eliges el que encaja con lo que necesitas."
+        "p_html": "Lifting facial, dolores o migrañas: eliges el que encaja con lo que necesitas."
       },
       {
         "h3": "Agujas muy finas",
@@ -85,11 +85,11 @@
       },
       {
         "h3": "Se adapta a ti",
-        "p_html": "En dolores y recuperación se trabaja por zona: empiezas por la que más te preocupa."
+        "p_html": "Eliges sesión de 60 o 90 minutos y adaptamos los puntos a lo que necesitas."
       },
       {
         "h3": "Precio claro",
-        "p_html": "Lifting facial: desde 150 € por sesión. Dolores: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona. Lo sabes antes de empezar."
+        "p_html": "Los tres tratamientos: 100 € la sesión de 60 minutos y 150 € la de 90 minutos. Lo sabes antes de empezar."
       },
       {
         "h3": "Combinable con otros cuidados",
@@ -140,7 +140,7 @@
     "items": [
       {
         "q": "¿Qué es la acupuntura?",
-        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación por zonas, y migrañas."
+        "a": "Una técnica milenaria que utiliza agujas muy finas colocadas en puntos concretos del cuerpo. En AnyLopez la ofrecemos con tres enfoques: lifting facial, dolores y recuperación, y migrañas."
       },
       {
         "q": "¿Duele?",
@@ -156,7 +156,7 @@
       },
       {
         "q": "¿Cuánto cuesta?",
-        "a": "Lifting facial: desde 150 € por sesión. Dolores y recuperación: desde 150 € por sesión y por zona. Migrañas: 150 € por sesión y por zona."
+        "a": "Los tres tratamientos cuestan lo mismo: 100 € la sesión de 60 minutos y 150 € la de 90 minutos. El precio depende del tiempo, sea cual sea la zona."
       }
     ]
   },
@@ -164,6 +164,6 @@
     "eyebrow": "Sin compromiso",
     "h2_html": "Reserva tu primera sesión. <em>Empieza por la valoración.</em>",
     "p": "Te escuchamos, elegimos el enfoque que mejor encaja contigo y te explicamos cómo sería el ritmo de sesiones.",
-    "cta": "Reservar valoración →"
+    "cta": "Reservar sesión →"
   }
 }

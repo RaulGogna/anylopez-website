@@ -1332,8 +1332,11 @@
         "Puede ayudar a relajar la musculatura"
       ],
       "idealPara": "Personas que quieren cuidar la firmeza y la luminosidad de su piel con un enfoque natural.",
-      "duracion": "Según valoración",
-      "precios": [{ "concepto": "Desde, por sesión", "precio": "150 €" }],
+      "duracion": "60 o 90 minutos",
+      "precios": [
+        { "concepto": "Sesión 60 min", "precio": "100 €" },
+        { "concepto": "Sesión 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1341,12 +1344,12 @@
       "imagen": "acupuntura-dolores-recuperacion.png",
       "categoria": "acupuntura",
       "nombre": "Acupuntura para Dolores y Recuperación",
-      "descripcion": "Sesiones de acupuntura por zona (espalda, zona lumbar, hombros, piernas y rodillas) que pueden ayudar a aliviar ciertas molestias, relajar la musculatura y favorecer la recuperación.",
+      "descripcion": "Sesiones de acupuntura para espalda, zona lumbar, hombros, piernas y rodillas que pueden ayudar a aliviar ciertas molestias, relajar la musculatura y favorecer la recuperación.",
       "paraQuien": "Para quien arrastra molestias en espalda, zona lumbar, hombros, piernas o rodillas.",
       "comoFunciona": [
         "Valoramos la zona que te molesta y colocamos agujas muy finas en los puntos elegidos para ella.",
         "La estimulación puede ayudar a relajar la musculatura y a disminuir la tensión de la zona.",
-        "Se trabaja zona a zona: puedes empezar por la que más te preocupa y añadir otras más adelante."
+        "Eliges sesión de 60 o 90 minutos: el precio depende del tiempo, sea cual sea la zona."
       ],
       "beneficios": [
         "Puede ayudar a aliviar ciertas molestias y dolores",
@@ -1361,8 +1364,11 @@
         "Posible reducción de la tensión"
       ],
       "idealPara": "Personas con molestias musculares o articulares que buscan un apoyo complementario de bienestar.",
-      "duracion": "Según valoración",
-      "precios": [{ "concepto": "Desde, por sesión y por zona", "precio": "150 €" }],
+      "duracion": "60 o 90 minutos",
+      "precios": [
+        { "concepto": "Sesión 60 min", "precio": "100 €" },
+        { "concepto": "Sesión 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     },
     {
@@ -1389,8 +1395,11 @@
         "Puede aliviar la tensión"
       ],
       "idealPara": "Personas con migrañas o cefaleas frecuentes que buscan un apoyo complementario.",
-      "duracion": "Según valoración",
-      "precios": [{ "concepto": "Sesión por zona", "precio": "150 €" }],
+      "duracion": "60 o 90 minutos",
+      "precios": [
+        { "concepto": "Sesión 60 min", "precio": "100 €" },
+        { "concepto": "Sesión 90 min", "precio": "150 €" }
+      ],
       "packDestacado": 0
     }
   ]
