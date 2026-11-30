@@ -12,7 +12,6 @@ eleventyExcludeFromCollections: true
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   # HSTS: apex + www ya fuerzan HTTPS. Sin includeSubDomains/preload a propósito (evita romper subdominios y es reversible).
   Header always set Strict-Transport-Security "max-age=31536000"
-  # `always`: también en los 404.
   Header always set Content-Security-Policy "{{ csp | safe }}"
 
   # Huella del catálogo: la lee Usopp para detectar desfases web/chat/teléfono; que no se quede cacheada.
