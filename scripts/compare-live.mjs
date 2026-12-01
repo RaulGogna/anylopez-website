@@ -4,7 +4,7 @@
  * Inventario: cada fichero de _site (salvo _headers, _redirects, .htaccess, .assetsignore y 404.html, que va en los
  * casos especiales), con cada index.html como URL con barra final. Exige que _site exista y tenga ficheros en css/,
  * js/, images/ y assets/, los ficheros de ESENCIALES, que cada <loc> de sitemap.xml esté en el inventario y que todo
- * src/href/srcset/url() local de los HTML y CSS de _site apunte a algo del inventario.
+ * src/href/srcset/url() local, o https://anylopez.com, de los HTML y CSS de _site apunte a algo del inventario.
  * Por URL, en los dos lados: estado 200, tipo de content-type (con equivalencias acotadas) y cuerpo contra el fichero
  * de _site (byte a byte; el HTML tras deshacer solo la ofuscación de correo de Cloudflare, exigiendo entre 1 y tantos
  * scripts email-decode como correos ofuscados (Cloudflare pone uno por correo, hasta 2 en la home) y ninguno si no hay
@@ -148,6 +148,10 @@ function enlacesLocales(html) {
       const valor = trozo.trim().split(/\s+/)[0];
       if (valor && !valor.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(valor)) salida.push(valor);
     }
+  }
+  // og:image y JSON-LD usan URL absolutas. /404.html es el canonical de la página de error, que no está en el inventario.
+  for (const m of html.matchAll(/https:\/\/anylopez\.com(\/[^"'\s<>)\\&?#]*)/g)) {
+    if (m[1] !== "/404.html") salida.push(m[1]);
   }
   return [...salida, ...enlacesCss(html)];
 }
