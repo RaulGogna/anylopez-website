@@ -1,7 +1,7 @@
 # AnyLopez Website — Ground Rules
 
 Proyecto: **Sitio web estático de AnyLopez Clínica Estética (Benidorm)**  
-Stack: **Eleventy (11ty) v3** · Deploy prod en **Hostalia vía FTPS** (`deploy-hostalia.yml`), con Cloudflare delante  
+Stack: **Eleventy (11ty) v3** · Deploy prod en **Cloudflare** (Worker de static assets `anylopez-web`, `deploy-cloudflare.yml`); un `wrangler deploy` a mano publica el `_site` que haya, en producción; Hostalia recibe la misma build por FTPS (`deploy-hostalia.yml`) como respaldo  
 URL live: https://anylopez.com — GitHub Pages (`deploy.yml`) solo sirve redirects con `PATH_PREFIX=/anylopez-website/`
 
 ---
@@ -20,7 +20,7 @@ URL live: https://anylopez.com — GitHub Pages (`deploy.yml`) solo sirve redire
    <link rel="stylesheet" href="{{ '/css/styles.css' | url | bust }}" />
    <script src="{{ '/assets/js/base.js' | url | bust }}" defer></script>
    ```
-   Añade `?v=<md5 corto>` del contenido. Sin él, `src/htaccess.njk` cachea el asset **1 mes** y
+   Añade `?v=<md5 corto>` del contenido. Sin él, `src/_headers.njk` (y `src/htaccess.njk` en el respaldo) cachea el asset **1 mes** y
    el cambio no llega a quien ya visitó la web (incidente ago-2026: el fix del chat widget se
    quedó atrapado en la caché de Cloudflare 5 días). Solo para CSS/JS; las imágenes no lo
    necesitan porque se sustituyen creando archivos nuevos. Si el filtro no encuentra el asset,
@@ -108,9 +108,9 @@ no es apto para CI sin esas dos cosas. Ejecutar manualmente tras tocar `booking.
 `npm run verify:booking` (que hace `eleventy && node scripts/check-booking-locale.mjs` — el build
 delante es obligatorio, o el script mide el `_site` viejo y puede dar verde sobre fuente rota).
 
-**CSP: `src/_data/csp.js` y la regla «CSP anylopez.com» de Cloudflare van juntas** (el HTML no pasa por `.htaccess`).
+**CSP: `src/_data/csp.js` y la regla «CSP anylopez.com» de Cloudflare van juntas** (la regla pisa la CSP de `_headers`).
 Al añadir un origen, Cloudflare antes de subir; al quitarlo, después. `npm run verify:csp` compara la web en vivo con
-`csp.js` y corre al final de `deploy-hostalia.yml`: un rojo ahí no deshace el despliegue.
+`csp.js` y corre al final de `deploy-cloudflare.yml`: un rojo ahí no deshace el despliegue.
 
 **Gate de formularios → WhatsApp: `npm run verify:forms`** (`eleventy && node scripts/check-form-wa.mjs`, Chromium real,
 no apto para CI sin él; `FORM_WA_FILTER=<regex>` filtra casos y sale en rojo si no casa ninguno). Los 3 formularios
