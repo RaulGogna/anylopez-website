@@ -35,10 +35,24 @@
     var setMenu = function (open) {
       menu.classList.toggle('open', open);
       toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.body.classList.toggle('menu-open', open);
     };
     toggle.addEventListener('click', function () {
-      setMenu(!menu.classList.contains('open'));
+      var open = !menu.classList.contains('open');
+      setMenu(open);
+      /* El botón va detrás del menú en el DOM: sin esto, Tab salta al contenido que tapa el panel */
+      if (open) menu.querySelector('a').focus();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !menu.classList.contains('open')) return;
+      setMenu(false);
+      toggle.focus();
+    });
+    /* Si el foco sale de la cabecera con el menú abierto, quedaría bajo el panel: se cierra */
+    var cabecera = toggle.closest('.site-header');
+    document.addEventListener('focusin', function (e) {
+      if (menu.classList.contains('open') && !cabecera.contains(e.target)) setMenu(false);
     });
     menu.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { setMenu(false); });
