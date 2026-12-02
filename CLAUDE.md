@@ -128,6 +128,16 @@ las reservas de `booking.js` (API de huecos simulada; `keepalive` medido con un 
 comportamiento). La lógica vive en `src/assets/js/wa-lead.js` (plantilla en `chrome.json` → `formWa`). No detecta el bfcache
 real, que WhatsApp abra de verdad, ni Safari iOS, ni que Formspree acepte el envío (todo simulado).
 
+**Cabecera: menú en línea desde 1280 px, hamburguesa por debajo (`npm run verify:header`).** El menú va a
+13 px/500 sobre `--dark` (sin scroll) o crema (con scroll); en alemán y francés no cabe con aire por debajo
+de 1280, y por eso el corte está ahí y no en 768. `verify:header` (`eleventy && node scripts/check-header.mjs`,
+Chromium real, no apto para CI sin él) mide, en los 7 idiomas y de 320 a 1920 px: que nada se solape, se parta
+ni desborde; contraste ≥ 4,5:1 de cada texto (sin scroll, con scroll, hover, menú desplegado) sobre el color
+que se pinta, no el declarado; y la hamburguesa (foco al primer enlace, Escape, `aria-expanded`, selector de
+idioma por encima del panel, y que con Tab y Shift+Tab el foco nunca quede bajo el panel: al salir de la
+cabecera el menú se cierra). Pasarlo al cambiar un texto de `nav`/`header` en `chrome.json`, añadir un idioma o
+tocar la cabecera. No ve Safari/iOS ni una barra de scroll clásica real.
+
 **Hub `/services/` = carta filtrable (`css/services.css`, `js/services-filter.js`).** Los objetivos del
 filtro viven en `src/_data/catalogo/objetivos.json` (`id` + `slugs`; etiquetas en `i18n/<lang>/services.json`
 → `goals`; **nunca** meter objetivos en `catalogo/es.json`, su sha256 lo vigilan otros sistemas) y el

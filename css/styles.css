@@ -174,7 +174,7 @@ body::before {
   position: fixed; top: 0; left: 0; right: 0;
   z-index: 9998; height: var(--header-h);
   transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
-  background: linear-gradient(to bottom, rgba(15,10,5,0.58) 0%, transparent 100%);
+  background: var(--dark);
 }
 .preload .site-header,
 .preload .site-header * { transition: none !important; }
@@ -199,9 +199,9 @@ body::before {
 
 .nav-links { display: flex; align-items: center; gap: 32px; }
 .nav-links a {
-  font-size: 11px; font-weight: 400;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(248,243,237,0.85); transition: color 0.2s; position: relative;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+  color: var(--ivory); transition: color 0.2s; position: relative;
 }
 .site-header.scrolled .nav-links a { color: var(--text); }
 .nav-links a::after {
@@ -211,6 +211,10 @@ body::before {
 }
 .nav-links a:hover::after { transform: scaleX(1); }
 .nav-links a:hover, .nav-links a.active { color: var(--terra); }
+/* Sobre crema, --terra se queda en 3,5:1; --terra-dk llega a 5,6:1 */
+.site-header.scrolled .nav-links a:hover,
+.site-header.scrolled .nav-links a.active { color: var(--terra-dk); }
+.site-header:not(.scrolled) .lang-btn { color: var(--ivory); }
 
 .header-ctas { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .header-google {
@@ -1202,6 +1206,36 @@ button[type="submit"] {
   .ig-grid { grid-template-columns: repeat(3,1fr); }
 }
 
+/* El menú a 13px no cabe con aire junto a logo y botones por debajo de 1280 (a 1265, con barra
+   de scroll, a de le quedan 26px por lado): ahí pasa a la hamburguesa. Lo vigila verify:header. */
+@media (max-width: 1279px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column; gap: 0;
+    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+    background: var(--dark); z-index: 9997; padding: 32px 24px; overflow-y: auto;
+  }
+  .nav-links.open a {
+    display: block; padding: 16px 0; font-size: 20px; font-weight: 400;
+    color: rgba(248,243,237,0.85) !important; letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-links.open a::after { display: none; }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .menu-toggle { display: flex; }
+
+  /* Menú abierto: bloquea scroll del body y oculta superposiciones que podrían aparecer por encima */
+  body.menu-open { overflow: hidden; }
+  body.menu-open .mobile-bar,
+  body.menu-open anylopez-chat { display: none !important; }
+}
+@media (min-width: 769px) and (max-width: 1279px) {
+  .header-inner { gap: 20px; }
+  .header-ctas { margin-inline-start: auto; }
+}
+
 @media (max-width: 768px) {
   :root { --header-h: 64px; }
   body { padding-top: var(--header-h); }
@@ -1211,21 +1245,6 @@ button[type="submit"] {
   .logo-img, .header-logo-img { height: 44px; width: auto; }
   .header-ctas .btn-terra,
   .header-ctas .header-wa-btn { display: none; }
-  .nav-links { display: none; }
-  .nav-links.open {
-    display: flex; flex-direction: column; gap: 0;
-    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
-    background: var(--dark); z-index: 9997; padding: 32px 24px; overflow-y: auto;
-  }
-  .nav-links.open a {
-    display: block; padding: 16px 0; font-size: 20px;
-    color: rgba(248,243,237,0.85) !important; letter-spacing: 0.05em;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-  .nav-links.open a::after { display: none; }
-  .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .menu-toggle.open span:nth-child(2) { opacity: 0; }
-  .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
   nav ul.nav-menu {
     display: none; flex-direction: column; gap: 0;
     position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
@@ -1238,12 +1257,6 @@ button[type="submit"] {
     color: rgba(248,243,237,0.85) !important; letter-spacing: 0.05em;
   }
   nav ul.nav-menu .nav-cta { border: none; padding-top: 24px; }
-  .menu-toggle { display: flex; }
-
-  /* Menú móvil abierto: bloquea scroll del body y oculta superposiciones que podrían aparecer por encima */
-  body.menu-open { overflow: hidden; }
-  body.menu-open .mobile-bar,
-  body.menu-open anylopez-chat { display: none !important; }
 
   .hero { grid-template-columns: 1fr; height: auto; min-height: auto; }
   .hero-left { padding: 80px 32px 64px; min-height: 65vh; justify-content: flex-start; }
@@ -1953,7 +1966,7 @@ button[type="submit"] {
   min-width: 130px;
   overflow: hidden;
   padding: 0;
-  z-index: 200;
+  z-index: 9998; /* por encima del panel del menú (9997), que comparte cabecera */
 }
 .lang-dropdown.open { display: block; }
 .lang-dropdown li a {
