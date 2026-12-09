@@ -1,7 +1,7 @@
 # AnyLopez Website — Ground Rules
 
 Proyecto: **Sitio web estático de AnyLopez Clínica Estética (Benidorm)**  
-Stack: **Eleventy (11ty) v3** · Deploy prod en **Cloudflare** (Worker de static assets `anylopez-web`, `deploy-cloudflare.yml`); un `wrangler deploy` a mano publica el `_site` que haya, en producción; Hostalia recibe la misma build por FTPS (`deploy-hostalia.yml`) como respaldo  
+Stack: **Eleventy (11ty) v3** · Deploy prod en **Cloudflare** (Worker de static assets `anylopez-web`, `deploy-cloudflare.yml`); un `wrangler deploy` a mano publica el `_site` que haya, en producción; `deploy-hostalia.yml` (FTPS a Hostalia) desactivado desde el 09/12/2026, sin borrar nada allí; el correo sigue en Hostalia  
 URL live: https://anylopez.com — GitHub Pages (`deploy.yml`) solo sirve redirects con `PATH_PREFIX=/anylopez-website/`
 
 ---
