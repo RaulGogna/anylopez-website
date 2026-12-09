@@ -7,7 +7,7 @@ lang: fr
 locale: fr_FR
 ---
 
-<p class="legal-meta">Dernière mise à jour : 28 novembre 2026</p>
+<p class="legal-meta">Dernière mise à jour : 9 décembre 2026</p>
 
 ## 1. Responsable du traitement
 
@@ -40,8 +40,8 @@ Les formulaires ne demandent pas de données de santé. Si le soin que vous choi
 Vos données pourront être communiquées aux prestataires de services suivants, qui agissent en qualité de **sous-traitants** :
 
 - **Formspree, Inc.** (États-Unis) — service de gestion de formulaires web. Le transfert international est encadré par les Clauses Contractuelles Types approuvées par la Commission européenne.
-- **Hostalia** — hébergement du site web, sur lequel celui-ci est publié par FTPS. Il traite des données techniques d'accès (logs).
-- **Cloudflare** — réseau de diffusion de contenu (CDN) placé devant le site web. Il traite des données techniques d'accès.
+- **Hostalia** — service de messagerie électronique de la clinique. Il traite les messages que vous nous envoyez par e-mail.
+- **Cloudflare, Inc.** (États-Unis) — hébergement du site web et réseau de diffusion de contenu (CDN). Il exécute aussi l'assistant virtuel : le texte du chat transite donc par ses serveurs avant d'arriver chez Anthropic. Il traite des données techniques d'accès (logs). Le transfert international est encadré par le cadre de protection des données UE-États-Unis (Data Privacy Framework) et, à titre subsidiaire, par les Clauses Contractuelles Types.
 - **GitHub, Inc.** (États-Unis) — ne sert que des redirections depuis l'ancienne adresse du site (GitHub Pages). Il ne traite que des métadonnées techniques d'accès (logs). Le transfert international est encadré par les Clauses Contractuelles Types.
 
 - **Anthropic, PBC** (États-Unis) — fournisseur de l'assistant virtuel d'intelligence artificielle intégré à ce site. Les messages que vous envoyez via le chat sont traités par les serveurs d'Anthropic pour générer une réponse et **ne sont pas conservés** une fois la conversation terminée. Anthropic n'utilise pas les données de l'API pour entraîner ses modèles. Le transfert international est encadré par les Clauses Contractuelles Types. L'utilisation de l'assistant virtuel requiert votre consentement préalable, qui vous est demandé à la première ouverture du chat.

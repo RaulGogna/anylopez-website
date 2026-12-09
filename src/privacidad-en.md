@@ -7,7 +7,7 @@ lang: en
 locale: en_GB
 ---
 
-<p class="legal-meta">Last updated: 28 November 2026</p>
+<p class="legal-meta">Last updated: 9 December 2026</p>
 
 ## 1. Data controller
 
@@ -40,8 +40,8 @@ The forms do not ask for health data. If the treatment you choose or your messag
 Your data may be shared with the following service providers acting as **data processors**:
 
 - **Formspree, Inc.** (USA) — web form management service. The international transfer is covered by the Standard Contractual Clauses approved by the European Commission.
-- **Hostalia** — hosting of the website, to which it is published over FTPS. It processes technical access data (logs).
-- **Cloudflare** — content delivery network (CDN) placed in front of the website. It processes technical access data.
+- **Hostalia** — the clinic's email service. It processes the messages you send us by email.
+- **Cloudflare, Inc.** (USA) — website hosting and content delivery network (CDN). It also runs the virtual assistant, so the chat text passes through its servers on its way to Anthropic. It processes technical access data (logs). The international transfer is covered by the EU-U.S. Data Privacy Framework and, as a fallback, by the Standard Contractual Clauses.
 - **GitHub, Inc.** (USA) — only serves redirects from the website's former address (GitHub Pages). It processes only technical access metadata (logs). The international transfer is covered by the Standard Contractual Clauses.
 
 - **Anthropic, PBC** (USA) — provider of the artificial-intelligence virtual assistant integrated into this website. Messages you send through the chat are processed by Anthropic's servers to generate a response and are **not stored** once the conversation ends. Anthropic does not use API data to train its models. The international transfer is covered by the Standard Contractual Clauses. Use of the virtual assistant requires your prior consent, which is requested the first time you open the chat.
