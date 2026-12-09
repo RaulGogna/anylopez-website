@@ -40,7 +40,7 @@ Die Formulare fragen keine Gesundheitsdaten ab. Wenn die von Ihnen gewählte Beh
 Ihre Daten können an folgende Dienstleister übermittelt werden, die als **Auftragsverarbeiter** handeln:
 
 - **Formspree, Inc.** (USA) — Dienst zur Verwaltung von Webformularen. Die internationale Datenübermittlung stützt sich auf die von der Europäischen Kommission genehmigten Standardvertragsklauseln.
-- **Hostalia** — E-Mail-Dienst der Klinik. Verarbeitet die Nachrichten, die Sie uns per E-Mail senden.
+- **Hostalia** — E-Mail-Dienst der Klinik. Verarbeitet die Nachrichten, die Sie an info@anylopez.com senden.
 - **Cloudflare, Inc.** (USA) — Hosting der Website und Content Delivery Network (CDN). Betreibt außerdem den virtuellen Assistenten, sodass der Chattext auf dem Weg zu Anthropic über seine Server läuft. Verarbeitet technische Zugriffsdaten (Logs). Die internationale Datenübermittlung stützt sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework) und hilfsweise auf die Standardvertragsklauseln.
 - **GitHub, Inc.** (USA) — liefert ausschließlich Weiterleitungen von der früheren Adresse der Website (GitHub Pages) aus. Verarbeitet nur technische Zugriffsmetadaten (Logs). Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln.
 

@@ -38,7 +38,7 @@ Los formularios no piden datos de salud. Si el tratamiento que elige o su mensaj
 Sus datos podrán ser comunicados a los siguientes proveedores de servicios que actúan como **encargados del tratamiento**:
 
 - **Formspree, Inc.** (EE.UU.) — servicio de gestión de formularios web. La transferencia internacional se ampara en las Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.
-- **Hostalia** — servicio de correo electrónico de la clínica. Trata los mensajes que nos envíe por correo.
+- **Hostalia** — servicio de correo electrónico de la clínica. Trata los mensajes que nos envíe a info@anylopez.com.
 - **Cloudflare, Inc.** (EE.UU.) — alojamiento del sitio web y red de distribución de contenidos (CDN). También ejecuta el asistente virtual, por lo que el texto del chat pasa por sus servidores camino de Anthropic. Procesa datos técnicos de acceso (logs). La transferencia internacional se ampara en el Marco de Privacidad de Datos UE-EE.UU. y, de forma subsidiaria, en las Cláusulas Contractuales Tipo.
 - **GitHub, Inc.** (EE.UU.) — solo sirve redirecciones desde la antigua dirección de la web (GitHub Pages). Procesa únicamente metadatos técnicos de acceso (logs). La transferencia internacional se ampara en las Cláusulas Contractuales Tipo.
 

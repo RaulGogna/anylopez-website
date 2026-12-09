@@ -40,7 +40,7 @@ The forms do not ask for health data. If the treatment you choose or your messag
 Your data may be shared with the following service providers acting as **data processors**:
 
 - **Formspree, Inc.** (USA) — web form management service. The international transfer is covered by the Standard Contractual Clauses approved by the European Commission.
-- **Hostalia** — the clinic's email service. It processes the messages you send us by email.
+- **Hostalia** — the clinic's email service. It processes the messages you send to info@anylopez.com.
 - **Cloudflare, Inc.** (USA) — website hosting and content delivery network (CDN). It also runs the virtual assistant, so the chat text passes through its servers on its way to Anthropic. It processes technical access data (logs). The international transfer is covered by the EU-U.S. Data Privacy Framework and, as a fallback, by the Standard Contractual Clauses.
 - **GitHub, Inc.** (USA) — only serves redirects from the website's former address (GitHub Pages). It processes only technical access metadata (logs). The international transfer is covered by the Standard Contractual Clauses.
 
