@@ -7,7 +7,7 @@ lang: de
 locale: de_DE
 ---
 
-<p class="legal-meta">Letzte Aktualisierung: 28. November 2026</p>
+<p class="legal-meta">Letzte Aktualisierung: 9. Dezember 2026</p>
 
 ## 1. Verantwortlicher für die Verarbeitung
 
@@ -40,8 +40,8 @@ Die Formulare fragen keine Gesundheitsdaten ab. Wenn die von Ihnen gewählte Beh
 Ihre Daten können an folgende Dienstleister übermittelt werden, die als **Auftragsverarbeiter** handeln:
 
 - **Formspree, Inc.** (USA) — Dienst zur Verwaltung von Webformularen. Die internationale Datenübermittlung stützt sich auf die von der Europäischen Kommission genehmigten Standardvertragsklauseln.
-- **Hostalia** — Hosting der Website, auf die sie per FTPS veröffentlicht wird. Verarbeitet technische Zugriffsdaten (Logs).
-- **Cloudflare** — Content Delivery Network (CDN), das der Website vorgeschaltet ist. Verarbeitet technische Zugriffsdaten.
+- **Hostalia** — E-Mail-Dienst der Klinik. Verarbeitet die Nachrichten, die Sie an info@anylopez.com senden.
+- **Cloudflare, Inc.** (USA) — Hosting der Website und Content Delivery Network (CDN). Betreibt außerdem den virtuellen Assistenten, sodass der Chattext auf dem Weg zu Anthropic über seine Server läuft. Verarbeitet technische Zugriffsdaten (Logs). Die internationale Datenübermittlung stützt sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework) und hilfsweise auf die Standardvertragsklauseln.
 - **GitHub, Inc.** (USA) — liefert ausschließlich Weiterleitungen von der früheren Adresse der Website (GitHub Pages) aus. Verarbeitet nur technische Zugriffsmetadaten (Logs). Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln.
 
 - **Anthropic, PBC** (USA) — Anbieter des in diese Website integrierten virtuellen KI-Assistenten. Die Nachrichten, die Sie über den Chat senden, werden von den Servern von Anthropic verarbeitet, um eine Antwort zu erzeugen, und **werden nach Ende der Konversation nicht gespeichert**. Anthropic verwendet die API-Daten nicht zum Trainieren seiner Modelle. Die internationale Datenübermittlung stützt sich auf die Standardvertragsklauseln. Die Nutzung des virtuellen Assistenten setzt Ihre vorherige Einwilligung voraus, die beim ersten Öffnen des Chats eingeholt wird.
